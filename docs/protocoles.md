@@ -320,6 +320,57 @@ autres », « Automatique » est devenu « Habitude », « Épuisement » est de
 Ce que ce travail ne change pas : le contenu des protocoles, leurs durées,
 leurs mécanismes. Seulement la façon de les dire.
 
+## La braise guide, elle ne décore pas
+
+Deuxième reproche du test, aussi net que le premier : les consignes de
+respiration n'étaient pas suivables. Le texte disait « prends l'air par le
+nez, souffle par la bouche », la braise respirait au bon rythme juste
+au-dessus, et **rien n'indiquait qu'il fallait la suivre**. Elle passait pour
+une décoration.
+
+C'était un vrai défaut de conception. Une consigne comme « fais-le trois
+fois » laisse la personne compter toute seule, au moment précis où elle a le
+moins de ressources pour compter quoi que ce soit.
+
+Quand un pas demande un rythme, il porte maintenant un `guide` :
+
+```js
+guide: {
+  cycle: [
+    { mot: "Prends l'air", ouvre: true,  duree: 3 },
+    { mot: 'Souffle',      ouvre: false, duree: 7 },
+  ],
+}
+```
+
+Trois choses changent alors à l'écran :
+
+1. **La braise cesse de respirer dans son coin et obéit.** Elle grossit
+   pendant exactement les trois secondes d'inspiration, rétrécit pendant les
+   sept d'expiration, en mouvement linéaire pour qu'on puisse caler sa propre
+   respiration dessus au lieu de deviner. Son amplitude passe de 9 % à 34 %,
+   parce qu'un mouvement discret ne se suit pas.
+2. **Le mot à faire s'affiche en son centre**, avec le nombre de secondes qui
+   restent. On regarde le rond, le rond dit quoi faire.
+3. **Les répétitions sont comptées** : « 2 sur 3 ». Plus personne n'a à tenir
+   le compte.
+
+Le même mécanisme sert à autre chose que la respiration. Dans le protocole de
+la colère, le cycle est « Serre » cinq secondes pendant que la braise
+rétrécit, « Lâche » cinq secondes pendant qu'elle grossit. Le geste et l'image
+disent la même chose.
+
+**Une contrainte à respecter en modifiant les protocoles** : la durée d'un
+cycle doit diviser celle du pas, sinon la dernière répétition est coupée au
+milieu. Une vérification automatique le signale en développement. C'est ce
+qui a fait passer un pas de la colère de 26 à 24 secondes, avec les deux
+secondes reportées sur le pas suivant.
+
+**Les pas volontairement non guidés restent non guidés.** Le deuxième pas du
+protocole de la fatigue dit « ne fais rien de plus que respirer, pas
+d'exercice, pas de comptage ». Lui imposer un rythme contredirait tout son
+principe.
+
 ## Contre-indications et précautions
 
 **Le froid.** Les protocoles disent *poignets et nuque*, jamais l'immersion du

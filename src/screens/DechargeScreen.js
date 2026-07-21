@@ -5,7 +5,7 @@ import { useKeepAwake } from 'expo-keep-awake';
 import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import { Lien, vibrer } from '../components/Bouton';
-import { DUREE_PROTOCOLE, jalons, protocolePour } from '../protocols';
+import { DUREE_PROTOCOLE, guidageA, jalons, protocolePour } from '../protocols';
 import { alpha, colors, spacing, type } from '../theme';
 
 /**
@@ -56,6 +56,8 @@ export default function DechargeScreen({ emotion, intensite, onTermine, onInterr
   const index = trouve === -1 ? reperes.length - 1 : trouve;
   const etape = reperes[index];
 
+  const guide = guidageA(etape, seconde - etape.debut);
+
   // Le texte se remplace par un fondu, jamais d'un coup.
   const fonduTexte = useRef(new Animated.Value(1)).current;
   const indexPrecedent = useRef(index);
@@ -91,7 +93,25 @@ export default function DechargeScreen({ emotion, intensite, onTermine, onInterr
           size={168}
           breath={etape.souffle}
           amplitude={etape.amplitude ?? 1}
-        />
+          pilote={
+            guide
+              ? { ouvre: guide.ouvre, duree: guide.duree, cle: `${index}-${guide.cle}` }
+              : null
+          }
+        >
+          {guide ? (
+            <>
+              <Text style={styles.guideMot}>{guide.mot}</Text>
+              <Text style={styles.guideCompte}>{guide.reste}</Text>
+            </>
+          ) : null}
+        </Orb>
+
+        {guide && guide.repetitions > 1 ? (
+          <Text style={styles.repetitions}>
+            {guide.numero} sur {guide.repetitions}
+          </Text>
+        ) : null}
       </View>
 
       <Animated.View style={[styles.texte, { opacity: fonduTexte }]}>
@@ -125,6 +145,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 220,
+  },
+  guideMot: {
+    fontFamily: type.consigne.fontFamily,
+    fontSize: 21,
+    lineHeight: 27,
+    color: colors.charbon,
+    textAlign: 'center',
+  },
+  guideCompte: {
+    fontFamily: type.chiffre.fontFamily,
+    fontSize: 30,
+    lineHeight: 38,
+    color: colors.charbon,
+    textAlign: 'center',
+    fontVariant: ['tabular-nums'],
+  },
+  repetitions: {
+    ...type.etiquette,
+    position: 'absolute',
+    bottom: 0,
   },
   texte: {
     minHeight: 180,

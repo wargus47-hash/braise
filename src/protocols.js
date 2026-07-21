@@ -31,6 +31,22 @@ import { colors } from './theme';
  *   teinte    couleur de la braise pendant ce pas
  *   souffle   durée d'une respiration de la braise, en millisecondes
  *   amplitude ampleur du mouvement de la braise (0 immobile, 1 ample)
+ *   guide     facultatif, voir ci-dessous
+ *
+ * LE GUIDE.
+ * Un premier test l'a montré : personne ne devine qu'il faut suivre le rond.
+ * Il ressemble à une décoration. Quand un pas demande un rythme précis, il
+ * porte donc un `guide`, et la braise cesse de respirer dans son coin : elle
+ * grossit et rétrécit exactement sur ce rythme, affiche le mot à faire en
+ * son centre, et compte les secondes qui restent.
+ *
+ *   guide: { cycle: [ { mot, ouvre, duree }, ... ] }
+ *     mot    ce qui s'affiche dans la braise
+ *     ouvre  true la braise grossit, false elle rétrécit
+ *     duree  secondes
+ *
+ * La somme du cycle doit diviser la durée du pas, sinon la dernière
+ * répétition est coupée au milieu. Une vérification le contrôle plus bas.
  *
  * Le raisonnement complet est dans docs/protocoles.md.
  */
@@ -70,20 +86,33 @@ export const EMOTIONS = [
       },
       {
         duree: 30,
-        titre: "Prends l'air par le nez. Puis reprends un petit coup d'air par-dessus.",
-        corps: "Souffle par la bouche, tout doucement, jusqu'au bout. Fais-le trois fois.",
+        titre: 'Suis le rond avec ta respiration.',
+        corps:
+          "Prends l'air par le nez pendant qu'il grossit, avec un petit coup d'air en plus tout à la fin. Puis souffle par la bouche pendant qu'il rétrécit.",
         teinte: colors.ambre,
         souffle: 10000,
         amplitude: 1,
+        guide: {
+          cycle: [
+            { mot: "Prends l'air", ouvre: true, duree: 3 },
+            { mot: 'Souffle', ouvre: false, duree: 7 },
+          ],
+        },
       },
       {
         duree: 24,
         titre: 'Desserre les dents. Baisse les épaules.',
         corps:
-          "Elles étaient plus hautes que tu ne croyais. Continue : souffle plus longtemps que tu ne prends l'air.",
+          'Elles étaient plus hautes que tu ne croyais. Continue à suivre le rond.',
         teinte: colors.ambre,
         souffle: 7500,
         amplitude: 0.8,
+        guide: {
+          cycle: [
+            { mot: "Prends l'air", ouvre: true, duree: 4 },
+            { mot: 'Souffle', ouvre: false, duree: 8 },
+          ],
+        },
       },
       {
         duree: 20,
@@ -193,24 +222,35 @@ export const EMOTIONS = [
       },
       {
         duree: 30,
-        titre: 'Serre les poings pendant cinq secondes.',
+        titre: 'Serre les poings, puis lâche tout.',
         corps:
-          "Puis lâche tout d'un coup et laisse tes mains ouvertes. C'est le moment où tu lâches qui compte. Recommence deux fois.",
+          "Suis le rond : tu serres quand il rétrécit, tu lâches quand il grossit. C'est le moment où tu lâches qui compte.",
         teinte: colors.braise,
         souffle: 5000,
         amplitude: 1.1,
+        guide: {
+          cycle: [
+            { mot: 'Serre', ouvre: false, duree: 5 },
+            { mot: 'Lâche', ouvre: true, duree: 5 },
+          ],
+        },
       },
       {
-        duree: 26,
+        duree: 24,
         titre: "Souffle plus longtemps que tu ne prends l'air.",
-        corps:
-          "Sans forcer, sans bruit. Compte jusqu'à quatre quand tu prends l'air, jusqu'à huit quand tu souffles.",
+        corps: 'Sans forcer, sans bruit. Suis le rond, il compte pour toi.',
         teinte: colors.ambre,
         souffle: 7000,
         amplitude: 0.9,
+        guide: {
+          cycle: [
+            { mot: "Prends l'air", ouvre: true, duree: 4 },
+            { mot: 'Souffle', ouvre: false, duree: 8 },
+          ],
+        },
       },
       {
-        duree: 12,
+        duree: 14,
         titre: 'Laisse tes bras pendre. Épaules basses.',
         corps: 'Ton corps sait redescendre tout seul, si tu arrêtes de le relancer.',
         teinte: colors.sauge,
@@ -504,6 +544,44 @@ export function jalons(etapes) {
   });
 }
 
+/**
+ * Où en est le guide d'un pas, à une seconde donnée depuis son début.
+ *
+ * Renvoie le mot à afficher, le nombre de secondes qui restent dans la phase
+ * en cours, et le numéro de la répétition. Personne ne devrait avoir à
+ * compter ses respirations tout seul pendant qu'il essaie de ne pas fumer.
+ */
+export function guidageA(etape, secondeDansEtape) {
+  const cycle = etape.guide?.cycle;
+  if (!cycle || cycle.length === 0) return null;
+
+  const dureeCycle = cycle.reduce((somme, phase) => somme + phase.duree, 0);
+  if (dureeCycle <= 0) return null;
+
+  const repetitions = Math.max(1, Math.floor(etape.duree / dureeCycle));
+  const ecoule = Math.max(0, Math.min(secondeDansEtape, etape.duree));
+  const numero = Math.min(repetitions, Math.floor(ecoule / dureeCycle) + 1);
+
+  let position = ecoule % dureeCycle;
+  for (let index = 0; index < cycle.length; index += 1) {
+    const phase = cycle[index];
+    if (position < phase.duree) {
+      return {
+        mot: phase.mot,
+        ouvre: phase.ouvre,
+        duree: phase.duree,
+        reste: Math.max(1, Math.ceil(phase.duree - position)),
+        numero,
+        repetitions,
+        cle: `${numero}-${index}`,
+      };
+    }
+    position -= phase.duree;
+  }
+
+  return null;
+}
+
 if (__DEV__) {
   EMOTIONS.forEach((emotion) => {
     [
@@ -524,5 +602,19 @@ if (__DEV__) {
           `le pas qu'il remplace ${emotion.etapes[0].duree}s.`
       );
     }
+
+    // Un cycle qui ne divise pas la durée du pas coupe la dernière
+    // répétition au milieu, ce qui est exactement ce qu'on veut éviter.
+    [emotion.coupeFeu, ...emotion.etapes].filter(Boolean).forEach((etape) => {
+      const cycle = etape.guide?.cycle;
+      if (!cycle) return;
+      const dureeCycle = cycle.reduce((somme, phase) => somme + phase.duree, 0);
+      if (etape.duree % dureeCycle !== 0) {
+        console.warn(
+          `Protocole ${emotion.nom}, pas « ${etape.titre} » : cycle de ${dureeCycle}s ` +
+            `dans un pas de ${etape.duree}s, la dernière répétition sera coupée.`
+        );
+      }
+    });
   });
 }
