@@ -30,36 +30,55 @@ mauvais pour l'ennui.** Un état d'activation basse n'a pas besoin d'être
 calmé, il a besoin d'être engagé. Un protocole unique de respiration lente
 aurait aggravé un cas sur sept.
 
-## Le premier pas doit être court
+## L'exercice commence à la première seconde
 
-Troisième reproche du test, et le plus simple à corriger : **l'attente avant
-le début des exercices était trop longue.** Chaque protocole s'ouvrait sur
-douze à vingt secondes d'explication. Quand on est en train de craquer, c'est
-interminable, et c'est précisément le moment où on referme l'app.
+C'est la règle la plus importante du fichier, et il a fallu deux retours de
+test pour y arriver.
 
-Aucun pas d'ouverture ne dépasse maintenant dix secondes, et la plupart en
-font six ou huit. Une phrase pour dire ce qui se passe, une pour dire ce
-qu'on va faire, et l'exercice commence.
+Au départ, chaque protocole s'ouvrait sur douze à vingt secondes
+d'explication. Premier retour : trop long. J'ai ramené les ouvertures à six
+ou huit secondes. Deuxième retour, sans ambiguïté : **encore trop long.**
 
-| Protocole | Avant | Après |
-| --- | --- | --- |
-| Stress | 16 s | 8 s |
-| Ennui | 14 s | 6 s |
-| Colère | 14 s | 8 s |
-| Vide | 16 s | 8 s |
-| Les autres | 12 s | 6 s |
-| Habitude | 12 s | 6 s |
-| Fatigue | 20 s | 10 s |
+Le second retour était le bon, et il disait quelque chose que le premier
+correctif n'avait pas compris. Le problème n'était pas la longueur de
+l'attente, c'était **l'existence même d'une attente**. Quelqu'un qui ouvre
+l'app est déjà en train de craquer : il n'a pas besoin qu'on lui présente le
+programme, il a besoin qu'il se passe quelque chose.
 
-Le texte a été raccourci en conséquence, pas seulement la minuterie. Le
-protocole du stress ouvrait sur « On ne va pas discuter avec lui. On va juste
-ralentir ta respiration. » ; il dit maintenant « On le fait redescendre tout
-de suite. »
+Il n'y a donc plus aucun pas d'introduction. **Le premier pas est déjà un
+geste**, et la phrase qui explique vit dans son texte, où elle se lit pendant
+qu'on agit.
 
-**Tout le temps gagné est rendu aux exercices**, ce qui les améliore au
-passage. Le stress compte maintenant quatre respirations guidées au lieu de
-trois, la colère trois au lieu de deux, et la fatigue trente-six secondes de
-respiration libre au lieu de trente.
+| Protocole | Ce qui s'affiche à la seconde zéro |
+| --- | --- |
+| Stress | Le rond respire déjà, « Prends l'air », 1 sur 4 |
+| Ennui | « Bouge vite, sans réfléchir. » |
+| Colère | Le cycle serrer et lâcher est lancé, 1 sur 4 |
+| Vide | « Mets une main sur ton cœur et l'autre sur ton ventre. » |
+| Les autres | « Elle te donnait quoi, exactement ? » |
+| Habitude | « Ne fais rien du tout. » |
+| Fatigue | « Ne fais rien de plus que respirer. » |
+
+Le protocole du stress ouvrait sur « Ton corps est en alerte. On le fait
+redescendre tout de suite. » pendant huit secondes de lecture. Cette phrase
+est maintenant le texte du premier exercice : le rond respire, on suit, et on
+lit l'explication en respirant.
+
+**Une vérification automatique interdit le retour en arrière** : elle
+avertit si le premier pas d'un protocole dure moins de vingt secondes, un pas
+aussi court ne pouvant rien contenir d'autre qu'une phrase à lire.
+
+### Ce que ça change pour le coupe-feu
+
+Le coupe-feu remplaçait le premier pas, ce qui n'a plus de sens maintenant
+que celui-ci est un exercice long. Il se place donc **devant** le protocole,
+et le dernier pas est rogné de sa durée. On préfère raccourcir la phrase de
+clôture plutôt que l'exercice, et le total reste à quatre-vingt-dix secondes
+par construction.
+
+Ça reste cohérent avec la règle : à forte intensité, le coupe-feu est
+lui-même un geste immédiat. « Va mettre de l'eau froide sur tes poignets »,
+« Lève-toi », « Pose ton verre ». Rien à lire avant d'agir, là non plus.
 
 ## L'arc commun
 
