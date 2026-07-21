@@ -46,18 +46,24 @@ Chacun dure exactement 90 secondes mais n'a ni le même texte, ni le même
 découpage, ni le même rythme d'orbe — on ne décharge pas de la colère comme
 on décharge du vide.
 
-| Émotion | Ce sur quoi le protocole agit |
-| --- | --- |
-| Stress | Soupir physiologique, relâchement mâchoire et épaules |
-| Ennui | Activation motrice rapide puis réorientation sensorielle |
-| Colère | Décharge isométrique et expiration sonore |
-| Vide | Auto-contact et réorientation lente |
-| Envie sociale | Nommer ce que la cigarette tenait, occuper les mains |
-| Automatique | Interruption du geste, repérage du déclencheur |
+| Émotion | Mécanisme visé | Levier |
+| --- | --- | --- |
+| Stress | Activation sympathique | Expiration allongée |
+| Ennui | Attention désengagée | Activation puis tâche solvable |
+| Colère | Activation haute et rumination | Baisse d'activation, jamais la catharsis |
+| Vide | Contact au corps coupé | Auto-contact et orientation lente |
+| Envie sociale | Réflexe de contexte | Réponse concurrente et phrase d'identité |
+| Automatique | Habitude hors conscience | Repérage de l'indice et plan si-alors |
 
-Le découpage vit dans [src/protocols.js](src/protocols.js). Une vérification en
-mode développement avertit dans la console si un protocole ne tombe plus sur
-90 secondes.
+Au-delà de l'intensité 4 sur 5, le premier pas laisse la place à un
+**coupe-feu** : à ce niveau d'activation, demander de nommer ou de chercher ne
+fonctionne pas, il faut faire chuter l'activation avant de poser la moindre
+question.
+
+Le découpage vit dans [src/protocols.js](src/protocols.js), le raisonnement
+clinique et les contre-indications dans [docs/protocoles.md](docs/protocoles.md).
+Une vérification en mode développement avertit dans la console si un protocole
+ne tombe plus sur 90 secondes.
 
 ## Les estimations corporelles
 

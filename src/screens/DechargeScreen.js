@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
+import { useKeepAwake } from 'expo-keep-awake';
 import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import { Lien, vibrer } from '../components/Bouton';
-import { DUREE_PROTOCOLE, jalons } from '../protocols';
+import { DUREE_PROTOCOLE, jalons, protocolePour } from '../protocols';
 import { alpha, colors, spacing, type } from '../theme';
 
 /**
@@ -14,9 +15,17 @@ import { alpha, colors, spacing, type } from '../theme';
  * compter les battements : si le téléphone ralentit l'app en arrière-plan
  * ou si l'onglet passe en veille, le protocole reste à l'heure.
  */
-export default function DechargeScreen({ emotion, onTermine, onInterrompre }) {
+export default function DechargeScreen({ emotion, intensite, onTermine, onInterrompre }) {
+  // L'écran reste allumé le temps du protocole, et seulement le temps du
+  // protocole : plusieurs pas demandent de fermer les yeux ou de lâcher le
+  // téléphone, et une mise en veille au milieu casse la séquence.
+  useKeepAwake();
+
   const [seconde, setSeconde] = useState(0);
-  const reperes = useMemo(() => jalons(emotion), [emotion]);
+  const reperes = useMemo(
+    () => jalons(protocolePour(emotion, intensite)),
+    [emotion, intensite]
+  );
 
   const fini = useRef(false);
   const rappelTermine = useRef(onTermine);

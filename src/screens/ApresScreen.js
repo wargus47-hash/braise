@@ -3,7 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import Intensite, { motPourNiveau } from '../components/Intensite';
-import { BoutonPlein, Lien } from '../components/Bouton';
+import { BoutonDiscret, BoutonPlein, Lien } from '../components/Bouton';
+import { SEUIL_INTENSE } from '../protocols';
 import { colors, spacing, type } from '../theme';
 
 /**
@@ -12,8 +13,19 @@ import { colors, spacing, type } from '../theme';
  * On ne félicite pas, on ne demande pas comment la personne « se sent » —
  * on relève une intensité, et on la met à côté de celle du début. Le
  * constat parle tout seul, dans un sens comme dans l'autre.
+ *
+ * Si l'envie tient encore haut, on ne renvoie pas au tableau de bord :
+ * une envie forte dure souvent plus de 90 secondes, et l'action par défaut
+ * doit être de repartir pour un tour, pas de refermer l'app.
  */
-export default function ApresScreen({ emotion, avant, onFermer, onDeclarerRechute }) {
+export default function ApresScreen({
+  emotion,
+  avant,
+  onFermer,
+  onReprendre,
+  onChangerEmotion,
+  onDeclarerRechute,
+}) {
   const [apres, setApres] = useState(null);
 
   if (apres === null) {
@@ -66,15 +78,38 @@ export default function ApresScreen({ emotion, avant, onFermer, onDeclarerRechut
         </View>
       </View>
 
-      <Text style={styles.constat}>{constatPour(ecart)}</Text>
+      <Text style={styles.constat}>{constatPour(ecart, apres)}</Text>
 
-      <BoutonPlein
-        onPress={() => onFermer(apres)}
-        teinte={colors.sauge}
-        style={styles.action}
-      >
-        Revenir
-      </BoutonPlein>
+      {apres >= SEUIL_INTENSE ? (
+        <>
+          <BoutonPlein
+            onPress={() => onReprendre(apres)}
+            teinte={colors.ambre}
+            style={styles.action}
+          >
+            Reprendre 90 secondes
+          </BoutonPlein>
+
+          <BoutonDiscret
+            onPress={() => onChangerEmotion(apres)}
+            style={styles.actionSecondaire}
+          >
+            Changer d'émotion
+          </BoutonDiscret>
+
+          <Lien onPress={() => onFermer(apres)} style={styles.retour}>
+            Revenir au tableau de bord
+          </Lien>
+        </>
+      ) : (
+        <BoutonPlein
+          onPress={() => onFermer(apres)}
+          teinte={colors.sauge}
+          style={styles.action}
+        >
+          Revenir
+        </BoutonPlein>
+      )}
 
       <Lien onPress={() => onDeclarerRechute(apres)} style={styles.rechute}>
         J'ai fumé quand même
@@ -90,7 +125,19 @@ function titrePour(ecart) {
   return "Elle est montée.";
 }
 
-function constatPour(ecart) {
+function constatPour(ecart, apres) {
+  // Quand ça tient encore haut, le constat sert à préparer la reprise, pas
+  // à commenter un résultat.
+  if (apres >= SEUIL_INTENSE) {
+    if (ecart > 0) {
+      return "Ça a bougé, mais c'est encore haut. Une envie forte tient souvent plus de quatre-vingt-dix secondes — le second tour n'est pas un rattrapage, c'est la suite normale.";
+    }
+    if (ecart === 0) {
+      return "Ça tient. Ce n'est pas un échec du protocole : c'est le signe qu'il en faut un deuxième, ou qu'on n'a pas visé la bonne émotion.";
+    }
+    return "Ça monte. C'est ce qui arrive quand ce qui est dessous est plus gros que l'envie — et c'est précisément là qu'un second tour change quelque chose.";
+  }
+
   if (ecart >= 2) {
     return "Le corps a décroché sans cigarette. C'est exactement ce qu'on cherchait à savoir : il en est capable.";
   }
@@ -98,7 +145,7 @@ function constatPour(ecart) {
     return "Un cran, c'est peu et c'est suffisant. Une envie qui redescend ne remonte pas au même niveau.";
   }
   if (ecart === 0) {
-    return "Ça arrive. Le protocole n'a pas mordu cette fois — ça ne dit rien de la prochaine. Tu peux le relancer tout de suite si tu veux.";
+    return "Ça arrive. Le protocole n'a pas mordu cette fois — ça ne dit rien de la prochaine.";
   }
   return "Ça peut monter avant de redescendre, surtout quand ce qui est dessous est plus gros que l'envie. Rien n'est raté ici.";
 }
@@ -163,7 +210,14 @@ const styles = StyleSheet.create({
   action: {
     marginBottom: spacing.md,
   },
+  actionSecondaire: {
+    marginBottom: spacing.md,
+  },
+  retour: {
+    marginBottom: spacing.sm,
+  },
   rechute: {
+    marginTop: spacing.md,
     marginBottom: spacing.lg,
   },
 });

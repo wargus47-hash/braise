@@ -45,3 +45,7 @@ braise-prompt-demarrage-claude-code.md
 # generated native folders
 /ios
 /android
+
+# Documents de travail personnels déposés dans le dossier
+*.docx
+*.pdf

@@ -49,7 +49,15 @@ export default function App() {
   const [etape, setEtape] = useState('depart');
 
   // Ce qui n'a de sens que le temps d'une envie, et qu'on ne persiste pas tel quel.
-  const [enCours, setEnCours] = useState({ avant: null, emotion: null, envieId: null });
+  // `passage` s'incrémente à chaque tour de décharge : il sert de clé de
+  // remontage à l'écran de décharge, dont le minuteur doit repartir de zéro
+  // même quand on enchaîne sur la même émotion.
+  const [enCours, setEnCours] = useState({
+    avant: null,
+    emotion: null,
+    envieId: null,
+    passage: 0,
+  });
 
   useEffect(() => {
     let vivant = true;
@@ -77,7 +85,12 @@ export default function App() {
         avant: enCours.avant,
       });
       setEtat((precedent) => ({ ...precedent, envies }));
-      setEnCours((precedent) => ({ ...precedent, emotion, envieId: envie.id }));
+      setEnCours((precedent) => ({
+        ...precedent,
+        emotion,
+        envieId: envie.id,
+        passage: precedent.passage + 1,
+      }));
       setEtape('decharge');
     },
     [enCours.avant]
@@ -92,10 +105,48 @@ export default function App() {
     [enCours.envieId]
   );
 
+  /**
+   * Second tour de décharge. L'envie en cours est refermée sur l'intensité
+   * relevée, et une nouvelle repart de cette valeur : le journal garde donc
+   * la trace des deux passages plutôt que d'écraser le premier.
+   */
+  const repartirPourUnTour = useCallback(
+    async (intensiteRelevee, emotionSuivante) => {
+      if (enCours.envieId) {
+        const envies = await cloturerEnvie(enCours.envieId, {
+          apres: intensiteRelevee,
+          dechargeTerminee: true,
+        });
+        setEtat((precedent) => ({ ...precedent, envies }));
+      }
+
+      setEnCours((precedent) => ({
+        ...precedent,
+        avant: intensiteRelevee,
+        envieId: null,
+        passage: precedent.passage + 1,
+      }));
+
+      if (emotionSuivante === null) {
+        setEtape('emotion');
+        return;
+      }
+
+      const { envie, envies } = await enregistrerEnvie({
+        emotion: enCours.emotion.id,
+        avant: intensiteRelevee,
+      });
+      setEtat((precedent) => ({ ...precedent, envies }));
+      setEnCours((precedent) => ({ ...precedent, envieId: envie.id }));
+      setEtape('decharge');
+    },
+    [enCours.envieId, enCours.emotion]
+  );
+
   const confirmerRechute = useCallback(async () => {
     const { profil, rechutes } = await declarerRechute();
     setEtat((precedent) => ({ ...precedent, profil, rechutes }));
-    setEnCours({ avant: null, emotion: null, envieId: null });
+    setEnCours({ avant: null, emotion: null, envieId: null, passage: 0 });
     setEtape('accueil');
   }, []);
 
@@ -120,7 +171,12 @@ export default function App() {
         return (
           <CaptureScreen
             onChoisir={(niveau) => {
-              setEnCours({ avant: niveau, emotion: null, envieId: null });
+              setEnCours({
+                avant: niveau,
+                emotion: null,
+                envieId: null,
+                passage: 0,
+              });
               setEtape('emotion');
             }}
             onAbandonner={() => setEtape('accueil')}
@@ -135,7 +191,9 @@ export default function App() {
       case 'decharge':
         return (
           <DechargeScreen
+            key={enCours.passage}
             emotion={enCours.emotion}
+            intensite={enCours.avant}
             onTermine={() => setEtape('apres')}
             onInterrompre={async () => {
               await refermerEnvie(null, false);
@@ -147,12 +205,15 @@ export default function App() {
       case 'apres':
         return (
           <ApresScreen
+            key={enCours.passage}
             emotion={enCours.emotion}
             avant={enCours.avant}
             onFermer={async (apres) => {
               await refermerEnvie(apres, true);
               setEtape('accueil');
             }}
+            onReprendre={(apres) => repartirPourUnTour(apres, enCours.emotion)}
+            onChangerEmotion={(apres) => repartirPourUnTour(apres, null)}
             onDeclarerRechute={async (apres) => {
               await refermerEnvie(apres, true);
               setEtape('rechute');
@@ -175,7 +236,7 @@ export default function App() {
             profil={etat.profil}
             envies={etat.envies}
             onCapturer={() => {
-              setEnCours({ avant: null, emotion: null, envieId: null });
+              setEnCours({ avant: null, emotion: null, envieId: null, passage: 0 });
               setEtape('capture');
             }}
             onDeclarerRechute={() => setEtape('rechute')}
