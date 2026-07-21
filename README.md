@@ -24,7 +24,8 @@ l'ordinateur, que la commande affiche au démarrage.
 ```
 App.js                    le parcours, écran par écran
 src/theme.js              palette, typographie, espacements
-src/protocols.js          les 6 émotions et leurs 90 secondes
+src/protocols.js          les 7 déclencheurs et leurs 90 secondes
+src/sevrage.js            où on en est dans la difficulté du sevrage
 src/bodyMetrics.js        les estimations corporelles
 src/storage.js            la persistance locale (AsyncStorage)
 src/components/Orb.js     la braise — le seul élément animé
@@ -54,6 +55,7 @@ on décharge du vide.
 | Vide | Contact au corps coupé | Auto-contact et orientation lente |
 | Envie sociale | Réflexe de contexte | Réponse concurrente et phrase d'identité |
 | Automatique | Habitude hors conscience | Repérage de l'indice et plan si-alors |
+| Épuisement | Capacité à décider épuisée | Retirer de la demande, pas en ajouter |
 
 Au-delà de l'intensité 4 sur 5, le premier pas laisse la place à un
 **coupe-feu** : à ce niveau d'activation, demander de nommer ou de chercher ne

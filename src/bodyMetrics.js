@@ -71,7 +71,7 @@ export function indicateursCorporels(dateArret, maintenant = Date.now()) {
       valeur: clamp(souffle),
       unite: 'du gain attendu',
       teinte: colors.sauge,
-      note: 'Les cils bronchiques repoussent et se remettent à évacuer.',
+      note: "Les cils bronchiques repoussent et se remettent à évacuer. Une toux qui apparaît maintenant est le signe qu'ils fonctionnent, pas celui d'un problème.",
       echeance: "L'essentiel se joue sur 1 à 9 mois",
     },
     {

@@ -130,12 +130,12 @@ function constatPour(ecart, apres) {
   // à commenter un résultat.
   if (apres >= SEUIL_INTENSE) {
     if (ecart > 0) {
-      return "Ça a bougé, mais c'est encore haut. Une envie forte tient souvent plus de quatre-vingt-dix secondes — le second tour n'est pas un rattrapage, c'est la suite normale.";
+      return "Ça a bougé, mais c'est encore haut. Un pic d'envie dure trois à cinq minutes : quatre-vingt-dix secondes, c'est un tiers du chemin. Le second tour n'est pas un rattrapage, c'est la suite.";
     }
     if (ecart === 0) {
-      return "Ça tient. Ce n'est pas un échec du protocole : c'est le signe qu'il en faut un deuxième, ou qu'on n'a pas visé la bonne émotion.";
+      return "Ça tient — et c'est attendu. Un pic dure trois à cinq minutes, on en est à quatre-vingt-dix secondes. Soit il faut un deuxième tour, soit on n'a pas visé la bonne émotion.";
     }
-    return "Ça monte. C'est ce qui arrive quand ce qui est dessous est plus gros que l'envie — et c'est précisément là qu'un second tour change quelque chose.";
+    return "Ça monte. C'est ce qui arrive quand ce qui est dessous est plus gros que l'envie. Un pic met trois à cinq minutes à redescendre : c'est précisément là qu'un second tour change quelque chose.";
   }
 
   if (ecart >= 2) {

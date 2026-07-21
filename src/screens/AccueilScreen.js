@@ -3,12 +3,14 @@ import { StyleSheet, Text, View } from 'react-native';
 import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import Jauge from '../components/Jauge';
+import Phase from '../components/Phase';
 import { BoutonPlein, Lien } from '../components/Bouton';
 import {
   MENTION_ESTIMATION,
   formaterDuree,
   indicateursCorporels,
 } from '../bodyMetrics';
+import { MENTION_CHRONOLOGIE, phaseDuSevrage } from '../sevrage';
 import { colors, spacing, type } from '../theme';
 
 /**
@@ -25,6 +27,7 @@ export default function AccueilScreen({ profil, envies, onCapturer, onDeclarerRe
   }, []);
 
   const indicateurs = indicateursCorporels(profil.dateArret, instant);
+  const phase = phaseDuSevrage(profil.dateArret, instant);
   const traversees = envies.filter((envie) => envie.dechargeTerminee).length;
 
   return (
@@ -50,6 +53,12 @@ export default function AccueilScreen({ profil, envies, onCapturer, onDeclarerRe
           Aucune envie traversée pour l'instant. La première viendra.
         </Text>
       )}
+
+      <View style={styles.separateur} />
+
+      <Text style={styles.section}>Où tu en es</Text>
+      <Phase {...phase} />
+      <Text style={styles.mention}>{MENTION_CHRONOLOGIE}</Text>
 
       <View style={styles.separateur} />
 
@@ -101,7 +110,7 @@ const styles = StyleSheet.create({
   },
   section: {
     ...type.etiquette,
-    marginBottom: spacing.xs,
+    marginBottom: spacing.sm,
   },
   mention: {
     ...type.corps,

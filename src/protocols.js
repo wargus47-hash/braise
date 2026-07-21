@@ -306,9 +306,9 @@ export const EMOTIONS = [
 
     coupeFeu: {
       duree: 12,
-      titre: "Tu n'as pas besoin de disparaître.",
+      titre: "S'il y a un verre dans le décor, commence par là.",
       corps:
-        'Reste où tu es. Prends ton verre à deux mains. On travaille sur place, personne ne verra rien.',
+        "L'alcool fait sauter les décisions plus vite que tout le reste. Pose-le quatre-vingt-dix secondes — tu le reprendras après.",
       teinte: colors.braise,
       souffle: 3500,
       amplitude: 1.1,
@@ -335,9 +335,9 @@ export const EMOTIONS = [
       },
       {
         duree: 24,
-        titre: 'Occupe tes mains autrement, et tiens.',
+        titre: 'Occupe tes mains autrement, et reste où tu es.',
         corps:
-          "Le verre, les clés, les doigts croisés. Le geste comptait autant que la fumée : il lui faut un remplaçant, pas une interdiction.",
+          "Les clés, une bouteille d'eau, les doigts croisés. Le geste comptait autant que la fumée : il lui faut un remplaçant, pas une interdiction.",
         teinte: colors.ambre,
         souffle: 5500,
         amplitude: 0.8,
@@ -422,6 +422,63 @@ export const EMOTIONS = [
         teinte: colors.sauge,
         souffle: 7000,
         amplitude: 0.5,
+      },
+    ],
+  },
+
+  {
+    id: 'epuisement',
+    nom: 'Épuisement',
+    accroche: "Je n'ai plus de ressources",
+    teinte: colors.cendre,
+    mecanisme:
+      "Fatigue mentale accumulée. Ce n'est pas le manque : c'est la capacité à décider qui est vide. Un protocole exigeant aggraverait l'état qu'il prétend traiter — celui-ci demande le moins possible, et c'est délibéré.",
+    apres: "Tu n'as rien eu à tenir. C'était tout l'objectif.",
+
+    coupeFeu: {
+      duree: 20,
+      titre: "Tu n'as même pas à choisir quoi faire.",
+      corps:
+        "Pose le téléphone sur tes genoux, écran vers toi, et ne le tiens plus. Regarde la braise. Il n'y a rien d'autre à faire pendant une minute et demie.",
+      teinte: colors.cendre,
+      souffle: 9000,
+      amplitude: 0.25,
+    },
+
+    etapes: [
+      {
+        duree: 20,
+        titre: "Tu n'as pas craqué. Tu es vide.",
+        corps:
+          "Ce n'est pas la même chose. Résister demande des ressources, et il n'en reste pas à cette heure-ci.",
+        teinte: colors.cendre,
+        souffle: 9000,
+        amplitude: 0.3,
+      },
+      {
+        duree: 30,
+        titre: 'Ne fais rien de plus que respirer.',
+        corps:
+          "Pas d'exercice, pas de comptage, pas de rythme à suivre. Laisse l'air entrer et sortir comme il veut.",
+        teinte: colors.cendre,
+        souffle: 8000,
+        amplitude: 0.4,
+      },
+      {
+        duree: 24,
+        titre: 'Si tu peux t\'asseoir ou t\'adosser, fais-le maintenant.',
+        corps: "Le corps porte moins quand il est soutenu. C'est la seule chose qu'on te demande.",
+        teinte: colors.ambre,
+        souffle: 8000,
+        amplitude: 0.45,
+      },
+      {
+        duree: 16,
+        titre: "L'envie était une demande d'énergie.",
+        corps: "Elle ne sera pas satisfaite ici. Elle passera quand même.",
+        teinte: colors.sauge,
+        souffle: 7500,
+        amplitude: 0.4,
       },
     ],
   },

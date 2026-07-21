@@ -182,6 +182,34 @@ quelque chose pour plus tard au lieu de traiter l'instant.
 faudra d'autres ». Une habitude ne se coupe pas en une fois, et prétendre le
 contraire garantit la déception au prochain déclenchement.
 
+## Épuisement
+
+**C'est la septième catégorie, ajoutée après coup.** Les six premières
+venaient du dossier de vision. Celle-ci vient d'un constat : la fatigue
+mentale accumulée est un déclencheur à part entière, et elle n'avait sa place
+dans aucune des six. Ce n'est ni du stress, ni de l'ennui, ni du vide.
+
+**Mécanisme** — la capacité à décider est vide. Le point important est qu'elle
+opère indépendamment du manque de nicotine : plus on est épuisé mentalement,
+moins il reste de ressources pour ne pas suivre l'automatisme, même quand le
+manque physique est loin derrière. C'est un facteur régulièrement cité comme
+sous-estimé.
+
+**Levier — retirer de la demande.** C'est le seul protocole conçu pour
+demander moins que les autres, et c'est le cœur de sa conception : un
+protocole exigeant appliqué à quelqu'un d'épuisé aggrave précisément l'état
+qu'il prétend traiter. Il compte quatre pas au lieu de cinq, aucun exercice à
+compter, aucune recherche à faire. Le seul geste proposé est de s'adosser.
+
+Le coupe-feu va plus loin encore : il retire jusqu'à la décision de quoi
+faire, et jusqu'au fait de tenir le téléphone. *« Pose-le sur tes genoux et
+ne le tiens plus. Regarde la braise. »* C'est le seul moment de l'app où
+l'orbe devient l'activité plutôt que le décor.
+
+**Le premier pas fait une distinction qui compte** : *« tu n'as pas craqué,
+tu es vide — ce n'est pas la même chose »*. Confondre les deux produit de la
+culpabilité là où il n'y a qu'une réserve épuisée.
+
 ---
 
 ## Contre-indications et précautions
@@ -208,11 +236,52 @@ accompagnement. L'app ne doit jamais laisser croire qu'elle suffit.
 
 ---
 
+## La chronologie du sevrage
+
+Le tableau de bord affiche, au-dessus des mesures du corps, où en est la
+personne dans la **difficulté** — pas seulement dans la réparation. La raison
+est concrète : quelqu'un au deuxième jour voyait « monoxyde de carbone
+normalisé, 2 % de capacité respiratoire » pendant qu'il traversait le pire
+moment du sevrage. Techniquement exact, et complètement sourd.
+
+Les six phases, dans [`src/sevrage.js`](../src/sevrage.js) :
+
+| Phase | Bornes | Ce qu'elle dit |
+| --- | --- | --- |
+| Les premières heures | 0 – 24 h | Le plus dur n'est pas encore là |
+| Le pic | J1 – J4 | Ce que tu traverses est le maximum |
+| Fin de la première semaine | J4 – J8 | La fenêtre où les reprises sont les plus fréquentes |
+| Le manque physique s'efface | J8 – J21 | Ce qui reste devient contextuel |
+| Le terrain contextuel | J21 – J90 | Plus long à défaire, moins douloureux |
+| La vigilance discrète | J90 et au-delà | Le risque ressemble à « j'en fume une, je gère » |
+
+Deux choix méritent d'être signalés.
+
+**« Ce que tu traverses en ce moment est le maximum de ce que tu
+traverseras. »** C'est l'information la plus utile de tout le tableau de bord
+au moment où elle s'affiche, et c'est aussi la plus vérifiable — le pic du
+manque physique se situe autour du deuxième au troisième jour.
+
+**La dernière phase ne rassure pas, elle avertit.** Passé trois mois, le
+risque ne ressemble plus à une envie : il ressemble à un moment de confiance.
+« J'en fume une, je gère » précède le plus souvent une reprise complète, et
+elle arrive quand tout va bien. C'est la seule phase dont le texte se durcit
+au lieu de s'adoucir.
+
+**Sur les sources.** Les bornes viennent de synthèses de sources spécialisées
+sur le sevrage, pas d'une lecture directe des études. L'app affiche donc
+« repères moyens » et non une attribution institutionnelle : citer une
+autorité de santé de seconde main dans l'interface d'une app de santé serait
+une garantie qu'on n'est pas en mesure de donner.
+
+---
+
 ## Ce qui reste ouvert
 
-- **Les 90 secondes** sont un cadre, pas une donnée physiologique. Une envie
-  forte dure souvent plus longtemps, d'où la seconde passe proposée quand
-  l'intensité reste haute. Le format vaut surtout parce qu'il est tenable, pas
+- **Les 90 secondes** sont un cadre, pas une donnée physiologique. Un pic
+  d'envie dure plutôt trois à cinq minutes — ce qui fait de la seconde passe
+  la norme et non le rattrapage, et c'est maintenant ce que dit le texte de
+  l'écran de fin. Le format de 90 secondes vaut parce qu'il est tenable, pas
   parce que 90 est un chiffre juste.
 - **Le texte à lire** est probablement le mauvais canal pour du somatique. On
   demande au corps de lâcher tout en obligeant les yeux à fixer un écran.

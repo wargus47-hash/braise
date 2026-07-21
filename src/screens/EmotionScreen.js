@@ -20,7 +20,14 @@ export default function EmotionScreen({ onChoisir, onRetour }) {
       </Text>
 
       <View style={styles.grille}>
-        {EMOTIONS.map((emotion) => (
+        {EMOTIONS.map((emotion, index) => {
+          // Une carte orpheline en fin de grille prend toute la largeur.
+          // Ça tombe bien : la dernière est « Épuisement », qui n'est pas une
+          // émotion mais un état, et mérite d'être posée à part.
+          const orpheline =
+            index === EMOTIONS.length - 1 && EMOTIONS.length % 2 === 1;
+
+          return (
           <Pressable
             key={emotion.id}
             onPress={() => {
@@ -29,6 +36,7 @@ export default function EmotionScreen({ onChoisir, onRetour }) {
             }}
             style={({ pressed }) => [
               styles.carte,
+              orpheline && styles.cartePleine,
               {
                 borderColor: pressed ? emotion.teinte : colors.charbonBord,
                 backgroundColor: pressed
@@ -41,7 +49,8 @@ export default function EmotionScreen({ onChoisir, onRetour }) {
             <Text style={styles.nom}>{emotion.nom}</Text>
             <Text style={styles.accroche}>{emotion.accroche}</Text>
           </Pressable>
-        ))}
+          );
+        })}
       </View>
 
       <Lien onPress={onRetour} style={styles.retour}>
@@ -74,6 +83,10 @@ const styles = StyleSheet.create({
     padding: spacing.sm + 2,
     marginBottom: spacing.sm,
     justifyContent: 'flex-end',
+  },
+  cartePleine: {
+    width: '100%',
+    minHeight: 96,
   },
   point: {
     width: 8,
