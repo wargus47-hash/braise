@@ -93,11 +93,32 @@ n'est jamais effacé.
 
 ## Stockage
 
-Trois clés dans AsyncStorage, versionnées pour pouvoir migrer plus tard :
+Quatre clés dans AsyncStorage, versionnées pour pouvoir migrer plus tard :
 
 - `braise:v1:profil` : la date d'arrêt en cours
 - `braise:v1:envies` : chaque envie : émotion, intensité avant et après
-- `braise:v1:rechutes` : l'historique des cigarettes déclarées
+- `braise:v1:rechutes` : les cigarettes déclarées, **avec la date d'arrêt
+  qu'elles ont remplacée**, ce qui rend l'annulation possible
+- `braise:v1:reglages` : les préférences, pour l'instant le son seul
+
+Une rechute déclarée reste annulable pendant une heure. Sans cette date
+conservée, un appui malheureux effaçait définitivement un compteur de
+plusieurs mois.
+
+## Le signal pendant les exercices
+
+Suivre le rond oblige à regarder l'écran, alors que fermer les yeux serait
+préférable. À chaque changement de phase, l'app envoie donc un repère :
+
+- **Sur téléphone**, une vibration. Franche à l'inspiration, double et légère
+  à l'expiration. Silencieuse, donc utilisable partout.
+- **Sur navigateur**, une note douce fabriquée à la volée, montante à
+  l'inspiration et descendante à l'expiration. iOS n'autorise pas la
+  vibration sur une page web, d'où ce second canal.
+
+Le son est **coupé par défaut** et s'active depuis l'écran d'exercice. Un
+bruit surprise pendant une pause entre collègues serait le contraire du
+service rendu.
 
 ## Pas encore construit
 

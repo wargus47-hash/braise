@@ -9,11 +9,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const CLE_PROFIL = 'braise:v1:profil';
 const CLE_ENVIES = 'braise:v1:envies';
 const CLE_RECHUTES = 'braise:v1:rechutes';
+const CLE_REGLAGES = 'braise:v1:reglages';
+
+/** Combien de temps on peut revenir sur une rechute déclarée. */
+export const DELAI_ANNULATION_MS = 60 * 60 * 1000;
 
 const ETAT_VIDE = {
   profil: null, // { dateArret: ISO, creeLe: ISO }
   envies: [],
   rechutes: [],
+  reglages: { son: false }, // le son est coupé par défaut, voir src/signal.js
 };
 
 async function lireJSON(cle, defaut) {
@@ -37,12 +42,19 @@ async function ecrireJSON(cle, valeur) {
 
 /** Tout l'état persistant, en une lecture. */
 export async function chargerEtat() {
-  const [profil, envies, rechutes] = await Promise.all([
+  const [profil, envies, rechutes, reglages] = await Promise.all([
     lireJSON(CLE_PROFIL, ETAT_VIDE.profil),
     lireJSON(CLE_ENVIES, ETAT_VIDE.envies),
     lireJSON(CLE_RECHUTES, ETAT_VIDE.rechutes),
+    lireJSON(CLE_REGLAGES, ETAT_VIDE.reglages),
   ]);
-  return { profil, envies, rechutes };
+  return { profil, envies, rechutes, reglages: { ...ETAT_VIDE.reglages, ...reglages } };
+}
+
+/** Les préférences, pour l'instant uniquement le son pendant les exercices. */
+export async function enregistrerReglages(reglages) {
+  await ecrireJSON(CLE_REGLAGES, reglages);
+  return reglages;
 }
 
 /** Premier lancement : on pose la date et l'heure d'arrêt. */
@@ -97,7 +109,14 @@ export async function declarerRechute(quand = new Date()) {
   ]);
 
   const horodatage = new Date(quand).toISOString();
-  const suivantes = [{ quand: horodatage }, ...rechutes];
+
+  // On garde la date d'arrêt qu'on écrase. Sans elle, un appui malheureux
+  // effacerait pour toujours un compteur de plusieurs mois, et c'est
+  // exactement ce qui se passait avant.
+  const suivantes = [
+    { quand: horodatage, dateArretPrecedente: profil?.dateArret ?? null },
+    ...rechutes,
+  ];
   const profilSuivant = { ...(profil ?? {}), dateArret: horodatage };
 
   await Promise.all([
@@ -108,8 +127,42 @@ export async function declarerRechute(quand = new Date()) {
   return { rechutes: suivantes, profil: profilSuivant };
 }
 
+/**
+ * Revenir sur la dernière rechute déclarée, et rendre au compteur la date
+ * qu'il avait avant. Rien ne remplace la possibilité de se tromper.
+ *
+ * Les rechutes enregistrées avant l'existence de ce champ n'ont pas de date
+ * précédente : dans ce cas on refuse plutôt que d'inventer une valeur.
+ */
+export async function annulerDerniereRechute() {
+  const [rechutes, profil] = await Promise.all([
+    lireJSON(CLE_RECHUTES, []),
+    lireJSON(CLE_PROFIL, null),
+  ]);
+
+  const derniere = rechutes[0];
+  if (!derniere?.dateArretPrecedente) return null;
+
+  const suivantes = rechutes.slice(1);
+  const profilSuivant = { ...(profil ?? {}), dateArret: derniere.dateArretPrecedente };
+
+  await Promise.all([
+    ecrireJSON(CLE_RECHUTES, suivantes),
+    ecrireJSON(CLE_PROFIL, profilSuivant),
+  ]);
+
+  return { rechutes: suivantes, profil: profilSuivant };
+}
+
+/** Peut-on encore revenir sur la dernière rechute ? */
+export function rechuteAnnulable(rechutes, maintenant = Date.now()) {
+  const derniere = rechutes?.[0];
+  if (!derniere?.dateArretPrecedente) return false;
+  return maintenant - new Date(derniere.quand).getTime() < DELAI_ANNULATION_MS;
+}
+
 /** Repartir de zéro, pour les tests et pour l'utilisateur qui le demande. */
 export async function toutEffacer() {
-  await AsyncStorage.multiRemove([CLE_PROFIL, CLE_ENVIES, CLE_RECHUTES]);
+  await AsyncStorage.multiRemove([CLE_PROFIL, CLE_ENVIES, CLE_RECHUTES, CLE_REGLAGES]);
   return ETAT_VIDE;
 }

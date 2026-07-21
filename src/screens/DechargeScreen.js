@@ -6,6 +6,7 @@ import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import { Lien, vibrer } from '../components/Bouton';
 import { DUREE_PROTOCOLE, guidageA, jalons, protocolePour } from '../protocols';
+import { SON_DISPONIBLE, signalerPhase } from '../signal';
 import { alpha, colors, spacing, type } from '../theme';
 
 /**
@@ -15,7 +16,14 @@ import { alpha, colors, spacing, type } from '../theme';
  * les battements. Si le téléphone ralentit l'app en arrière-plan ou si
  * l'onglet passe en veille, le protocole reste à l'heure.
  */
-export default function DechargeScreen({ emotion, intensite, onTermine, onInterrompre }) {
+export default function DechargeScreen({
+  emotion,
+  intensite,
+  son = false,
+  onBasculerSon,
+  onTermine,
+  onInterrompre,
+}) {
   // L'écran reste allumé le temps du protocole, et seulement ce temps-là :
   // plusieurs pas demandent de fermer les yeux ou de lâcher le téléphone,
   // et une mise en veille au milieu casse la séquence.
@@ -76,6 +84,17 @@ export default function DechargeScreen({ emotion, intensite, onTermine, onInterr
     }).start();
   }, [index, fonduTexte]);
 
+  // Un signal à chaque changement de phase, pour pouvoir fermer les yeux.
+  const cleGuide = guide ? `${index}-${guide.cle}` : null;
+  const ouvreGuide = guide?.ouvre;
+  const sonRef = useRef(son);
+  sonRef.current = son;
+
+  useEffect(() => {
+    if (cleGuide === null) return;
+    signalerPhase(ouvreGuide, sonRef.current);
+  }, [cleGuide, ouvreGuide]);
+
   const restant = Math.max(0, Math.ceil(DUREE_PROTOCOLE - seconde));
   const avancement = `${Math.min(100, (seconde / DUREE_PROTOCOLE) * 100)}%`;
 
@@ -121,6 +140,17 @@ export default function DechargeScreen({ emotion, intensite, onTermine, onInterr
 
       <View style={styles.pied}>
         <Text style={styles.restant}>{restant} s</Text>
+
+        {SON_DISPONIBLE ? (
+          <Lien
+            onPress={onBasculerSon}
+            teinte={son ? colors.sauge : colors.cendre}
+            style={styles.son}
+          >
+            {son ? 'Couper le son' : 'Activer le son pour fermer les yeux'}
+          </Lien>
+        ) : null}
+
         <Lien onPress={onInterrompre} style={styles.interrompre}>
           Arrêter
         </Lien>
@@ -184,6 +214,9 @@ const styles = StyleSheet.create({
   restant: {
     ...type.etiquette,
     letterSpacing: 2,
+    marginBottom: spacing.sm,
+  },
+  son: {
     marginBottom: spacing.sm,
   },
   interrompre: {

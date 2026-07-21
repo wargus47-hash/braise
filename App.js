@@ -20,11 +20,13 @@ import RechuteScreen from './src/screens/RechuteScreen';
 import UneSeuleScreen from './src/screens/UneSeuleScreen';
 
 import {
+  annulerDerniereRechute,
   chargerEtat,
   cloturerEnvie,
   declarerRechute,
   definirDateArret,
   enregistrerEnvie,
+  enregistrerReglages,
 } from './src/storage';
 import { colors } from './src/theme';
 
@@ -45,7 +47,12 @@ export default function App() {
     Inter_600SemiBold,
   });
 
-  const [etat, setEtat] = useState({ profil: null, envies: [], rechutes: [] });
+  const [etat, setEtat] = useState({
+    profil: null,
+    envies: [],
+    rechutes: [],
+    reglages: { son: false },
+  });
   const [charge, setCharge] = useState(false);
   const [etape, setEtape] = useState('depart');
 
@@ -151,6 +158,24 @@ export default function App() {
     setEtape('accueil');
   }, []);
 
+  const revenirSurLaRechute = useCallback(async () => {
+    const restaure = await annulerDerniereRechute();
+    if (!restaure) return;
+    setEtat((precedent) => ({
+      ...precedent,
+      profil: restaure.profil,
+      rechutes: restaure.rechutes,
+    }));
+  }, []);
+
+  const basculerSon = useCallback(async () => {
+    setEtat((precedent) => {
+      const reglages = { ...precedent.reglages, son: !precedent.reglages?.son };
+      enregistrerReglages(reglages);
+      return { ...precedent, reglages };
+    });
+  }, []);
+
   if (!policesPretes || !charge) {
     return <View style={styles.attente} />;
   }
@@ -195,6 +220,8 @@ export default function App() {
             key={enCours.passage}
             emotion={enCours.emotion}
             intensite={enCours.avant}
+            son={etat.reglages?.son ?? false}
+            onBasculerSon={basculerSon}
             onTermine={() => setEtape('apres')}
             onInterrompre={async () => {
               await refermerEnvie(null, false);
@@ -249,12 +276,14 @@ export default function App() {
           <AccueilScreen
             profil={etat.profil}
             envies={etat.envies}
+            rechutes={etat.rechutes}
             onCapturer={() => {
               setEnCours({ avant: null, emotion: null, envieId: null, passage: 0 });
               setEtape('capture');
             }}
             onUneSeule={() => setEtape('une-seule')}
             onDeclarerRechute={() => setEtape('rechute')}
+            onAnnulerRechute={revenirSurLaRechute}
           />
         );
     }

@@ -4,13 +4,15 @@ import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import Jauge from '../components/Jauge';
 import Phase from '../components/Phase';
-import { BoutonPlein, Lien } from '../components/Bouton';
+import { BoutonDiscret, BoutonPlein, Lien } from '../components/Bouton';
+import { rechuteAnnulable } from '../storage';
 import {
   MENTION_ESTIMATION,
   formaterDuree,
   indicateursCorporels,
 } from '../bodyMetrics';
 import { MENTION_CHRONOLOGIE, PHASES, phaseDuSevrage } from '../sevrage';
+import { bilanDesEnvies, phraseDuBilan } from '../bilan';
 import { alpha, colors, spacing, type } from '../theme';
 
 // Renseigné au moment de la construction du site. Vide en développement.
@@ -23,9 +25,11 @@ const VERSION = process.env.EXPO_PUBLIC_BUILD ?? '';
 export default function AccueilScreen({
   profil,
   envies,
+  rechutes,
   onCapturer,
   onUneSeule,
   onDeclarerRechute,
+  onAnnulerRechute,
 }) {
   const [instant, setInstant] = useState(Date.now());
 
@@ -37,7 +41,10 @@ export default function AccueilScreen({
 
   const indicateurs = indicateursCorporels(profil.dateArret, instant);
   const phase = phaseDuSevrage(profil.dateArret, instant);
-  const traversees = envies.filter((envie) => envie.dechargeTerminee).length;
+  const annulable = rechuteAnnulable(rechutes, instant);
+  const bilan = bilanDesEnvies(envies);
+  const phrase = phraseDuBilan(bilan);
+  const traversees = bilan.traversees;
 
   return (
     <Ecran defilable>
@@ -66,6 +73,20 @@ export default function AccueilScreen({
         </Text>
       )}
 
+      {/* La preuve la plus solide qu'on puisse donner : ses propres chiffres,
+          pas une moyenne de brochure. */}
+      {phrase ? (
+        <View style={styles.bilan}>
+          {bilan.baisseArrondie > 0 ? (
+            <Text style={styles.bilanChiffre}>
+              {'−'}
+              {bilan.baisseArrondie}
+            </Text>
+          ) : null}
+          <Text style={styles.bilanTexte}>{phrase}</Text>
+        </View>
+      ) : null}
+
       <View style={styles.separateur} />
 
       <Text style={styles.section}>Où tu en es</Text>
@@ -87,6 +108,20 @@ export default function AccueilScreen({
       ))}
 
       <Text style={styles.mention}>{MENTION_ESTIMATION}</Text>
+
+      {/* Une rechute déclarée par erreur effaçait un compteur de plusieurs
+          mois, sans retour possible. On laisse une heure pour se reprendre. */}
+      {annulable ? (
+        <View style={styles.annulation}>
+          <Text style={styles.annulationTexte}>
+            Tu viens de déclarer une cigarette. Si c'était une fausse
+            manipulation, tu peux encore revenir en arrière.
+          </Text>
+          <BoutonDiscret onPress={onAnnulerRechute} teinte={colors.sauge}>
+            Annuler, je n'ai pas fumé
+          </BoutonDiscret>
+        </View>
+      ) : null}
 
       <Lien onPress={onDeclarerRechute} style={styles.rechute}>
         J'ai fumé une cigarette
@@ -126,6 +161,29 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'center',
   },
+  bilan: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: alpha(colors.or, 0.3),
+    borderRadius: 14,
+    backgroundColor: colors.charbonClair,
+    padding: spacing.sm + 2,
+    marginTop: spacing.md,
+  },
+  bilanChiffre: {
+    fontFamily: type.question.fontFamily,
+    fontSize: 34,
+    lineHeight: 40,
+    color: colors.or,
+    marginRight: spacing.sm,
+  },
+  bilanTexte: {
+    ...type.corps,
+    fontSize: 13,
+    lineHeight: 19,
+    flexShrink: 1,
+  },
   separateur: {
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.charbonBord,
@@ -143,6 +201,20 @@ const styles = StyleSheet.create({
   },
   uneSeule: {
     marginTop: spacing.md,
+  },
+  annulation: {
+    borderWidth: 1,
+    borderColor: alpha(colors.sauge, 0.35),
+    borderRadius: 14,
+    backgroundColor: colors.charbonClair,
+    padding: spacing.md,
+    marginTop: spacing.xl,
+  },
+  annulationTexte: {
+    ...type.corps,
+    fontSize: 13,
+    lineHeight: 19,
+    marginBottom: spacing.sm,
   },
   rechute: {
     marginTop: spacing.xl,
