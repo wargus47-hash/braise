@@ -13,6 +13,7 @@ import {
 } from '../bodyMetrics';
 import { MENTION_CHRONOLOGIE, PHASES, phaseDuSevrage } from '../sevrage';
 import { bilanDesEnvies, phraseDuBilan } from '../bilan';
+import { enviesAvantTailleMax, etatDeLaBraise, phraseDuProchainAge } from '../braise';
 import { alpha, colors, spacing, type } from '../theme';
 
 // Renseigné au moment de la construction du site. Vide en développement.
@@ -46,11 +47,29 @@ export default function AccueilScreen({
   const phrase = phraseDuBilan(bilan);
   const traversees = bilan.traversees;
 
+  // La braise change de couleur avec le temps sans fumer, et grandit avec
+  // les envies traversées. Une rechute la fait redevenir chaude, mais ne lui
+  // reprend jamais sa taille.
+  const braise = etatDeLaBraise(profil.dateArret, traversees, instant);
+  const prochainAge = phraseDuProchainAge(braise);
+  const enviesRestantes = enviesAvantTailleMax(traversees);
+
   return (
     <Ecran defilable>
       <View style={styles.entete}>
-        <Orb color={colors.sauge} size={104} breath={7000} amplitude={0.7} />
+        <Orb
+          color={braise.teinte}
+          size={braise.taille}
+          breath={braise.souffle}
+          amplitude={braise.amplitude}
+        />
       </View>
+
+      <Text style={[styles.nomBraise, { color: braise.teinte }]}>{braise.nom}</Text>
+      <Text style={styles.descriptionBraise}>
+        {braise.description}
+        {prochainAge ? ` ${prochainAge}` : ''}
+      </Text>
 
       {/* Pas « sans fumer depuis ». Tant que la situation est décrite par ce
           qui manque, l'arrêt reste vécu comme une privation. Et c'est cette
@@ -65,11 +84,14 @@ export default function AccueilScreen({
       {traversees > 0 ? (
         <Text style={styles.traversees}>
           {traversees} envie{traversees > 1 ? 's' : ''} traversée
-          {traversees > 1 ? 's' : ''} jusqu'au bout
+          {traversees > 1 ? 's' : ''} jusqu'au bout.{' '}
+          {enviesRestantes > 0
+            ? `Chacune fait grandir ta braise, encore ${enviesRestantes}.`
+            : 'Ta braise a fini de grandir.'}
         </Text>
       ) : (
         <Text style={styles.traversees}>
-          Tu n'as pas encore traversé d'envie. La première viendra.
+          Tu n'as pas encore traversé d'envie. La première fera grandir ta braise.
         </Text>
       )}
 
@@ -139,6 +161,20 @@ const styles = StyleSheet.create({
   entete: {
     alignItems: 'center',
     marginTop: spacing.md,
+  },
+  nomBraise: {
+    ...type.etiquette,
+    textAlign: 'center',
+    marginTop: spacing.sm,
+  },
+  descriptionBraise: {
+    ...type.murmure,
+    fontSize: 15,
+    lineHeight: 23,
+    textAlign: 'center',
+    marginTop: spacing.xs,
+    marginBottom: spacing.lg,
+    paddingHorizontal: spacing.sm,
   },
   etiquette: {
     ...type.etiquette,

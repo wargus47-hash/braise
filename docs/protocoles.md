@@ -419,6 +419,54 @@ protocole de la fatigue dit « ne fais rien de plus que respirer, pas
 d'exercice, pas de comptage ». Lui imposer un rythme contredirait tout son
 principe.
 
+## Pourquoi la braise grandit, et pourquoi ce n'est pas un animal
+
+L'idée de départ était un petit animal qui grandit au fil des réussites,
+comme l'arbre de Forest. L'intention est juste : le tableau de bord ne parle
+qu'en chiffres, il manquait une représentation vivante du chemin parcouru.
+
+La forme, elle, ne convenait pas, pour trois raisons.
+
+**Un animal qu'on mérite réinstalle le cadrage de la privation.** On a retiré
+« sans fumer depuis » précisément parce que définir l'état par ce qui manque
+entretient la dépendance psychologique. Une récompense qu'on gagne en
+résistant transforme l'arrêt en performance, ce qui est le même piège sous
+une autre forme.
+
+**Un animal qui souffre rend la rechute culpabilisante.** C'est
+l'objection décisive. S'il maigrit, s'attriste ou meurt quand on fume, l'app
+devient punitive au moment exact où elle ne doit pas l'être. Une app de
+concentration peut se permettre de tuer un arbre ; une app de sevrage ne peut
+pas laisser croire à quelqu'un qu'il a tué quelque chose. Et celui qui
+culpabilise cesse d'ouvrir l'app, donc on perd la personne qui en a le plus
+besoin.
+
+**Un animal entre en concurrence avec la braise.** Le dossier de vision est
+explicite : c'est le seul élément animé, et il porte toute l'émotion à lui
+seul. Deux êtres vivants coupent l'identité en deux.
+
+### La version retenue
+
+C'est la braise qui grandit et change, avec deux entrées distinctes :
+
+| Entrée | Effet |
+| --- | --- |
+| Le temps sans fumer | Sa couleur et son rythme, du rouge vif agité à l'or lent |
+| Les envies traversées | Sa taille, de 96 à 148 pixels |
+
+Six âges, alignés sur la réalité du sevrage : braise vive, braise haute,
+braise qui tient, braise calme, braise douce, braise de fond. L'app annonce
+le prochain changement, ce qui donne un horizon sans rien promettre.
+
+**La règle qui fait tenir l'ensemble : elle ne meurt jamais.** Après une
+cigarette, elle redevient chaude, parce que c'est vrai et que le corps
+repart bien de zéro. Mais **elle garde sa taille**, parce que les envies
+traversées ne s'effacent pas. C'était déjà la règle du stockage, elle devient
+une règle visible.
+
+Vérifié : après 120 jours et 22 envies, une rechute fait passer la braise de
+dorée à orange en conservant exactement ses 127 pixels.
+
 ## Contre-indications et précautions
 
 **Le froid.** Les protocoles disent *poignets et nuque*, jamais l'immersion du
