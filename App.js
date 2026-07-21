@@ -1,0 +1,197 @@
+import { useCallback, useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+// Import par sous-chemin, et non depuis la racine du paquet : sinon Metro
+// embarque les dix-huit graisses de chaque famille alors qu'on en utilise cinq.
+import { Fraunces_300Light } from '@expo-google-fonts/fraunces/300Light';
+import { Fraunces_400Regular } from '@expo-google-fonts/fraunces/400Regular';
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+
+import DepartScreen from './src/screens/DepartScreen';
+import AccueilScreen from './src/screens/AccueilScreen';
+import CaptureScreen from './src/screens/CaptureScreen';
+import EmotionScreen from './src/screens/EmotionScreen';
+import DechargeScreen from './src/screens/DechargeScreen';
+import ApresScreen from './src/screens/ApresScreen';
+import RechuteScreen from './src/screens/RechuteScreen';
+
+import {
+  chargerEtat,
+  cloturerEnvie,
+  declarerRechute,
+  definirDateArret,
+  enregistrerEnvie,
+} from './src/storage';
+import { colors } from './src/theme';
+
+/**
+ * Braise — Phase 1.
+ *
+ * Le parcours est linéaire : accueil → capture → émotion → décharge →
+ * après → accueil. Pas de navigateur, juste une étape courante — quand la
+ * Phase 2 amènera des écrans qui se croisent, ce sera le moment d'en poser
+ * un vrai.
+ */
+export default function App() {
+  const [policesPretes] = useFonts({
+    Fraunces_300Light,
+    Fraunces_400Regular,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+  });
+
+  const [etat, setEtat] = useState({ profil: null, envies: [], rechutes: [] });
+  const [charge, setCharge] = useState(false);
+  const [etape, setEtape] = useState('depart');
+
+  // Ce qui n'a de sens que le temps d'une envie, et qu'on ne persiste pas tel quel.
+  const [enCours, setEnCours] = useState({ avant: null, emotion: null, envieId: null });
+
+  useEffect(() => {
+    let vivant = true;
+    chargerEtat().then((stocke) => {
+      if (!vivant) return;
+      setEtat(stocke);
+      setEtape(stocke.profil ? 'accueil' : 'depart');
+      setCharge(true);
+    });
+    return () => {
+      vivant = false;
+    };
+  }, []);
+
+  const demarrer = useCallback(async (date) => {
+    const profil = await definirDateArret(date);
+    setEtat((precedent) => ({ ...precedent, profil }));
+    setEtape('accueil');
+  }, []);
+
+  const choisirEmotion = useCallback(
+    async (emotion) => {
+      const { envie, envies } = await enregistrerEnvie({
+        emotion: emotion.id,
+        avant: enCours.avant,
+      });
+      setEtat((precedent) => ({ ...precedent, envies }));
+      setEnCours((precedent) => ({ ...precedent, emotion, envieId: envie.id }));
+      setEtape('decharge');
+    },
+    [enCours.avant]
+  );
+
+  const refermerEnvie = useCallback(
+    async (apres, dechargeTerminee) => {
+      if (!enCours.envieId) return;
+      const envies = await cloturerEnvie(enCours.envieId, { apres, dechargeTerminee });
+      setEtat((precedent) => ({ ...precedent, envies }));
+    },
+    [enCours.envieId]
+  );
+
+  const confirmerRechute = useCallback(async () => {
+    const { profil, rechutes } = await declarerRechute();
+    setEtat((precedent) => ({ ...precedent, profil, rechutes }));
+    setEnCours({ avant: null, emotion: null, envieId: null });
+    setEtape('accueil');
+  }, []);
+
+  if (!policesPretes || !charge) {
+    return <View style={styles.attente} />;
+  }
+
+  return (
+    <View style={styles.racine}>
+      <StatusBar style="light" />
+      {rendre()}
+    </View>
+  );
+
+  function rendre() {
+    if (!etat.profil || etape === 'depart') {
+      return <DepartScreen onValider={demarrer} />;
+    }
+
+    switch (etape) {
+      case 'capture':
+        return (
+          <CaptureScreen
+            onChoisir={(niveau) => {
+              setEnCours({ avant: niveau, emotion: null, envieId: null });
+              setEtape('emotion');
+            }}
+            onAbandonner={() => setEtape('accueil')}
+          />
+        );
+
+      case 'emotion':
+        return (
+          <EmotionScreen onChoisir={choisirEmotion} onRetour={() => setEtape('capture')} />
+        );
+
+      case 'decharge':
+        return (
+          <DechargeScreen
+            emotion={enCours.emotion}
+            onTermine={() => setEtape('apres')}
+            onInterrompre={async () => {
+              await refermerEnvie(null, false);
+              setEtape('accueil');
+            }}
+          />
+        );
+
+      case 'apres':
+        return (
+          <ApresScreen
+            emotion={enCours.emotion}
+            avant={enCours.avant}
+            onFermer={async (apres) => {
+              await refermerEnvie(apres, true);
+              setEtape('accueil');
+            }}
+            onDeclarerRechute={async (apres) => {
+              await refermerEnvie(apres, true);
+              setEtape('rechute');
+            }}
+          />
+        );
+
+      case 'rechute':
+        return (
+          <RechuteScreen
+            onConfirmer={confirmerRechute}
+            onAnnuler={() => setEtape('accueil')}
+          />
+        );
+
+      case 'accueil':
+      default:
+        return (
+          <AccueilScreen
+            profil={etat.profil}
+            envies={etat.envies}
+            onCapturer={() => {
+              setEnCours({ avant: null, emotion: null, envieId: null });
+              setEtape('capture');
+            }}
+            onDeclarerRechute={() => setEtape('rechute')}
+          />
+        );
+    }
+  }
+}
+
+const styles = StyleSheet.create({
+  racine: {
+    flex: 1,
+    backgroundColor: colors.charbon,
+  },
+  attente: {
+    flex: 1,
+    backgroundColor: colors.charbon,
+  },
+});

@@ -1,0 +1,91 @@
+# Braise — Phase 1
+
+L'app qui aide à arrêter de fumer en traitant l'envie comme une émotion à
+décharger, pas un ennemi à combattre.
+
+Cette phase contient le cœur, et rien d'autre : capture d'envie, choix de
+l'émotion déclenchante, protocole de décharge de 90 secondes, tableau de bord
+corporel. Aucune donnée ne sort de l'appareil.
+
+## Lancer l'app
+
+```bash
+npm install        # une seule fois
+npm run web        # dans le navigateur
+npm start          # QR code pour Expo Go, sur téléphone
+```
+
+Le serveur écoute sur `http://localhost:8081`. Pour l'ouvrir depuis ton
+téléphone sur le même Wi-Fi, remplace `localhost` par l'adresse IP locale de
+l'ordinateur, que la commande affiche au démarrage.
+
+## Ce qu'il y a dans le dossier
+
+```
+App.js                    le parcours, écran par écran
+src/theme.js              palette, typographie, espacements
+src/protocols.js          les 6 émotions et leurs 90 secondes
+src/bodyMetrics.js        les estimations corporelles
+src/storage.js            la persistance locale (AsyncStorage)
+src/components/Orb.js     la braise — le seul élément animé
+src/screens/              un fichier par écran
+```
+
+## Le parcours
+
+```
+départ (une seule fois)
+   └── accueil / tableau de bord
+         ├── « J'ai une envie » → intensité → émotion → 90 s → intensité → accueil
+         └── « J'ai fumé une cigarette » → confirmation → compteur remis à zéro
+```
+
+## Les six protocoles
+
+Chacun dure exactement 90 secondes mais n'a ni le même texte, ni le même
+découpage, ni le même rythme d'orbe — on ne décharge pas de la colère comme
+on décharge du vide.
+
+| Émotion | Ce sur quoi le protocole agit |
+| --- | --- |
+| Stress | Soupir physiologique, relâchement mâchoire et épaules |
+| Ennui | Activation motrice rapide puis réorientation sensorielle |
+| Colère | Décharge isométrique et expiration sonore |
+| Vide | Auto-contact et réorientation lente |
+| Envie sociale | Nommer ce que la cigarette tenait, occuper les mains |
+| Automatique | Interruption du geste, repérage du déclencheur |
+
+Le découpage vit dans [src/protocols.js](src/protocols.js). Une vérification en
+mode développement avertit dans la console si un protocole ne tombe plus sur
+90 secondes.
+
+## Les estimations corporelles
+
+Ce sont des modèles de population, pas des mesures — l'app le dit à l'écran.
+
+- **Monoxyde de carbone** — demi-vie de la carboxyhémoglobine ≈ 4,5 h à l'air
+  libre, sang quasiment nettoyé en 24 h.
+- **Capacité respiratoire** — amélioration progressive étalée sur 1 à 9 mois.
+- **Récepteurs dopaminergiques** — la densité des récepteurs nicotiniques
+  redescend vers celle d'un non-fumeur en 2 à 3 mois environ.
+
+Une rechute déclarée remet le compteur *et* ces trois courbes à zéro, parce
+que c'est ce qui se passe réellement. L'historique des envies traversées, lui,
+n'est jamais effacé.
+
+## Stockage
+
+Trois clés dans AsyncStorage, versionnées pour pouvoir migrer plus tard :
+
+- `braise:v1:profil` — la date d'arrêt en cours
+- `braise:v1:envies` — chaque envie : émotion, intensité avant et après
+- `braise:v1:rechutes` — l'historique des cigarettes déclarées
+
+## Pas encore construit
+
+Tout le reste de la vision : motivation d'ancrage (Phase 0), cartographie des
+patterns (Phase 2), SOS pair-à-pair (Phase 3), contrat d'engagement (Phase 4),
+détection vocale (Phase 5).
+
+Le dossier de vision produit reste hors dépôt (voir `.gitignore`) : il contient
+le modèle économique et les tarifs envisagés.

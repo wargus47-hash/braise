@@ -1,0 +1,143 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import Ecran from '../components/Ecran';
+import Orb from '../components/Orb';
+import { Lien, vibrer } from '../components/Bouton';
+import { DUREE_PROTOCOLE, jalons } from '../protocols';
+import { alpha, colors, spacing, type } from '../theme';
+
+/**
+ * Les 90 secondes.
+ *
+ * Le minuteur se recalcule depuis un horodatage de départ plutôt que de
+ * compter les battements : si le téléphone ralentit l'app en arrière-plan
+ * ou si l'onglet passe en veille, le protocole reste à l'heure.
+ */
+export default function DechargeScreen({ emotion, onTermine, onInterrompre }) {
+  const [seconde, setSeconde] = useState(0);
+  const reperes = useMemo(() => jalons(emotion), [emotion]);
+
+  const fini = useRef(false);
+  const rappelTermine = useRef(onTermine);
+  rappelTermine.current = onTermine;
+
+  useEffect(() => {
+    const debut = Date.now();
+    const battement = setInterval(() => {
+      const ecoule = (Date.now() - debut) / 1000;
+      if (ecoule >= DUREE_PROTOCOLE) {
+        setSeconde(DUREE_PROTOCOLE);
+        if (!fini.current) {
+          fini.current = true;
+          clearInterval(battement);
+          rappelTermine.current?.();
+        }
+        return;
+      }
+      setSeconde(ecoule);
+    }, 200);
+
+    return () => clearInterval(battement);
+  }, [emotion.id]);
+
+  // À la toute dernière seconde plus aucun repère ne « contient » l'instant :
+  // on reste alors sur le dernier pas plutôt que de revenir au premier.
+  const trouve = reperes.findIndex((repere) => seconde < repere.fin);
+  const index = trouve === -1 ? reperes.length - 1 : trouve;
+  const etape = reperes[index];
+
+  // Le texte se remplace par un fondu, jamais d'un coup.
+  const fonduTexte = useRef(new Animated.Value(1)).current;
+  const indexPrecedent = useRef(index);
+
+  useEffect(() => {
+    if (indexPrecedent.current === index) return;
+    indexPrecedent.current = index;
+    vibrer(Haptics.ImpactFeedbackStyle.Soft);
+
+    fonduTexte.setValue(0);
+    Animated.timing(fonduTexte, {
+      toValue: 1,
+      duration: 700,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: true,
+    }).start();
+  }, [index, fonduTexte]);
+
+  const restant = Math.max(0, Math.ceil(DUREE_PROTOCOLE - seconde));
+  const avancement = `${Math.min(100, (seconde / DUREE_PROTOCOLE) * 100)}%`;
+
+  return (
+    <Ecran>
+      <View style={styles.rail}>
+        <View
+          style={[styles.progression, { width: avancement, backgroundColor: etape.teinte }]}
+        />
+      </View>
+
+      <View style={styles.scene}>
+        <Orb
+          color={etape.teinte}
+          size={168}
+          breath={etape.souffle}
+          amplitude={etape.amplitude ?? 1}
+        />
+      </View>
+
+      <Animated.View style={[styles.texte, { opacity: fonduTexte }]}>
+        <Text style={styles.consigne}>{etape.titre}</Text>
+        <Text style={styles.detail}>{etape.corps}</Text>
+      </Animated.View>
+
+      <View style={styles.pied}>
+        <Text style={styles.restant}>{restant} s</Text>
+        <Lien onPress={onInterrompre} style={styles.interrompre}>
+          Interrompre
+        </Lien>
+      </View>
+    </Ecran>
+  );
+}
+
+const styles = StyleSheet.create({
+  rail: {
+    height: 2,
+    backgroundColor: alpha(colors.cendre, 0.14),
+    borderRadius: 1,
+    marginTop: spacing.sm,
+    overflow: 'hidden',
+  },
+  progression: {
+    height: '100%',
+  },
+  scene: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 220,
+  },
+  texte: {
+    minHeight: 180,
+    justifyContent: 'flex-start',
+  },
+  consigne: {
+    ...type.consigne,
+  },
+  detail: {
+    ...type.murmure,
+    marginTop: spacing.sm,
+  },
+  pied: {
+    alignItems: 'center',
+    paddingBottom: spacing.lg,
+  },
+  restant: {
+    ...type.etiquette,
+    letterSpacing: 2,
+    marginBottom: spacing.sm,
+  },
+  interrompre: {
+    opacity: 0.7,
+  },
+});
