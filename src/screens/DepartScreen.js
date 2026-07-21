@@ -11,11 +11,11 @@ import { alpha, colors, spacing, type } from '../theme';
  */
 
 const CHOIX = [
-  { id: 'maintenant', mot: "À l'instant", detail: 'Ma dernière cigarette, c\'est maintenant', heures: 0 },
+  { id: 'maintenant', mot: 'Là, maintenant', detail: 'Je viens de fumer', heures: 0 },
   { id: 'ce-matin', mot: 'Ce matin', detail: 'Il y a quelques heures', heures: 8 },
-  { id: 'hier', mot: 'Hier', detail: 'Un jour est déjà passé', heures: 24 },
-  { id: 'semaine', mot: 'Il y a une semaine', detail: 'Sept jours derrière moi', heures: 24 * 7 },
-  { id: 'mois', mot: 'Il y a un mois', detail: 'Ça fait déjà un moment', heures: 24 * 30 },
+  { id: 'hier', mot: 'Hier', detail: 'Ça fait un jour', heures: 24 },
+  { id: 'semaine', mot: 'Il y a une semaine', detail: 'Ça fait sept jours', heures: 24 * 7 },
+  { id: 'mois', mot: 'Il y a un mois', detail: 'Ça fait environ trente jours', heures: 24 * 30 },
 ];
 
 export default function DepartScreen({ onValider }) {
@@ -36,13 +36,13 @@ export default function DepartScreen({ onValider }) {
 
       <Text style={styles.nom}>Braise</Text>
       <Text style={styles.promesse}>
-        L'envie n'est pas un ennemi à vaincre. C'est une émotion qui cherche
-        à sortir. Ici, on la laisse passer.
+        Ton envie de fumer n'est pas ton ennemie. C'est une émotion qui veut
+        sortir. Ici, on la laisse passer.
       </Text>
 
       <Text style={styles.question}>Ta dernière cigarette, c'était quand ?</Text>
       <Text style={styles.aide}>
-        À peu près suffit. C'est ce qui permet d'estimer où en est ton corps.
+        Même à peu près, ça suffit. Ça sert à savoir où en est ton corps.
       </Text>
 
       <View style={styles.liste}>
@@ -78,7 +78,7 @@ export default function DepartScreen({ onValider }) {
       </BoutonPlein>
 
       <Lien onPress={() => onValider(new Date())} style={styles.passer}>
-        Je ne sais plus — partir de maintenant
+        Je ne sais plus. Partir de maintenant.
       </Lien>
     </Ecran>
   );

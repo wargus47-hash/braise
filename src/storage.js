@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /**
- * Stockage local. Tout reste sur l'appareil pour cette phase — aucune donnée
+ * Stockage local. Tout reste sur l'appareil pour cette phase, aucune donnée
  * ne sort. Les clés sont versionnées pour pouvoir migrer sans rien perdre le
  * jour où on branchera une synchronisation.
  */
@@ -22,7 +22,7 @@ async function lireJSON(cle, defaut) {
     if (!brut) return defaut;
     return JSON.parse(brut);
   } catch (erreur) {
-    console.warn(`Braise — lecture impossible de ${cle}`, erreur);
+    console.warn(`Braise : lecture impossible de ${cle}`, erreur);
     return defaut;
   }
 }
@@ -31,7 +31,7 @@ async function ecrireJSON(cle, valeur) {
   try {
     await AsyncStorage.setItem(cle, JSON.stringify(valeur));
   } catch (erreur) {
-    console.warn(`Braise — écriture impossible de ${cle}`, erreur);
+    console.warn(`Braise : écriture impossible de ${cle}`, erreur);
   }
 }
 
@@ -57,7 +57,7 @@ export async function definirDateArret(dateArret) {
 
 /**
  * Une envie capturée. Elle est écrite dès le choix de l'émotion, avant même
- * la décharge — si l'app est fermée en plein protocole, le moment reste
+ * la décharge. Si l'app est fermée en plein protocole, le moment reste
  * enregistré.
  */
 export async function enregistrerEnvie({ emotion, avant }) {
@@ -108,7 +108,7 @@ export async function declarerRechute(quand = new Date()) {
   return { rechutes: suivantes, profil: profilSuivant };
 }
 
-/** Repartir de zéro — pour les tests, et pour l'utilisateur qui le demande. */
+/** Repartir de zéro, pour les tests et pour l'utilisateur qui le demande. */
 export async function toutEffacer() {
   await AsyncStorage.multiRemove([CLE_PROFIL, CLE_ENVIES, CLE_RECHUTES]);
   return ETAT_VIDE;

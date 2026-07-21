@@ -2,14 +2,14 @@ import { Platform, Pressable, StyleSheet, Text } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { alpha, colors, fonts, spacing } from '../theme';
 
-/** Un retour tactile discret — silencieux sur le web, qui n'a pas de moteur. */
+/** Un retour tactile discret. Silencieux sur le web, qui n'a pas de moteur. */
 export function vibrer(style = Haptics.ImpactFeedbackStyle.Light) {
   if (Platform.OS === 'web') return;
   Haptics.impactAsync(style).catch(() => {});
 }
 
 /**
- * Bouton plein — l'action principale d'un écran, jamais plus d'un par écran.
+ * Bouton plein : l'action principale d'un écran, jamais plus d'un par écran.
  */
 export function BoutonPlein({ children, onPress, teinte = colors.braise, style }) {
   return (
@@ -30,7 +30,7 @@ export function BoutonPlein({ children, onPress, teinte = colors.braise, style }
 }
 
 /**
- * Bouton discret — tout ce qui n'est pas l'action principale : revenir,
+ * Bouton discret : tout ce qui n'est pas l'action principale, comme revenir,
  * passer, déclarer. Un simple filet, jamais de couleur pleine.
  */
 export function BoutonDiscret({ children, onPress, teinte = colors.cendre, style }) {
@@ -51,7 +51,7 @@ export function BoutonDiscret({ children, onPress, teinte = colors.cendre, style
   );
 }
 
-/** Lien nu — pour les gestes qu'on ne veut surtout pas mettre en avant. */
+/** Lien nu, pour les gestes qu'on ne veut surtout pas mettre en avant. */
 export function Lien({ children, onPress, teinte = colors.cendre, style }) {
   return (
     <Pressable

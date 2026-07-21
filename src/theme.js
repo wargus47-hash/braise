@@ -11,7 +11,7 @@ export const colors = {
   cendre: '#8B8378', // le texte secondaire, le neutre
   or: '#C9A227', // les données du corps, la preuve tangible
 
-  // Dérivés — jamais de nouvelle teinte, seulement des variations des six.
+  // Dérivés : jamais de nouvelle teinte, seulement des variations des six.
   charbonClair: '#1E1A17', // surfaces posées sur le fond
   charbonBord: '#2A2521', // filets et séparateurs
   ivoire: '#F2EDE7', // le texte principal
@@ -48,7 +48,7 @@ export const spacing = {
 };
 
 export const type = {
-  // Émotionnel — Fraunces
+  // Émotionnel, en Fraunces
   question: {
     fontFamily: fonts.serifLight,
     fontSize: 30,
@@ -68,7 +68,7 @@ export const type = {
     color: colors.cendre,
   },
 
-  // Interface et données — Inter
+  // Interface et données, en Inter
   titre: {
     fontFamily: fonts.sansMedium,
     fontSize: 15,
@@ -96,5 +96,5 @@ export const type = {
   },
 };
 
-/** Largeur max du contenu — l'app reste une colonne, même sur un écran large. */
+/** Largeur max du contenu. L'app reste une colonne, même sur un écran large. */
 export const MAX_WIDTH = 460;

@@ -4,15 +4,15 @@ import { colors } from './theme';
  * Le corps, en estimations.
  *
  * Ce sont des modèles de population, pas des mesures. On ne prétend rien
- * savoir de ce corps-là en particulier — d'où le ton prudent des libellés et
+ * savoir de ce corps-là en particulier. D'où le ton prudent des libellés et
  * la mention affichée sous le tableau de bord.
  *
  * Les trois courbes reposent sur des ordres de grandeur documentés :
- *  — carboxyhémoglobine : demi-vie d'environ 4 à 5 h à l'air libre, sang
+ *  1. carboxyhémoglobine : demi-vie d'environ 4 à 5 h à l'air libre, sang
  *    quasiment nettoyé en 24 h ;
- *  — fonction respiratoire et cils bronchiques : amélioration progressive
+ *  2. fonction respiratoire et cils bronchiques : amélioration progressive
  *    étalée sur 1 à 9 mois ;
- *  — récepteurs nicotiniques : densité qui redescend vers celle d'un
+ *  3. récepteurs nicotiniques : densité qui redescend vers celle d'un
  *    non-fumeur en 2 à 3 mois environ.
  */
 
@@ -58,30 +58,30 @@ export function indicateursCorporels(dateArret, maintenant = Date.now()) {
   return [
     {
       id: 'monoxyde',
-      nom: 'Monoxyde de carbone',
+      nom: 'Le gaz toxique dans ton sang',
       valeur: clamp(monoxyde),
-      unite: 'éliminé',
+      unite: 'est parti',
       teinte: colors.or,
-      note: "Le sang reprend la place qu'il donnait au CO pour l'oxygène.",
-      echeance: 'Quasiment nettoyé en 24 h',
+      note: "La fumée met un gaz dans ton sang. Il prend la place de l'oxygène. Là, il s'en va.",
+      echeance: 'Presque tout parti en 24 heures',
     },
     {
       id: 'souffle',
-      nom: 'Capacité respiratoire',
+      nom: 'Ton souffle',
       valeur: clamp(souffle),
-      unite: 'du gain attendu',
+      unite: 'récupéré',
       teinte: colors.sauge,
-      note: "Les cils bronchiques repoussent et se remettent à évacuer. Une toux qui apparaît maintenant est le signe qu'ils fonctionnent, pas celui d'un problème.",
-      echeance: "L'essentiel se joue sur 1 à 9 mois",
+      note: "Tes poumons ont de petits poils qui font le ménage. Ils repoussent. Si tu tousses, c'est bon signe : ça veut dire qu'ils se remettent à marcher.",
+      echeance: 'Ça se joue sur 1 à 9 mois',
     },
     {
       id: 'dopamine',
-      nom: 'Récepteurs dopaminergiques',
+      nom: 'Ton cerveau',
       valeur: clamp(dopamine),
-      unite: 'de régénération',
+      unite: 'réparé',
       teinte: colors.ambre,
-      note: "Les récepteurs nicotiniques redescendent vers le niveau d'un non-fumeur.",
-      echeance: 'Retour à la normale vers 2 à 3 mois',
+      note: 'La cigarette avait pris le contrôle du plaisir dans ton cerveau. Il reprend sa place tout seul.',
+      echeance: 'Presque normal vers 2 à 3 mois',
     },
   ];
 }
@@ -91,7 +91,7 @@ function clamp(valeur) {
   return Math.min(1, Math.max(0, valeur));
 }
 
-/** « 3 jours, 4 h » — le compteur, en toutes lettres et sans emphase. */
+/** « 3 jours, 4 h ». Le compteur, en toutes lettres et sans emphase. */
 export function formaterDuree(dateArret, maintenant = Date.now()) {
   const t = tempsDepuis(dateArret, maintenant);
 
@@ -106,4 +106,4 @@ export function formaterDuree(dateArret, maintenant = Date.now()) {
 }
 
 export const MENTION_ESTIMATION =
-  "Estimations calculées à partir de moyennes documentées, pas de mesures de ton corps.";
+  "Ce sont des moyennes, pas des mesures prises sur toi.";

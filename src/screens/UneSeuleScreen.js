@@ -8,15 +8,15 @@ import { alpha, colors, spacing, type } from '../theme';
 /**
  * « Juste une. »
  *
- * Ce qui met fin aux longues séries n'est pas une envie : c'est une pensée,
+ * Ce qui met fin aux longues séries n'est pas une envie, c'est une pensée,
  * et elle arrive quand tout va bien. Le reste de l'app ne peut rien pour ce
- * moment-là — il n'y a ni pic à traverser ni émotion à décharger, donc rien
- * qui pousse à ouvrir un protocole.
+ * moment-là : il n'y a pas de pic à traverser ni d'émotion à décharger,
+ * donc rien qui pousse à ouvrir un protocole.
  *
- * Cet écran ne fait qu'une chose : poser côte à côte ce que la personne
- * regarde en ce moment et ce que la phrase propose. Aucun avertissement,
- * aucune dramatisation, et surtout aucun jugement — quelqu'un qui fume
- * quand même doit pouvoir le déclarer d'ici sans se sentir plus mal.
+ * Cet écran ne fait qu'une chose : poser côte à côte ce que la personne a
+ * maintenant et ce que la phrase lui propose. Pas d'avertissement, pas de
+ * dramatisation, et surtout pas de jugement. Quelqu'un qui fume quand même
+ * doit pouvoir le déclarer d'ici sans se sentir plus mal.
  */
 export default function UneSeuleScreen({ profil, onFermer, onCapturer, onDeclarerRechute }) {
   const duree = formaterDuree(profil.dateArret);
@@ -31,15 +31,15 @@ export default function UneSeuleScreen({ profil, onFermer, onCapturer, onDeclare
       <Text style={styles.titre}>« Juste une. »</Text>
 
       <Text style={styles.corps}>
-        Cette phrase n'arrive presque jamais dans un mauvais moment. Elle
-        arrive quand ça va bien, quand l'envie a disparu du paysage — et
-        c'est exactement ce qui la rend crédible.
+        Cette phrase n'arrive presque jamais dans un moment difficile. Elle
+        arrive quand tout va bien, quand tu n'as plus envie de fumer depuis
+        longtemps. C'est justement pour ça qu'on y croit.
       </Text>
 
       <Text style={styles.corps}>
-        Les récepteurs, eux, gardent la trace. Une seule suffit à la
-        réveiller. C'est pour ça que « juste une » ne reste presque jamais
-        une.
+        Ton cerveau, lui, se souvient. Une seule cigarette suffit à le
+        réveiller. C'est pour ça qu'une seule reste presque toujours la
+        première d'une longue série.
       </Text>
 
       <View style={styles.encadre}>
@@ -48,10 +48,10 @@ export default function UneSeuleScreen({ profil, onFermer, onCapturer, onDeclare
         <View style={styles.mesures}>
           {indicateurs.map((indicateur) => (
             <Text key={indicateur.id} style={styles.mesure}>
-              {indicateur.nom.toLowerCase()} —{' '}
+              {indicateur.nom} :{' '}
               <Text style={{ color: indicateur.teinte }}>
                 {indicateur.valeur >= 0.995
-                  ? 'normalisé'
+                  ? "c'est bon"
                   : `${Math.round(indicateur.valeur * 100)} %`}
               </Text>
             </Text>
@@ -60,13 +60,12 @@ export default function UneSeuleScreen({ profil, onFermer, onCapturer, onDeclare
       </View>
 
       <Text style={styles.corps}>
-        Ce n'est pas une mise en garde. C'est juste ce que tu regardes en ce
-        moment, posé à côté de ce que la phrase te propose. La décision reste
-        la tienne.
+        Ce n'est pas un avertissement. C'est juste ce que tu as maintenant,
+        mis à côté de ce que cette phrase te propose. C'est toi qui décides.
       </Text>
 
       <BoutonPlein onPress={onFermer} teinte={colors.sauge} style={styles.action}>
-        Je referme
+        Je ferme
       </BoutonPlein>
 
       <BoutonDiscret onPress={onCapturer} teinte={colors.ambre} style={styles.action}>

@@ -14,7 +14,7 @@ import { MENTION_CHRONOLOGIE, phaseDuSevrage } from '../sevrage';
 import { colors, spacing, type } from '../theme';
 
 /**
- * L'accueil, qui est aussi le tableau de bord corporel.
+ * L'accueil, qui sert aussi de tableau de bord.
  * Un seul geste possible en grand : dire qu'une envie est là.
  */
 export default function AccueilScreen({
@@ -42,9 +42,9 @@ export default function AccueilScreen({
         <Orb color={colors.sauge} size={104} breath={7000} amplitude={0.7} />
       </View>
 
-      {/* Pas « sans fumer depuis » : tant que l'état est défini par ce qui
-          manque, l'arrêt reste vécu comme une privation — et c'est ce
-          cadrage-là, plus que l'envie elle-même, qui finit par céder. */}
+      {/* Pas « sans fumer depuis ». Tant que la situation est décrite par ce
+          qui manque, l'arrêt reste vécu comme une privation. Et c'est cette
+          façon de voir, plus que l'envie, qui finit par céder. */}
       <Text style={styles.etiquette}>Ton corps travaille depuis</Text>
       <Text style={styles.compteur}>{formaterDuree(profil.dateArret, instant)}</Text>
 
@@ -59,7 +59,7 @@ export default function AccueilScreen({
         </Text>
       ) : (
         <Text style={styles.traversees}>
-          Aucune envie traversée pour l'instant. La première viendra.
+          Tu n'as pas encore traversé d'envie. La première viendra.
         </Text>
       )}
 
@@ -69,8 +69,8 @@ export default function AccueilScreen({
       <Phase {...phase} />
       <Text style={styles.mention}>{MENTION_CHRONOLOGIE}</Text>
 
-      {/* Disponible en permanence, et pas seulement dans la dernière phase :
-          la pensée « juste une » n'attend pas trois mois pour arriver. */}
+      {/* Disponible tout le temps, pas seulement dans la dernière phase.
+          La pensée « juste une » n'attend pas trois mois pour arriver. */}
       <Lien onPress={onUneSeule} teinte={colors.ambre} style={styles.uneSeule}>
         Je me dis que je pourrais en fumer une
       </Lien>

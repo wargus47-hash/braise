@@ -4,18 +4,18 @@ import { vibrer } from './Bouton';
 
 /**
  * Cinq niveaux, pas dix. Au moment où l'envie est là, choisir doit prendre
- * une seconde — pas se transformer en évaluation de soi.
+ * une seconde. Ça ne doit pas devenir une note qu'on se donne.
  */
 export const NIVEAUX = [
-  { niveau: 1, mot: 'Ça passe', teinte: colors.sauge },
-  { niveau: 2, mot: 'Présent', teinte: colors.sauge },
-  { niveau: 3, mot: 'Insistant', teinte: colors.ambre },
-  { niveau: 4, mot: 'Fort', teinte: colors.ambre },
-  { niveau: 5, mot: 'Ça prend toute la place', teinte: colors.braise },
+  { niveau: 1, mot: 'Petite envie', teinte: colors.sauge },
+  { niveau: 2, mot: 'Ça me gêne un peu', teinte: colors.sauge },
+  { niveau: 3, mot: "C'est dur", teinte: colors.ambre },
+  { niveau: 4, mot: "C'est très dur", teinte: colors.ambre },
+  { niveau: 5, mot: 'Je ne pense plus qu\'à ça', teinte: colors.braise },
 ];
 
 export function motPourNiveau(niveau) {
-  return NIVEAUX.find((n) => n.niveau === niveau)?.mot ?? '—';
+  return NIVEAUX.find((n) => n.niveau === niveau)?.mot ?? '?';
 }
 
 export default function Intensite({ valeur, onChoisir }) {

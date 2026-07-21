@@ -9,7 +9,7 @@ const NATIVE = Platform.OS !== 'web';
  *
  * Le seul élément animé de l'app : un orbe qui respire en continu et glisse
  * d'une couleur à l'autre selon l'état émotionnel. Il ne s'arrête jamais et
- * ne clignote jamais — il respire, c'est tout.
+ * ne clignote jamais. Il respire, c'est tout.
  *
  * @param color   couleur cible (une des six de la palette)
  * @param size    diamètre du cœur de l'orbe
@@ -100,7 +100,7 @@ export default function Orb({
 
   return (
     <View style={[styles.scene, cercle(size * 2)]}>
-      {/* L'aureole la plus large — la chaleur qui déborde */}
+      {/* L'auréole la plus large, la chaleur qui déborde */}
       <Animated.View
         style={[
           styles.couche,
@@ -137,7 +137,7 @@ export default function Orb({
           },
         ]}
       />
-      {/* Le point le plus chaud, décalé — une braise n'est jamais uniforme */}
+      {/* Le point le plus chaud, décalé : une braise n'est jamais uniforme */}
       <Animated.View
         style={[
           styles.couche,

@@ -29,10 +29,10 @@ import {
 import { colors } from './src/theme';
 
 /**
- * Braise — Phase 1.
+ * Braise, phase 1.
  *
  * Le parcours est linéaire : accueil → capture → émotion → décharge →
- * après → accueil. Pas de navigateur, juste une étape courante — quand la
+ * après, accueil. Pas de navigateur, juste une étape courante. Quand la
  * Phase 2 amènera des écrans qui se croisent, ce sera le moment d'en poser
  * un vrai.
  */

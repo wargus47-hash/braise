@@ -11,14 +11,14 @@ import { alpha, colors, spacing, type } from '../theme';
 /**
  * Les 90 secondes.
  *
- * Le minuteur se recalcule depuis un horodatage de départ plutôt que de
- * compter les battements : si le téléphone ralentit l'app en arrière-plan
- * ou si l'onglet passe en veille, le protocole reste à l'heure.
+ * Le minuteur se recalcule depuis l'heure de départ plutôt que de compter
+ * les battements. Si le téléphone ralentit l'app en arrière-plan ou si
+ * l'onglet passe en veille, le protocole reste à l'heure.
  */
 export default function DechargeScreen({ emotion, intensite, onTermine, onInterrompre }) {
-  // L'écran reste allumé le temps du protocole, et seulement le temps du
-  // protocole : plusieurs pas demandent de fermer les yeux ou de lâcher le
-  // téléphone, et une mise en veille au milieu casse la séquence.
+  // L'écran reste allumé le temps du protocole, et seulement ce temps-là :
+  // plusieurs pas demandent de fermer les yeux ou de lâcher le téléphone,
+  // et une mise en veille au milieu casse la séquence.
   useKeepAwake();
 
   const [seconde, setSeconde] = useState(0);
@@ -50,8 +50,8 @@ export default function DechargeScreen({ emotion, intensite, onTermine, onInterr
     return () => clearInterval(battement);
   }, [emotion.id]);
 
-  // À la toute dernière seconde plus aucun repère ne « contient » l'instant :
-  // on reste alors sur le dernier pas plutôt que de revenir au premier.
+  // À la toute dernière seconde, plus aucun repère ne contient l'instant.
+  // On reste alors sur le dernier pas plutôt que de revenir au premier.
   const trouve = reperes.findIndex((repere) => seconde < repere.fin);
   const index = trouve === -1 ? reperes.length - 1 : trouve;
   const etape = reperes[index];
@@ -102,7 +102,7 @@ export default function DechargeScreen({ emotion, intensite, onTermine, onInterr
       <View style={styles.pied}>
         <Text style={styles.restant}>{restant} s</Text>
         <Lien onPress={onInterrompre} style={styles.interrompre}>
-          Interrompre
+          Arrêter
         </Lien>
       </View>
     </Ecran>

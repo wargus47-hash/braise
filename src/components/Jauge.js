@@ -4,7 +4,7 @@ import { alpha, colors, spacing, type } from '../theme';
 
 /**
  * Une mesure du corps : un nom, un pourcentage, un trait qui se remplit.
- * Volontairement sobre — c'est l'orbe qui porte l'émotion, pas les données.
+ * Volontairement sobre : c'est la braise qui porte l'émotion, pas les chiffres.
  */
 export default function Jauge({ nom, valeur, unite, note, echeance, teinte = colors.or }) {
   const remplissage = useRef(new Animated.Value(0)).current;
@@ -47,11 +47,11 @@ export default function Jauge({ nom, valeur, unite, note, echeance, teinte = col
 
 /**
  * On n'écrit jamais 100 % : le corps ne finit pas, et arrondir vers le haut
- * mentirait. Au-delà de 99,5 %, on dit « normalisé ».
+ * mentirait. Au-delà de 99,5 %, on dit simplement que c'est bon.
  */
 function formaterPourcentage(valeur) {
-  if (valeur >= 0.995) return 'normalisé';
-  if (valeur < 0.01 && valeur > 0) return '< 1 %';
+  if (valeur >= 0.995) return "c'est bon";
+  if (valeur < 0.01 && valeur > 0) return 'moins de 1 %';
   return `${Math.round(valeur * 100)} %`;
 }
 

@@ -10,13 +10,13 @@ import { colors, spacing, type } from '../theme';
 /**
  * Après les 90 secondes.
  *
- * On ne félicite pas, on ne demande pas comment la personne « se sent » —
- * on relève une intensité, et on la met à côté de celle du début. Le
- * constat parle tout seul, dans un sens comme dans l'autre.
+ * On ne félicite pas, et on ne demande pas comment la personne « se sent ».
+ * On relève une force, et on la met à côté de celle du début. Le constat
+ * parle tout seul, dans un sens comme dans l'autre.
  *
- * Si l'envie tient encore haut, on ne renvoie pas au tableau de bord :
- * une envie forte dure souvent plus de 90 secondes, et l'action par défaut
- * doit être de repartir pour un tour, pas de refermer l'app.
+ * Si l'envie est encore forte, on ne renvoie pas à l'accueil. Une envie
+ * forte dure souvent plus de 90 secondes, donc le choix par défaut doit
+ * être de repartir pour un tour, pas de fermer l'app.
  */
 export default function ApresScreen({
   emotion,
@@ -38,7 +38,7 @@ export default function ApresScreen({
         <Text style={styles.titre}>C'est passé.</Text>
         <Text style={styles.sous}>{emotion.apres}</Text>
 
-        <Text style={styles.question}>Et maintenant, elle est où ?</Text>
+        <Text style={styles.question}>Et maintenant, elle est forte comment ?</Text>
 
         <View style={styles.choix}>
           <Intensite onChoisir={setApres} />
@@ -87,18 +87,18 @@ export default function ApresScreen({
             teinte={colors.ambre}
             style={styles.action}
           >
-            Reprendre 90 secondes
+            Refaire 90 secondes
           </BoutonPlein>
 
           <BoutonDiscret
             onPress={() => onChangerEmotion(apres)}
             style={styles.actionSecondaire}
           >
-            Changer d'émotion
+            Choisir une autre cause
           </BoutonDiscret>
 
           <Lien onPress={() => onFermer(apres)} style={styles.retour}>
-            Revenir au tableau de bord
+            Revenir à l'accueil
           </Lien>
         </>
       ) : (
@@ -119,35 +119,35 @@ export default function ApresScreen({
 }
 
 function titrePour(ecart) {
-  if (ecart >= 2) return 'Elle est nettement retombée.';
-  if (ecart === 1) return "Elle a baissé d'un cran.";
-  if (ecart === 0) return "Elle est au même endroit.";
-  return "Elle est montée.";
+  if (ecart >= 2) return 'Elle a beaucoup baissé.';
+  if (ecart === 1) return 'Elle a un peu baissé.';
+  if (ecart === 0) return "Elle n'a pas bougé.";
+  return 'Elle a monté.';
 }
 
 function constatPour(ecart, apres) {
-  // Quand ça tient encore haut, le constat sert à préparer la reprise, pas
-  // à commenter un résultat.
+  // Quand l'envie est encore forte, le texte sert à préparer le tour
+  // suivant, pas à commenter un résultat.
   if (apres >= SEUIL_INTENSE) {
     if (ecart > 0) {
-      return "Ça a bougé, mais c'est encore haut. Un pic d'envie dure trois à cinq minutes : quatre-vingt-dix secondes, c'est un tiers du chemin. Le second tour n'est pas un rattrapage, c'est la suite.";
+      return "Ça a bougé, mais c'est encore fort. Une grosse envie dure trois à cinq minutes. Tu viens d'en faire un tiers. Le deuxième tour, c'est la suite normale.";
     }
     if (ecart === 0) {
-      return "Ça tient — et c'est attendu. Un pic dure trois à cinq minutes, on en est à quatre-vingt-dix secondes. Soit il faut un deuxième tour, soit on n'a pas visé la bonne émotion.";
+      return "Ça tient, et c'est normal. Une grosse envie dure trois à cinq minutes, et tu viens d'en faire une et demie. Soit il faut un deuxième tour, soit on s'est trompé sur la cause.";
     }
-    return "Ça monte. C'est ce qui arrive quand ce qui est dessous est plus gros que l'envie. Un pic met trois à cinq minutes à redescendre : c'est précisément là qu'un second tour change quelque chose.";
+    return "Ça monte. Ça arrive quand ce qu'il y a derrière est plus gros que l'envie. Une grosse envie met trois à cinq minutes à redescendre, donc un deuxième tour a toutes ses chances.";
   }
 
   if (ecart >= 2) {
-    return "Le corps est redescendu tout seul. C'est exactement ce qu'on cherchait à savoir : il en est capable.";
+    return "Ton corps est redescendu tout seul. C'est ça qu'on voulait savoir : il sait le faire.";
   }
   if (ecart === 1) {
-    return "Un cran, c'est peu et c'est suffisant. Une envie qui redescend ne remonte pas au même niveau.";
+    return "Un cran, c'est peu, et c'est déjà bien. Une envie qui redescend ne remonte pas aussi haut.";
   }
   if (ecart === 0) {
-    return "Ça arrive. Le protocole n'a pas mordu cette fois — ça ne dit rien de la prochaine.";
+    return "Ça arrive. Ça n'a pas marché cette fois. Ça ne dit rien de la prochaine.";
   }
-  return "Ça peut monter avant de redescendre, surtout quand ce qui est dessous est plus gros que l'envie. Rien n'est raté ici.";
+  return 'Une envie peut monter avant de redescendre, surtout quand ce qui est derrière est plus gros. Tu ne rates rien.';
 }
 
 const styles = StyleSheet.create({

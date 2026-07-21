@@ -1,4 +1,4 @@
-# Les six protocoles — raisonnement, leviers, limites
+# Les sept protocoles : raisonnement, leviers, limites
 
 Ce document existe pour que les choix faits dans [`src/protocols.js`](../src/protocols.js)
 soient auditables. Chaque protocole y est justifié par le mécanisme qu'il vise,
@@ -7,14 +7,19 @@ pas par une intuition sur « comment on gère une émotion ».
 Il est destiné à être contesté. Si une ligne te paraît fausse, elle l'est
 peut-être : corrige le protocole, puis corrige cette page.
 
+**Attention.** Ce document explique le raisonnement, donc il emploie du
+vocabulaire technique. Les textes de l'app, eux, n'en emploient aucun. Les
+deux registres ne doivent jamais être confondus : la règle d'écriture de
+l'interface est rappelée en tête de `src/protocols.js`, et elle prime.
+
 ---
 
 ## Le principe de départ
 
-**Une envie de cigarette n'est pas une entité unique.** Six états très
+**Une envie de cigarette n'est pas une entité unique.** Sept états très
 différents produisent le même geste, et ils n'ont pas le même mécanisme
 physiologique dessous. Les traiter pareil, c'est appliquer un remède moyen à
-six problèmes distincts — ce qui revient à ne traiter correctement aucun.
+sept problèmes distincts, ce qui revient à ne traiter correctement aucun.
 
 D'où la règle qui gouverne tout le reste :
 
@@ -23,16 +28,16 @@ D'où la règle qui gouverne tout le reste :
 Conséquence directe et contre-intuitive : **ralentir la respiration est
 mauvais pour l'ennui.** Un état d'activation basse n'a pas besoin d'être
 calmé, il a besoin d'être engagé. Un protocole unique de respiration lente
-aurait aggravé un cas sur six.
+aurait aggravé un cas sur sept.
 
 ## L'arc commun
 
 Chaque protocole suit quatre mouvements, dans cet ordre :
 
-1. **Arriver** — nommer ce qui se passe dans le corps, sans le juger
-2. **Agir** — le geste propre au mécanisme, c'est le bloc le plus long
-3. **Revenir** — regarder ce qui a bougé, sans chercher à le déplacer
-4. **Refermer** — une phrase, qui ne promet rien
+1. **Arriver** : nommer ce qui se passe dans le corps, sans le juger
+2. **Agir** : le geste propre au mécanisme, c'est le bloc le plus long
+3. **Revenir** : regarder ce qui a bougé, sans chercher à le déplacer
+4. **Refermer** : une phrase qui ne promet rien
 
 Le corps apprend la forme au bout de quelques passages, ce qui rend les
 protocoles plus rapides à suivre. Le contenu, lui, reste propre à chaque état.
@@ -56,39 +61,39 @@ automatique le contrôle à chaque démarrage en développement.
 
 ## Stress
 
-**Mécanisme** — activation sympathique. Rythme cardiaque et respiratoire
+**Mécanisme** : activation sympathique. Rythme cardiaque et respiratoire
 montés, mâchoire et épaules serrées.
 
-**Levier — l'expiration allongée.** C'est le levier le plus rapide et le plus
+**Levier : l'expiration allongée.** C'est le levier le plus rapide et le plus
 fiable qu'on ait sur le système nerveux autonome : la fréquence cardiaque
 monte à l'inspiration et descend à l'expiration, donc allonger la sortie
 d'air déplace mécaniquement l'équilibre vers le parasympathique. Le protocole
 utilise la double inspiration nasale suivie d'une expiration longue, la forme
 qui produit l'effet le plus net en le moins de cycles.
 
-**Coupe-feu** — le froid sur les poignets et la nuque, qui fait descendre le
+**Coupe-feu** : le froid sur les poignets et la nuque, qui fait descendre le
 rythme cardiaque en quelques secondes sans demander aucune coordination.
 
-**Ce que le protocole ne fait pas** — il ne touche pas à la cause du stress.
+**Ce que le protocole ne fait pas** : il ne touche pas à la cause du stress.
 Il baisse l'activation, ce qui rend la cause abordable. Ce n'est pas la même
 chose et le texte ne prétend pas l'inverse.
 
 ## Ennui
 
-**Mécanisme** — de l'attention qui cherche où se poser sans y arriver. Ce
+**Mécanisme** : de l'attention qui cherche où se poser sans y arriver. Ce
 n'est pas une absence de stimulation : c'est un défaut d'engagement. Une
 personne qui s'ennuie devant un flux de vidéos est massivement stimulée.
 
-**Levier — l'activation puis une tâche solvable.** D'abord vingt secondes de
+**Levier : l'activation puis une tâche solvable.** D'abord vingt secondes de
 mouvement rapide pour relancer l'éveil, puis un micro-défi précis : trouver
 trois choses exactement de la même couleur. Le fait que la tâche soit
-*résoluble* est le point. Une consigne vague — « regarde autour de toi » — ne
+*résoluble* est le point. Une consigne vague, « regarde autour de toi », ne
 capte pas l'attention ; une contrainte nette la capte.
 
-**Coupe-feu** — se lever, avant même de lire la suite. Le changement de
+**Coupe-feu** : se lever, avant même de lire la suite. Le changement de
 posture fait plus qu'une consigne mentale de plus.
 
-**Le piège évité** — c'est le seul protocole où la respiration lente est
+**Le piège évité** : c'est le seul protocole où la respiration lente est
 contre-indiquée. On la place à la fin, une fois l'engagement obtenu, et le
 texte précise « sans la ralentir ».
 
@@ -97,20 +102,20 @@ texte précise « sans la ralentir ».
 **C'est ici que j'ai corrigé une erreur.** La première version faisait serrer
 les poings très fort et souffler bruyamment, sur l'idée qu'il fallait « faire
 sortir » la colère. C'est l'hypothèse cathartique, et elle est contredite par
-les données : les activités qui *augmentent* l'activation — taper, crier,
-frapper un coussin — entretiennent la colère et l'agressivité au lieu de les
+les données : les activités qui *augmentent* l'activation, taper, crier,
+frapper un coussin, entretiennent la colère et l'agressivité au lieu de les
 évacuer. Ce sont les activités qui *font descendre* l'activation qui
 fonctionnent.
 
-**Mécanisme** — activation haute doublée de rumination.
+**Mécanisme** : activation haute doublée de rumination.
 
-**Levier — la baisse d'activation.** Le protocole garde le geste de
+**Levier : la baisse d'activation.** Le protocole garde le geste de
 contraction, mais en inverse explicitement le sens : *c'est le lâcher qui
 travaille, pas le serrage*. La contraction n'est là que pour rendre le
 relâchement perceptible. S'ensuit une expiration allongée, quatre temps pour
 entrer et huit pour sortir.
 
-**Coupe-feu** — le froid, pas l'exercice intense. L'effort violent est un
+**Coupe-feu** : le froid, pas l'exercice intense. L'effort violent est un
 outil de crise classique, mais sur la colère précisément, les activités qui
 montent l'activation ne font pas leurs preuves. Le froid est sans ambiguïté.
 
@@ -120,14 +125,14 @@ souvent une raison légitime, et l'app n'a pas à la dissoudre.
 
 ## Vide
 
-**Mécanisme** — activation basse, contact au corps coupé. C'est l'état le plus
+**Mécanisme** : activation basse, contact au corps coupé. C'est l'état le plus
 proche de la dissociation, et le plus mal servi par les conseils habituels.
 
-**Levier — rétablir la sensation, pas l'énergie.** Trois gestes dans cet
+**Levier : rétablir la sensation, pas l'énergie.** Trois gestes dans cet
 ordre : le contact de sa propre main sur le sternum et le ventre, puis une
 orientation lente du regard, puis nommer quatre choses. Le contact
 auto-apaisant produit un effet mesurable sur le stress physiologique, comparable
-à celui d'un contact reçu de quelqu'un d'autre — ce qui compte quand on est
+à celui d'un contact reçu de quelqu'un d'autre, ce qui compte quand on est
 seul à 23 h.
 
 L'orientation lente du regard est empruntée au travail somatique sur le
@@ -135,18 +140,18 @@ trauma : le mouvement volontaire et ralenti de la tête et des yeux sur
 l'environnement ramène la sensation de sécurité plus efficacement qu'une
 consigne de détente.
 
-**Coupe-feu** — les deux pieds à plat, appuyer, sentir le sol pousser en
+**Coupe-feu** : les deux pieds à plat, appuyer, sentir le sol pousser en
 retour. Le point de contact le plus simple qui existe.
 
-**Le piège évité** — secouer quelqu'un qui est dans le vide ne le remplit pas.
-C'est le protocole le plus lent des six, volontairement.
+**Le piège évité** : secouer quelqu'un qui est dans le vide ne le remplit pas.
+C'est le protocole le plus lent des sept, volontairement.
 
-## Envie sociale
+## Les autres (envie sociale)
 
-**Mécanisme** — réflexe déclenché par le contexte : le lieu, l'heure, le
+**Mécanisme** : réflexe déclenché par le contexte : le lieu, l'heure, le
 groupe. Le corps ne demande rien ; la scène, si.
 
-**Levier — la réponse concurrente et la phrase toute prête.** On ne supprime
+**Levier : la réponse concurrente et la phrase toute prête.** On ne supprime
 pas un geste, on lui donne un remplaçant : les mains occupées par un verre,
 des clés, les doigts croisés. Interdire sans remplacer laisse un vide que le
 geste vient reprendre.
@@ -157,14 +162,14 @@ première formule énonce une identité et ferme la question ; la seconde décri
 un effort en cours et invite l'insistance. L'écart de tenue entre ces deux
 formulations est l'un des effets les plus reproductibles du domaine.
 
-**Coupe-feu — l'alcool.** C'est le facteur qui fait sauter les décisions le
+**Coupe-feu : l'alcool.** C'est le facteur qui fait sauter les décisions le
 plus vite, plus vite que le stress. Le protocole ouvre donc là quand
 l'intensité est haute : poser le verre quatre-vingt-dix secondes, et le
 reprendre après. Rien de plus.
 
 **La perte du rituel, traitée à part de l'envie.** Ce que décrit le vécu des
 fumeurs n'est pas seulement une réactivité au contexte : c'est un deuil. La
-pause avec les collègues disparaît, et avec elle une complicité — d'où la
+pause avec les collègues disparaît, et avec elle une complicité, d'où la
 peur d'être mis à l'écart. Beaucoup se retirent alors du rituel entièrement,
 ce qui est l'erreur : c'est en s'en retirant qu'on transforme l'arrêt en
 perte sociale, et une perte finit toujours par se réclamer.
@@ -177,17 +182,17 @@ dehors avec les autres.
 
 ## Automatique
 
-**Mécanisme** — habitude déclenchée par un indice, exécutée hors conscience.
+**Mécanisme** : habitude déclenchée par un indice, exécutée hors conscience.
 Il n'y a pas d'émotion dessous, et c'est ce qui rend cet état particulier :
 travailler sur le ressenti ne donne rien puisqu'il n'y en a pas.
 
-**Levier — repérer l'indice, puis poser un « si ça, alors ça ».** Vingt
+**Levier : repérer l'indice, puis poser un « si ça, alors ça ».** Vingt
 secondes d'immobilité complète pour rendre l'automatisme visible, puis la
-recherche de ce qui précédait le geste — le café posé, la portière qui claque.
+recherche de ce qui précédait le geste, le café posé, la portière qui claque.
 
 Le pas décisif est le quatrième : formuler à voix haute *« la prochaine fois
 que ça arrive, je fais ça »*, en entier, avec les vrais mots. Ce format
-précis — le plan si-alors — est l'un des leviers de changement de
+précis, le plan si-alors, est l'un des leviers de changement de
 comportement les mieux établis, et il fait nettement mieux qu'une bonne
 résolution générale. C'est aussi le seul pas de toute l'app qui construit
 quelque chose pour plus tard au lieu de traiter l'instant.
@@ -196,20 +201,20 @@ quelque chose pour plus tard au lieu de traiter l'instant.
 faudra d'autres ». Une habitude ne se coupe pas en une fois, et prétendre le
 contraire garantit la déception au prochain déclenchement.
 
-## Épuisement
+## Fatigue (épuisement)
 
 **C'est la septième catégorie, ajoutée après coup.** Les six premières
 venaient du dossier de vision. Celle-ci vient d'un constat : la fatigue
 mentale accumulée est un déclencheur à part entière, et elle n'avait sa place
 dans aucune des six. Ce n'est ni du stress, ni de l'ennui, ni du vide.
 
-**Mécanisme** — la capacité à décider est vide. Le point important est qu'elle
+**Mécanisme** : la capacité à décider est vide. Le point important est qu'elle
 opère indépendamment du manque de nicotine : plus on est épuisé mentalement,
 moins il reste de ressources pour ne pas suivre l'automatisme, même quand le
 manque physique est loin derrière. C'est un facteur régulièrement cité comme
 sous-estimé.
 
-**Levier — retirer de la demande.** C'est le seul protocole conçu pour
+**Levier : retirer de la demande.** C'est le seul protocole conçu pour
 demander moins que les autres, et c'est le cœur de sa conception : un
 protocole exigeant appliqué à quelqu'un d'épuisé aggrave précisément l'état
 qu'il prétend traiter. Il compte quatre pas au lieu de cinq, aucun exercice à
@@ -221,7 +226,7 @@ ne le tiens plus. Regarde la braise. »* C'est le seul moment de l'app où
 l'orbe devient l'activité plutôt que le décor.
 
 **Le premier pas fait une distinction qui compte** : *« tu n'as pas craqué,
-tu es vide — ce n'est pas la même chose »*. Confondre les deux produit de la
+tu es vide, ce n'est pas la même chose »*. Confondre les deux produit de la
 culpabilité là où il n'y a qu'une réserve épuisée.
 
 ---
@@ -234,8 +239,8 @@ comme un sacrifice, elle reste dépendante psychologiquement, quelle que soit
 la méthode employée au départ.** Ce n'est pas l'envie qui finit par céder,
 c'est le cadrage.
 
-C'est directement la thèse de Braise — l'envie n'est pas un ennemi à
-combattre — mais l'interface la contredisait par endroits. Le compteur
+C'est directement la thèse de Braise, l'envie n'est pas un ennemi à
+combattre, mais l'interface la contredisait par endroits. Le compteur
 principal, le mot le plus lu de toute l'app, était libellé **« sans fumer
 depuis »** : un état défini par une absence, affiché en grand, plusieurs fois
 par jour.
@@ -252,8 +257,8 @@ Le mot « résister » n'apparaît qu'une seule fois dans toute l'app, dans le
 protocole de l'épuisement, et c'est pour dire qu'il ne s'applique pas :
 *« résister demande des ressources, et il n'en reste pas »*.
 
-Ce qui relève du cadrage profond — pourquoi cette personne-là veut arrêter,
-et ce qu'elle gagne qui vaut plus qu'une cigarette — n'est pas ici. C'est le
+Ce qui relève du cadrage profond, pourquoi cette personne-là veut arrêter,
+et ce qu'elle gagne qui vaut plus qu'une cigarette, n'est pas ici. C'est le
 travail de la Phase 0, et aucune formulation d'interface ne le remplacera.
 
 ## « Juste une » : le moment que les protocoles ne peuvent pas atteindre
@@ -261,7 +266,7 @@ travail de la Phase 0, et aucune formulation d'interface ne le remplacera.
 Ce qui met fin aux longues séries n'est pas une envie. C'est une pensée, et
 elle arrive **quand tout va bien** : « je gère, j'en fume une et je
 m'arrête ». C'est précisément parce qu'elle survient dans un moment calme
-qu'elle est convaincante — et c'est aussi pour ça que le reste de l'app ne
+qu'elle est convaincante, et c'est aussi pour ça que le reste de l'app ne
 peut rien pour elle. Il n'y a ni pic à traverser ni émotion à décharger, donc
 rien qui donne envie d'ouvrir un protocole.
 
@@ -269,16 +274,16 @@ L'app lui donne donc sa propre porte, disponible en permanence depuis le
 tableau de bord : *« je me dis que je pourrais en fumer une »*.
 
 L'écran ne fait qu'une chose : poser côte à côte ce que la personne regarde
-en ce moment — sa durée, ses trois courbes, aux valeurs réelles — et ce que
+en ce moment, sa durée, ses trois courbes, aux valeurs réelles, et ce que
 la phrase propose. Il nomme aussi le mécanisme : les récepteurs gardent la
 trace, une seule suffit à la réveiller, et c'est pour ça que « juste une » ne
 reste presque jamais une.
 
 **Trois précautions de conception :**
 
-1. **Il dit explicitement qu'il n'est pas un avertissement** — « la décision
+1. **Il dit explicitement qu'il n'est pas un avertissement**, « la décision
    reste la tienne ». Un écran qui culpabilise ne sera ouvert qu'une fois.
-2. **Il offre une sortie vers la capture d'envie** — « en fait, c'est une
+2. **Il offre une sortie vers la capture d'envie**, « en fait, c'est une
    envie ». Parfois la pensée en est bien une, déguisée en raisonnement.
 3. **Il permet de déclarer une cigarette depuis là**, sans changer de ton.
    Quelqu'un qui fume quand même doit pouvoir le dire d'ici sans se sentir
@@ -289,11 +294,37 @@ pas *aller chercher* quelqu'un dans ce moment-là. Il faut que la personne
 ouvre l'app d'elle-même, alors même que rien ne la pousse à le faire. Une
 notification au bon moment relève de la Phase 2.
 
+## La langue de l'app
+
+Un premier test auprès d'utilisateurs a renvoyé un reproche net : les mots
+n'étaient pas assez clairs. C'était juste. L'app était écrite dans une langue
+d'essai, pas dans une langue qu'on lit quand on est en train de craquer.
+
+Le tableau de bord affichait « monoxyde de carbone », « capacité
+respiratoire » et « récepteurs dopaminergiques ». Trois termes exacts, et
+trois termes que personne ne comprend au moment où il en aurait besoin. Ils
+sont devenus « le gaz toxique dans ton sang », « ton souffle » et « ton
+cerveau », chacun expliqué en une phrase juste en dessous.
+
+La règle appliquée partout, et rappelée en tête de `src/protocols.js` :
+
+> Une idée par phrase. Des mots de tous les jours. Aucun terme technique qui
+> ne soit expliqué juste après. Le test : est-ce qu'un enfant de six ans
+> comprendrait la consigne ?
+
+Les noms des déclencheurs ont suivi. « Envie sociale » est devenu « Les
+autres », « Automatique » est devenu « Habitude », « Épuisement » est devenu
+« Fatigue ». Les cinq niveaux d'intensité, qui disaient « présent » et
+« insistant », disent maintenant « ça me gêne un peu » et « c'est dur ».
+
+Ce que ce travail ne change pas : le contenu des protocoles, leurs durées,
+leurs mécanismes. Seulement la façon de les dire.
+
 ## Contre-indications et précautions
 
 **Le froid.** Les protocoles disent *poignets et nuque*, jamais l'immersion du
 visage ni l'apnée. L'immersion faciale en eau froide déclenche un réflexe de
-plongée qui ralentit fortement le cœur — c'est efficace, mais c'est
+plongée qui ralentit fortement le cœur, c'est efficace, mais c'est
 déconseillé en cas de trouble cardiaque ou de trouble du comportement
 alimentaire. Sur poignets et nuque, l'effet est plus doux et sans ce risque.
 **Ne remplace pas cette consigne par une immersion sans reprendre cette
@@ -304,7 +335,7 @@ l'activation est le but. Il est volontairement absent de celui de la colère.
 
 **La respiration.** Aucun protocole ne demande de retenir son souffle. Les
 apnées et hyperventilations volontaires sont écartées : le bénéfice est
-discutable et les effets indésirables — vertiges, malaise — sont réels.
+discutable et les effets indésirables, vertiges, malaise, sont réels.
 
 **Ce que l'app n'est pas.** Aucun de ces protocoles ne traite une dépendance
 physique à la nicotine, une dépression, ni un trouble anxieux. Le protocole
@@ -316,7 +347,7 @@ accompagnement. L'app ne doit jamais laisser croire qu'elle suffit.
 ## La chronologie du sevrage
 
 Le tableau de bord affiche, au-dessus des mesures du corps, où en est la
-personne dans la **difficulté** — pas seulement dans la réparation. La raison
+personne dans la **difficulté**, pas seulement dans la réparation. La raison
 est concrète : quelqu'un au deuxième jour voyait « monoxyde de carbone
 normalisé, 2 % de capacité respiratoire » pendant qu'il traversait le pire
 moment du sevrage. Techniquement exact, et complètement sourd.
@@ -336,7 +367,7 @@ Deux choix méritent d'être signalés.
 
 **« Ce que tu traverses en ce moment est le maximum de ce que tu
 traverseras. »** C'est l'information la plus utile de tout le tableau de bord
-au moment où elle s'affiche, et c'est aussi la plus vérifiable — le pic du
+au moment où elle s'affiche, et c'est aussi la plus vérifiable, le pic du
 manque physique se situe autour du deuxième au troisième jour.
 
 **La dernière phase ne rassure pas, elle avertit.** Passé trois mois, le
@@ -356,7 +387,7 @@ une garantie qu'on n'est pas en mesure de donner.
 ## Ce qui reste ouvert
 
 - **Les 90 secondes** sont un cadre, pas une donnée physiologique. Un pic
-  d'envie dure plutôt trois à cinq minutes — ce qui fait de la seconde passe
+  d'envie dure plutôt trois à cinq minutes, ce qui fait de la seconde passe
   la norme et non le rattrapage, et c'est maintenant ce que dit le texte de
   l'écran de fin. Le format de 90 secondes vaut parce qu'il est tenable, pas
   parce que 90 est un chiffre juste.
@@ -367,4 +398,4 @@ une garantie qu'on n'est pas en mesure de donner.
 - **Aucun de ces protocoles n'a été évalué.** Les leviers sur lesquels ils
   s'appuient le sont ; leur assemblage en séquences de 90 secondes, non. Les
   données avant/après collectées par l'app sont la première façon de
-  commencer à le savoir — d'abord sur toi, ensuite sur d'autres.
+  commencer à le savoir, d'abord sur toi, ensuite sur d'autres.

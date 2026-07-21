@@ -6,9 +6,9 @@ import { Lien } from '../components/Bouton';
 import { colors, spacing, type } from '../theme';
 
 /**
- * Le moment de la capture. L'envie est là, elle est chaude : l'orbe est
- * braise et respire vite. On ne demande qu'une chose, et le choix fait
- * avancer tout seul — pas de bouton « suivant » à trouver.
+ * Le moment de la capture. L'envie est là, elle est chaude : la braise est
+ * rouge et respire vite. On ne demande qu'une chose, et le choix fait
+ * avancer tout seul. Pas de bouton « suivant » à chercher.
  */
 export default function CaptureScreen({ onChoisir, onAbandonner }) {
   return (
@@ -19,10 +19,10 @@ export default function CaptureScreen({ onChoisir, onAbandonner }) {
 
       <Text style={styles.titre}>Elle est là.</Text>
       <Text style={styles.sous}>
-        Tu n'as rien à faire d'autre pour l'instant que de la regarder.
+        Pour l'instant, tu n'as rien d'autre à faire que la regarder.
       </Text>
 
-      <Text style={styles.question}>À quel point ?</Text>
+      <Text style={styles.question}>Elle est forte comment ?</Text>
 
       <View style={styles.choix}>
         <Intensite onChoisir={onChoisir} />

@@ -5,11 +5,11 @@ import { BoutonDiscret, BoutonPlein } from '../components/Bouton';
 import { colors, spacing, type } from '../theme';
 
 /**
- * Déclarer une cigarette. Le compteur repart de zéro — c'est une remise à
- * zéro réelle, donc on la confirme.
+ * Déclarer une cigarette. Le compteur repart vraiment de zéro, donc on
+ * demande confirmation.
  *
  * Le ton compte particulièrement ici : pas de « dommage », pas de
- * « recommence », pas de point d'exclamation. On acte un fait, on dit ce que
+ * « recommence », pas de point d'exclamation. On note un fait, on dit ce que
  * ça change, et on continue.
  */
 export default function RechuteScreen({ onConfirmer, onAnnuler }) {
@@ -21,17 +21,17 @@ export default function RechuteScreen({ onConfirmer, onAnnuler }) {
 
       <Text style={styles.titre}>Tu as fumé.</Text>
       <Text style={styles.corps}>
-        Le compteur va repartir de maintenant, et les mesures du corps avec lui —
-        pas pour te punir, mais parce que c'est ce qui vient réellement de se
-        passer dans ton sang.
+        Le compteur va repartir de zéro, et les mesures de ton corps aussi.
+        Ce n'est pas pour te punir. C'est ce qui vient vraiment de se passer
+        dans ton sang.
       </Text>
       <Text style={styles.corps}>
-        Tout le reste est gardé : les envies que tu as traversées ne
+        On garde tout le reste. Les envies que tu as traversées ne
         s'effacent pas.
       </Text>
 
       <BoutonPlein onPress={onConfirmer} teinte={colors.ambre} style={styles.action}>
-        Repartir de maintenant
+        Repartir de zéro
       </BoutonPlein>
 
       <BoutonDiscret onPress={onAnnuler}>Non, annuler</BoutonDiscret>

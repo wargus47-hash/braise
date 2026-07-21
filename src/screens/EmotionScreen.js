@@ -5,24 +5,24 @@ import { EMOTIONS } from '../protocols';
 import { alpha, colors, spacing, type } from '../theme';
 
 /**
- * Le choix de l'émotion déclenchante.
+ * Le choix de ce qui a déclenché l'envie.
  *
- * On ne demande pas de bien choisir — il n'y a pas de bonne réponse, et
- * hésiter au milieu d'une envie serait le pire moment pour ça. Six cartes,
+ * On ne demande pas de bien choisir. Il n'y a pas de bonne réponse, et
+ * hésiter au milieu d'une envie serait le pire moment pour ça. Sept cartes,
  * une phrase chacune, et l'app passe à la suite au premier appui.
  */
 export default function EmotionScreen({ onChoisir, onRetour }) {
   return (
     <Ecran defilable>
-      <Text style={styles.titre}>Qu'est-ce qu'il y a en dessous ?</Text>
+      <Text style={styles.titre}>Il y a quoi derrière cette envie ?</Text>
       <Text style={styles.sous}>
         Ne cherche pas la bonne réponse. La première qui vient est la bonne.
       </Text>
 
       <View style={styles.grille}>
         {EMOTIONS.map((emotion, index) => {
-          // Une carte orpheline en fin de grille prend toute la largeur.
-          // Ça tombe bien : la dernière est « Épuisement », qui n'est pas une
+          // Une carte seule en fin de grille prend toute la largeur.
+          // Ça tombe bien : la dernière est « Fatigue », qui n'est pas une
           // émotion mais un état, et mérite d'être posée à part.
           const orpheline =
             index === EMOTIONS.length - 1 && EMOTIONS.length % 2 === 1;

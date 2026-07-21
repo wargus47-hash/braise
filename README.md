@@ -1,4 +1,4 @@
-# Braise — Phase 1
+# Braise, phase 1
 
 L'app qui aide à arrêter de fumer en traitant l'envie comme une émotion à
 décharger, pas un ennemi à combattre.
@@ -28,7 +28,7 @@ src/protocols.js          les 7 déclencheurs et leurs 90 secondes
 src/sevrage.js            où on en est dans la difficulté du sevrage
 src/bodyMetrics.js        les estimations corporelles
 src/storage.js            la persistance locale (AsyncStorage)
-src/components/Orb.js     la braise — le seul élément animé
+src/components/Orb.js     la braise, seul élément animé
 src/screens/              un fichier par écran
 ```
 
@@ -44,16 +44,16 @@ départ (une seule fois)
 ```
 
 Le tableau de bord montre deux choses : **où on en est dans la difficulté**
-(six phases, du pic à J2-J3 jusqu'à la vigilance discrète) et **ce que le
+(six phases, du pic à J2-J3 jusqu'au piège de la confiance) et **ce que le
 corps répare**. La première a été ajoutée parce que la seconde, seule, était
 sourde : quelqu'un au deuxième jour lisait « monoxyde de carbone normalisé »
 en traversant le pire moment du sevrage.
 
-## Les six protocoles
+## Les sept protocoles
 
-Chacun dure exactement 90 secondes mais n'a ni le même texte, ni le même
-découpage, ni le même rythme d'orbe — on ne décharge pas de la colère comme
-on décharge du vide.
+Chacun dure exactement 90 secondes, mais aucun n'a le même texte, le même
+découpage ni le même rythme. On ne décharge pas de la colère comme on
+décharge du vide.
 
 | Émotion | Mécanisme visé | Levier |
 | --- | --- | --- |
@@ -61,9 +61,9 @@ on décharge du vide.
 | Ennui | Attention désengagée | Activation puis tâche solvable |
 | Colère | Activation haute et rumination | Baisse d'activation, jamais la catharsis |
 | Vide | Contact au corps coupé | Auto-contact et orientation lente |
-| Envie sociale | Réflexe de contexte | Réponse concurrente et phrase d'identité |
-| Automatique | Habitude hors conscience | Repérage de l'indice et plan si-alors |
-| Épuisement | Capacité à décider épuisée | Retirer de la demande, pas en ajouter |
+| Les autres | Réflexe de contexte | Réponse concurrente et phrase d'identité |
+| Habitude | Habitude hors conscience | Repérage de l'indice et plan si-alors |
+| Fatigue | Capacité à décider épuisée | Retirer de la demande, pas en ajouter |
 
 Au-delà de l'intensité 4 sur 5, le premier pas laisse la place à un
 **coupe-feu** : à ce niveau d'activation, demander de nommer ou de chercher ne
@@ -77,12 +77,14 @@ ne tombe plus sur 90 secondes.
 
 ## Les estimations corporelles
 
-Ce sont des modèles de population, pas des mesures — l'app le dit à l'écran.
+Ce sont des modèles de population, pas des mesures. L'app le dit à l'écran.
+Les noms techniques ci-dessous ne s'affichent jamais : l'interface parle du
+« gaz toxique dans ton sang », de « ton souffle » et de « ton cerveau ».
 
-- **Monoxyde de carbone** — demi-vie de la carboxyhémoglobine ≈ 4,5 h à l'air
+- **Monoxyde de carbone** : demi-vie de la carboxyhémoglobine ≈ 4,5 h à l'air
   libre, sang quasiment nettoyé en 24 h.
-- **Capacité respiratoire** — amélioration progressive étalée sur 1 à 9 mois.
-- **Récepteurs dopaminergiques** — la densité des récepteurs nicotiniques
+- **Capacité respiratoire** : amélioration progressive étalée sur 1 à 9 mois.
+- **Récepteurs dopaminergiques** : la densité des récepteurs nicotiniques
   redescend vers celle d'un non-fumeur en 2 à 3 mois environ.
 
 Une rechute déclarée remet le compteur *et* ces trois courbes à zéro, parce
@@ -93,9 +95,9 @@ n'est jamais effacé.
 
 Trois clés dans AsyncStorage, versionnées pour pouvoir migrer plus tard :
 
-- `braise:v1:profil` — la date d'arrêt en cours
-- `braise:v1:envies` — chaque envie : émotion, intensité avant et après
-- `braise:v1:rechutes` — l'historique des cigarettes déclarées
+- `braise:v1:profil` : la date d'arrêt en cours
+- `braise:v1:envies` : chaque envie : émotion, intensité avant et après
+- `braise:v1:rechutes` : l'historique des cigarettes déclarées
 
 ## Pas encore construit
 
