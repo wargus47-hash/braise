@@ -157,9 +157,23 @@ première formule énonce une identité et ferme la question ; la seconde décri
 un effort en cours et invite l'insistance. L'écart de tenue entre ces deux
 formulations est l'un des effets les plus reproductibles du domaine.
 
-**Coupe-feu** — rester sur place. Beaucoup de gens croient devoir quitter le
-groupe ; le protocole dit l'inverse, parce que sortir renforce l'idée que la
-scène est ingérable sans cigarette.
+**Coupe-feu — l'alcool.** C'est le facteur qui fait sauter les décisions le
+plus vite, plus vite que le stress. Le protocole ouvre donc là quand
+l'intensité est haute : poser le verre quatre-vingt-dix secondes, et le
+reprendre après. Rien de plus.
+
+**La perte du rituel, traitée à part de l'envie.** Ce que décrit le vécu des
+fumeurs n'est pas seulement une réactivité au contexte : c'est un deuil. La
+pause avec les collègues disparaît, et avec elle une complicité — d'où la
+peur d'être mis à l'écart. Beaucoup se retirent alors du rituel entièrement,
+ce qui est l'erreur : c'est en s'en retirant qu'on transforme l'arrêt en
+perte sociale, et une perte finit toujours par se réclamer.
+
+Le protocole encode donc l'inverse, deux fois. Au pas 3 : *« occupe tes
+mains, et ne quitte pas la pause »*. Et en clôture : **« le rituel n'était
+pas la cigarette. C'était la pause. Elle t'appartient toujours. »** C'est le
+seul endroit de l'app qui dit à quelqu'un d'aller quand même se mettre
+dehors avec les autres.
 
 ## Automatique
 
@@ -211,6 +225,69 @@ tu es vide — ce n'est pas la même chose »*. Confondre les deux produit de la
 culpabilité là où il n'y a qu'une réserve épuisée.
 
 ---
+
+## Le vocabulaire : ne jamais définir l'état par ce qui manque
+
+Un point revient dans la littérature grand public sur le sevrage, et il est
+plus structurant qu'il n'en a l'air : **tant que la personne vit l'arrêt
+comme un sacrifice, elle reste dépendante psychologiquement, quelle que soit
+la méthode employée au départ.** Ce n'est pas l'envie qui finit par céder,
+c'est le cadrage.
+
+C'est directement la thèse de Braise — l'envie n'est pas un ennemi à
+combattre — mais l'interface la contredisait par endroits. Le compteur
+principal, le mot le plus lu de toute l'app, était libellé **« sans fumer
+depuis »** : un état défini par une absence, affiché en grand, plusieurs fois
+par jour.
+
+Trois formulations corrigées :
+
+| Avant | Après | Pourquoi |
+| --- | --- | --- |
+| Sans fumer depuis | **Ton corps travaille depuis** | Une activité en cours plutôt qu'un manque, et le lien direct avec les mesures juste en dessous |
+| 3 envies traversées sans cigarette | **3 envies traversées jusqu'au bout** | Une chose menée à terme, pas une abstention |
+| Le corps a décroché sans cigarette | **Le corps est redescendu tout seul** | Une capacité constatée, pas une privation supportée |
+
+Le mot « résister » n'apparaît qu'une seule fois dans toute l'app, dans le
+protocole de l'épuisement, et c'est pour dire qu'il ne s'applique pas :
+*« résister demande des ressources, et il n'en reste pas »*.
+
+Ce qui relève du cadrage profond — pourquoi cette personne-là veut arrêter,
+et ce qu'elle gagne qui vaut plus qu'une cigarette — n'est pas ici. C'est le
+travail de la Phase 0, et aucune formulation d'interface ne le remplacera.
+
+## « Juste une » : le moment que les protocoles ne peuvent pas atteindre
+
+Ce qui met fin aux longues séries n'est pas une envie. C'est une pensée, et
+elle arrive **quand tout va bien** : « je gère, j'en fume une et je
+m'arrête ». C'est précisément parce qu'elle survient dans un moment calme
+qu'elle est convaincante — et c'est aussi pour ça que le reste de l'app ne
+peut rien pour elle. Il n'y a ni pic à traverser ni émotion à décharger, donc
+rien qui donne envie d'ouvrir un protocole.
+
+L'app lui donne donc sa propre porte, disponible en permanence depuis le
+tableau de bord : *« je me dis que je pourrais en fumer une »*.
+
+L'écran ne fait qu'une chose : poser côte à côte ce que la personne regarde
+en ce moment — sa durée, ses trois courbes, aux valeurs réelles — et ce que
+la phrase propose. Il nomme aussi le mécanisme : les récepteurs gardent la
+trace, une seule suffit à la réveiller, et c'est pour ça que « juste une » ne
+reste presque jamais une.
+
+**Trois précautions de conception :**
+
+1. **Il dit explicitement qu'il n'est pas un avertissement** — « la décision
+   reste la tienne ». Un écran qui culpabilise ne sera ouvert qu'une fois.
+2. **Il offre une sortie vers la capture d'envie** — « en fait, c'est une
+   envie ». Parfois la pensée en est bien une, déguisée en raisonnement.
+3. **Il permet de déclarer une cigarette depuis là**, sans changer de ton.
+   Quelqu'un qui fume quand même doit pouvoir le dire d'ici sans se sentir
+   plus mal qu'en arrivant.
+
+Ce qui manque, et qui ne peut pas être construit à ce stade : l'app ne peut
+pas *aller chercher* quelqu'un dans ce moment-là. Il faut que la personne
+ouvre l'app d'elle-même, alors même que rien ne la pousse à le faire. Une
+notification au bon moment relève de la Phase 2.
 
 ## Contre-indications et précautions
 

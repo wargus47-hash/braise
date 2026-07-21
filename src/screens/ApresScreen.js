@@ -139,7 +139,7 @@ function constatPour(ecart, apres) {
   }
 
   if (ecart >= 2) {
-    return "Le corps a décroché sans cigarette. C'est exactement ce qu'on cherchait à savoir : il en est capable.";
+    return "Le corps est redescendu tout seul. C'est exactement ce qu'on cherchait à savoir : il en est capable.";
   }
   if (ecart === 1) {
     return "Un cran, c'est peu et c'est suffisant. Une envie qui redescend ne remonte pas au même niveau.";

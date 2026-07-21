@@ -17,7 +17,13 @@ import { colors, spacing, type } from '../theme';
  * L'accueil, qui est aussi le tableau de bord corporel.
  * Un seul geste possible en grand : dire qu'une envie est là.
  */
-export default function AccueilScreen({ profil, envies, onCapturer, onDeclarerRechute }) {
+export default function AccueilScreen({
+  profil,
+  envies,
+  onCapturer,
+  onUneSeule,
+  onDeclarerRechute,
+}) {
   const [instant, setInstant] = useState(Date.now());
 
   // Le compteur avance tout seul tant que l'écran est ouvert.
@@ -36,7 +42,10 @@ export default function AccueilScreen({ profil, envies, onCapturer, onDeclarerRe
         <Orb color={colors.sauge} size={104} breath={7000} amplitude={0.7} />
       </View>
 
-      <Text style={styles.etiquette}>Sans fumer depuis</Text>
+      {/* Pas « sans fumer depuis » : tant que l'état est défini par ce qui
+          manque, l'arrêt reste vécu comme une privation — et c'est ce
+          cadrage-là, plus que l'envie elle-même, qui finit par céder. */}
+      <Text style={styles.etiquette}>Ton corps travaille depuis</Text>
       <Text style={styles.compteur}>{formaterDuree(profil.dateArret, instant)}</Text>
 
       <BoutonPlein onPress={onCapturer} style={styles.action}>
@@ -46,7 +55,7 @@ export default function AccueilScreen({ profil, envies, onCapturer, onDeclarerRe
       {traversees > 0 ? (
         <Text style={styles.traversees}>
           {traversees} envie{traversees > 1 ? 's' : ''} traversée
-          {traversees > 1 ? 's' : ''} sans cigarette
+          {traversees > 1 ? 's' : ''} jusqu'au bout
         </Text>
       ) : (
         <Text style={styles.traversees}>
@@ -59,6 +68,12 @@ export default function AccueilScreen({ profil, envies, onCapturer, onDeclarerRe
       <Text style={styles.section}>Où tu en es</Text>
       <Phase {...phase} />
       <Text style={styles.mention}>{MENTION_CHRONOLOGIE}</Text>
+
+      {/* Disponible en permanence, et pas seulement dans la dernière phase :
+          la pensée « juste une » n'attend pas trois mois pour arriver. */}
+      <Lien onPress={onUneSeule} teinte={colors.ambre} style={styles.uneSeule}>
+        Je me dis que je pourrais en fumer une
+      </Lien>
 
       <View style={styles.separateur} />
 
@@ -116,6 +131,9 @@ const styles = StyleSheet.create({
     ...type.corps,
     fontSize: 12,
     lineHeight: 18,
+    marginTop: spacing.md,
+  },
+  uneSeule: {
     marginTop: spacing.md,
   },
   rechute: {

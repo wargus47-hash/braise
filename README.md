@@ -38,8 +38,16 @@ src/screens/              un fichier par écran
 départ (une seule fois)
    └── accueil / tableau de bord
          ├── « J'ai une envie » → intensité → émotion → 90 s → intensité → accueil
+         │                                                  └── si ça tient haut : second tour
+         ├── « Je me dis que je pourrais en fumer une » → l'écran « juste une »
          └── « J'ai fumé une cigarette » → confirmation → compteur remis à zéro
 ```
+
+Le tableau de bord montre deux choses : **où on en est dans la difficulté**
+(six phases, du pic à J2-J3 jusqu'à la vigilance discrète) et **ce que le
+corps répare**. La première a été ajoutée parce que la seconde, seule, était
+sourde : quelqu'un au deuxième jour lisait « monoxyde de carbone normalisé »
+en traversant le pire moment du sevrage.
 
 ## Les six protocoles
 

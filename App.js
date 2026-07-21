@@ -17,6 +17,7 @@ import EmotionScreen from './src/screens/EmotionScreen';
 import DechargeScreen from './src/screens/DechargeScreen';
 import ApresScreen from './src/screens/ApresScreen';
 import RechuteScreen from './src/screens/RechuteScreen';
+import UneSeuleScreen from './src/screens/UneSeuleScreen';
 
 import {
   chargerEtat,
@@ -221,6 +222,19 @@ export default function App() {
           />
         );
 
+      case 'une-seule':
+        return (
+          <UneSeuleScreen
+            profil={etat.profil}
+            onFermer={() => setEtape('accueil')}
+            onCapturer={() => {
+              setEnCours({ avant: null, emotion: null, envieId: null, passage: 0 });
+              setEtape('capture');
+            }}
+            onDeclarerRechute={() => setEtape('rechute')}
+          />
+        );
+
       case 'rechute':
         return (
           <RechuteScreen
@@ -239,6 +253,7 @@ export default function App() {
               setEnCours({ avant: null, emotion: null, envieId: null, passage: 0 });
               setEtape('capture');
             }}
+            onUneSeule={() => setEtape('une-seule')}
             onDeclarerRechute={() => setEtape('rechute')}
           />
         );

@@ -301,8 +301,8 @@ export const EMOTIONS = [
     accroche: 'Les autres, le lieu, le moment',
     teinte: colors.ambre,
     mecanisme:
-      "Réflexe déclenché par le contexte. Interdire le geste ne suffit pas : il faut lui donner un remplaçant, et une phrase toute prête pour les autres.",
-    apres: "Tu es resté dans la scène sans le geste. C'est elle qui vient de changer.",
+      "Réflexe déclenché par le contexte, doublé d'une perte de rituel. Interdire le geste ne suffit pas : il lui faut un remplaçant, une phrase toute prête pour les autres, et surtout la pause conservée — c'est en se retirant du rituel qu'on transforme l'arrêt en perte sociale.",
+    apres: "La pause a eu lieu, le geste non. C'est le geste qui était en trop.",
 
     coupeFeu: {
       duree: 12,
@@ -335,9 +335,9 @@ export const EMOTIONS = [
       },
       {
         duree: 24,
-        titre: 'Occupe tes mains autrement, et reste où tu es.',
+        titre: 'Occupe tes mains, et ne quitte pas la pause.',
         corps:
-          "Les clés, une bouteille d'eau, les doigts croisés. Le geste comptait autant que la fumée : il lui faut un remplaçant, pas une interdiction.",
+          "Les clés, une bouteille d'eau, les doigts croisés. Ce que tu venais chercher ici, c'était l'arrêt et les gens — la cigarette n'était que le prétexte qui les rendait légitimes.",
         teinte: colors.ambre,
         souffle: 5500,
         amplitude: 0.8,
@@ -353,8 +353,8 @@ export const EMOTIONS = [
       },
       {
         duree: 12,
-        titre: 'Tu es resté dans la scène.',
-        corps: "C'est elle qui change, pas toi.",
+        titre: "Le rituel n'était pas la cigarette.",
+        corps: "C'était la pause. Elle t'appartient toujours.",
         teinte: colors.sauge,
         souffle: 7500,
         amplitude: 0.5,
