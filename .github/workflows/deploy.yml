@@ -29,11 +29,26 @@ jobs:
 
       - run: npm ci
 
+      - name: Horodater la version
+        id: version
+        run: echo "date=$(date -u '+%d/%m à %Hh%M')" >> "$GITHUB_OUTPUT"
+
       - name: Exporter le site
         run: npx expo export --platform web
         env:
           # GitHub Pages sert le site sous /<nom-du-depot>
           EXPO_PUBLIC_BASE_URL: /${{ github.event.repository.name }}
+          # Affiché en bas du tableau de bord, pour savoir en un coup d'oeil
+          # si le téléphone montre bien la dernière version.
+          EXPO_PUBLIC_BUILD: ${{ steps.version.outputs.date }}
+
+      # Le navigateur d'un téléphone garde volontiers la page en mémoire.
+      # Sans ça, une mise à jour peut mettre des heures à apparaître, et on
+      # teste alors une version qui n'existe plus.
+      - name: Empêcher la mise en cache de la page
+        run: |
+          sed -i 's|<head>|<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">|' dist/index.html
+          grep -o 'Cache-Control[^>]*' dist/index.html
 
       # Sans ce fichier, GitHub ignore le dossier _expo/ (qui commence par un
       # tiret bas) et l'app ne charge pas.

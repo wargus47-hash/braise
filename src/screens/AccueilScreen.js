@@ -10,8 +10,11 @@ import {
   formaterDuree,
   indicateursCorporels,
 } from '../bodyMetrics';
-import { MENTION_CHRONOLOGIE, phaseDuSevrage } from '../sevrage';
-import { colors, spacing, type } from '../theme';
+import { MENTION_CHRONOLOGIE, PHASES, phaseDuSevrage } from '../sevrage';
+import { alpha, colors, spacing, type } from '../theme';
+
+// Renseigné au moment de la construction du site. Vide en développement.
+const VERSION = process.env.EXPO_PUBLIC_BUILD ?? '';
 
 /**
  * L'accueil, qui sert aussi de tableau de bord.
@@ -66,7 +69,7 @@ export default function AccueilScreen({
       <View style={styles.separateur} />
 
       <Text style={styles.section}>Où tu en es</Text>
-      <Phase {...phase} />
+      <Phase phases={PHASES} indexActuel={phase.index} />
       <Text style={styles.mention}>{MENTION_CHRONOLOGIE}</Text>
 
       {/* Disponible tout le temps, pas seulement dans la dernière phase.
@@ -88,6 +91,11 @@ export default function AccueilScreen({
       <Lien onPress={onDeclarerRechute} style={styles.rechute}>
         J'ai fumé une cigarette
       </Lien>
+
+      {/* Repère de version : pendant qu'on itère, le téléphone garde parfois
+          une ancienne page en mémoire, et on finit par tester une version qui
+          n'existe plus. Cette ligne dit laquelle est affichée. */}
+      {VERSION ? <Text style={styles.version}>Version du {VERSION}</Text> : null}
     </Ecran>
   );
 }
@@ -138,6 +146,13 @@ const styles = StyleSheet.create({
   },
   rechute: {
     marginTop: spacing.xl,
+    marginBottom: spacing.md,
+  },
+  version: {
+    ...type.corps,
+    fontSize: 11,
+    color: alpha(colors.cendre, 0.5),
+    textAlign: 'center',
     marginBottom: spacing.lg,
   },
 });
