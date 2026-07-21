@@ -24,6 +24,13 @@ import { colors } from './theme';
  * Quand l'envie est trop forte, demander de réfléchir ou de chercher ne
  * marche pas. On fait d'abord redescendre, on pose des questions après.
  *
+ * LE PREMIER PAS EST COURT, ET C'EST UNE RÈGLE.
+ * Un test l'a montré : quand on est en train de craquer, quinze secondes
+ * d'explication avant le moindre geste, c'est interminable. Aucun pas
+ * d'ouverture ne dépasse dix secondes, et la plupart en font six ou huit.
+ * Une phrase pour dire ce qui se passe, une pour dire ce qu'on va faire, et
+ * l'exercice commence. Tout le temps gagné est rendu aux exercices.
+ *
  * Un pas de protocole :
  *   duree     secondes
  *   titre     la consigne, courte
@@ -66,10 +73,9 @@ export const EMOTIONS = [
     apres: "Ton corps est un peu redescendu. C'est tout ce qu'on voulait.",
 
     coupeFeu: {
-      duree: 16,
-      titre: "C'est trop fort pour commencer par respirer.",
-      corps:
-        "Va mettre de l'eau froide sur tes poignets et sur ta nuque. Le froid calme le cœur en quelques secondes.",
+      duree: 8,
+      titre: 'Trop fort pour respirer tout de suite.',
+      corps: "Va mettre de l'eau froide sur tes poignets et ta nuque.",
       teinte: colors.braise,
       souffle: 2400,
       amplitude: 1.2,
@@ -77,15 +83,15 @@ export const EMOTIONS = [
 
     etapes: [
       {
-        duree: 16,
+        duree: 8,
         titre: 'Ton corps est en alerte.',
-        corps: 'On ne va pas discuter avec lui. On va juste ralentir ta respiration.',
+        corps: 'On le fait redescendre tout de suite.',
         teinte: colors.braise,
         souffle: 3600,
         amplitude: 1,
       },
       {
-        duree: 30,
+        duree: 40,
         titre: 'Suis le rond avec ta respiration.',
         corps:
           "Prends l'air par le nez pendant qu'il grossit, avec un petit coup d'air en plus tout à la fin. Puis souffle par la bouche pendant qu'il rétrécit.",
@@ -115,7 +121,7 @@ export const EMOTIONS = [
         },
       },
       {
-        duree: 20,
+        duree: 18,
         titre: 'Tu le sens où, maintenant ?',
         corps: "Ne change rien. Regarde juste si c'est toujours au même endroit.",
         teinte: colors.sauge,
@@ -135,10 +141,9 @@ export const EMOTIONS = [
     apres: "Ta tête a trouvé quelque chose à faire. C'est ce qu'elle demandait.",
 
     coupeFeu: {
-      duree: 14,
-      titre: 'Ça tourne en rond et ça pousse fort.',
-      corps:
-        'Lève-toi tout de suite, avant de lire la suite. Être debout change plus que réfléchir.',
+      duree: 6,
+      titre: 'Lève-toi. Tout de suite.',
+      corps: 'Avant même de lire la suite.',
       teinte: colors.braise,
       souffle: 2000,
       amplitude: 1.3,
@@ -146,19 +151,18 @@ export const EMOTIONS = [
 
     etapes: [
       {
-        duree: 14,
-        titre: "T'ennuyer, ce n'est pas ne rien faire.",
-        corps:
-          "C'est ta tête qui cherche une occupation. La cigarette lui en donnait une. On va lui en trouver une autre.",
+        duree: 6,
+        titre: "Ta tête cherche à s'occuper.",
+        corps: 'On va lui donner autre chose.',
         teinte: colors.braise,
         souffle: 3000,
         amplitude: 1,
       },
       {
-        duree: 24,
+        duree: 30,
         titre: 'Bouge vite, sans réfléchir.',
         corps:
-          'Secoue tes mains comme pour les sécher. Monte sur la pointe des pieds, puis redescends. Vingt secondes suffisent.',
+          'Secoue tes mains comme pour les sécher. Monte sur la pointe des pieds, puis redescends. Continue jusqu\'au bout.',
         teinte: colors.braise,
         souffle: 1500,
         amplitude: 1.3,
@@ -173,7 +177,7 @@ export const EMOTIONS = [
         amplitude: 0.9,
       },
       {
-        duree: 14,
+        duree: 16,
         titre: 'Respire normalement.',
         corps: "Ta tête a eu ce qu'elle voulait : quelque chose à faire.",
         teinte: colors.sauge,
@@ -201,10 +205,9 @@ export const EMOTIONS = [
     apres: "Ton corps est redescendu. Ce qui t'a énervé est toujours là, par contre.",
 
     coupeFeu: {
-      duree: 14,
-      titre: "C'est trop fort pour un exercice de respiration.",
-      corps:
-        "Va mettre de l'eau froide sur tes poignets et sur ta nuque pendant vingt secondes. C'est le plus rapide.",
+      duree: 8,
+      titre: 'Trop haut pour un exercice.',
+      corps: "Va mettre de l'eau froide sur tes poignets et ta nuque.",
       teinte: colors.braise,
       souffle: 2200,
       amplitude: 1.3,
@@ -212,10 +215,9 @@ export const EMOTIONS = [
 
     etapes: [
       {
-        duree: 14,
+        duree: 8,
         titre: "Il y a beaucoup d'énergie là-dedans.",
-        corps:
-          "On ne va pas la faire sortir en criant. Ça ne fait que l'entretenir. On va la faire redescendre.",
+        corps: 'On ne la fait pas sortir en criant. On la fait redescendre.',
         teinte: colors.braise,
         souffle: 2600,
         amplitude: 1.2,
@@ -236,7 +238,7 @@ export const EMOTIONS = [
         },
       },
       {
-        duree: 24,
+        duree: 36,
         titre: "Souffle plus longtemps que tu ne prends l'air.",
         corps: 'Sans forcer, sans bruit. Suis le rond, il compte pour toi.',
         teinte: colors.ambre,
@@ -250,7 +252,7 @@ export const EMOTIONS = [
         },
       },
       {
-        duree: 14,
+        duree: 10,
         titre: 'Laisse tes bras pendre. Épaules basses.',
         corps: 'Ton corps sait redescendre tout seul, si tu arrêtes de le relancer.',
         teinte: colors.sauge,
@@ -258,7 +260,7 @@ export const EMOTIONS = [
         amplitude: 0.6,
       },
       {
-        duree: 8,
+        duree: 6,
         titre: 'Tu es peut-être encore en colère.',
         corps: "Mais tu n'as pas eu besoin d'une cigarette.",
         teinte: colors.sauge,
@@ -278,10 +280,9 @@ export const EMOTIONS = [
     apres: "Tu t'es un peu rapproché de toi. On ne demandait pas plus.",
 
     coupeFeu: {
-      duree: 16,
-      titre: "Quand c'est très creux, commence tout petit.",
-      corps:
-        'Pose tes deux pieds bien à plat par terre. Appuie. Sens le sol qui pousse sous tes pieds.',
+      duree: 8,
+      titre: 'Commence tout petit.',
+      corps: 'Pose tes deux pieds bien à plat par terre. Appuie.',
       teinte: colors.cendre,
       souffle: 8000,
       amplitude: 0.35,
@@ -289,16 +290,15 @@ export const EMOTIONS = [
 
     etapes: [
       {
-        duree: 16,
-        titre: "Ce vide, ce n'est pas rien.",
-        corps:
-          "C'est souvent ton corps qui s'est éloigné de toi. On ne va pas le secouer. On va le rappeler doucement.",
+        duree: 8,
+        titre: "Ton corps s'est éloigné de toi.",
+        corps: 'On ne va pas le secouer. On va le rappeler doucement.',
         teinte: colors.cendre,
         souffle: 8000,
         amplitude: 0.4,
       },
       {
-        duree: 28,
+        duree: 32,
         titre: "Mets une main sur ton cœur et l'autre sur ton ventre.",
         corps:
           "Laisse-les là. Sens la chaleur de tes mains à travers tes vêtements. Ton corps y répond, presque comme si quelqu'un te touchait.",
@@ -307,7 +307,7 @@ export const EMOTIONS = [
         amplitude: 0.5,
       },
       {
-        duree: 26,
+        duree: 30,
         titre: 'Tourne la tête très lentement.',
         corps:
           "Laisse tes yeux s'arrêter où ils veulent. Dis le nom de quatre choses que tu vois, tout bas ou dans ta tête.",
@@ -336,10 +336,9 @@ export const EMOTIONS = [
     apres: "La pause a eu lieu. La cigarette, non. C'est elle qui était en trop.",
 
     coupeFeu: {
-      duree: 12,
-      titre: "S'il y a un verre d'alcool, commence par lui.",
-      corps:
-        "L'alcool fait craquer plus vite que tout le reste. Pose ton verre une minute et demie. Tu le reprendras après.",
+      duree: 6,
+      titre: "S'il y a un verre d'alcool, pose-le.",
+      corps: "C'est ce qui fait craquer le plus vite.",
       teinte: colors.braise,
       souffle: 3500,
       amplitude: 1.1,
@@ -347,16 +346,15 @@ export const EMOTIONS = [
 
     etapes: [
       {
-        duree: 12,
+        duree: 6,
         titre: "Ce n'est pas ton corps qui réclame.",
-        corps:
-          "C'est l'endroit, l'heure, les gens. La cigarette servait à quelque chose ici. On va chercher à quoi.",
+        corps: "C'est l'endroit, l'heure, les gens.",
         teinte: colors.braise,
         souffle: 4000,
         amplitude: 1,
       },
       {
-        duree: 24,
+        duree: 26,
         titre: 'Elle te donnait quoi, exactement ?',
         corps:
           'La pause. Ta place dans le groupe. Une raison de sortir. Les mains occupées. Choisis ce qui est vrai pour toi.',
@@ -365,7 +363,7 @@ export const EMOTIONS = [
         amplitude: 0.9,
       },
       {
-        duree: 24,
+        duree: 26,
         titre: 'Occupe tes mains, et reste avec les autres.',
         corps:
           "Tes clés, une bouteille d'eau, tes doigts croisés. Ce que tu venais chercher ici, c'est la pause et les gens. La cigarette était juste l'excuse.",
@@ -374,7 +372,7 @@ export const EMOTIONS = [
         amplitude: 0.8,
       },
       {
-        duree: 18,
+        duree: 20,
         titre: 'Prépare ta phrase, une fois pour toutes.',
         corps:
           "Dis : je ne fume pas. Pas : j'essaie d'arrêter. La première ferme la discussion, la deuxième l'ouvre.",
@@ -404,9 +402,9 @@ export const EMOTIONS = [
       "Tu as vu ce qui déclenche, et tu as prévu autre chose. C'est comme ça qu'une habitude s'efface.",
 
     coupeFeu: {
-      duree: 12,
-      titre: 'Tu as peut-être déjà le paquet dans la main.',
-      corps: "Pose-le. Pas loin, juste assez pour ne pas l'attraper sans y penser.",
+      duree: 6,
+      titre: 'Si tu as le paquet en main, pose-le.',
+      corps: 'Juste assez loin pour ne pas le reprendre sans y penser.',
       teinte: colors.braise,
       souffle: 2800,
       amplitude: 1,
@@ -414,23 +412,23 @@ export const EMOTIONS = [
 
     etapes: [
       {
-        duree: 12,
+        duree: 6,
         titre: 'Ta main est partie avant toi.',
-        corps: "Ce n'est pas une envie, c'est une habitude. On va voir où elle commence.",
+        corps: "C'est une habitude, pas une envie.",
         teinte: colors.braise,
         souffle: 3200,
         amplitude: 1,
       },
       {
-        duree: 20,
-        titre: 'Ne fais rien pendant vingt secondes.',
+        duree: 22,
+        titre: 'Ne fais rien du tout.',
         corps: "Vraiment rien. Il faut un blanc pour voir l'habitude arriver.",
         teinte: colors.cendre,
         souffle: 9000,
         amplitude: 0.3,
       },
       {
-        duree: 24,
+        duree: 26,
         titre: 'Tu faisais quoi, juste avant ?',
         corps:
           'Tu as posé ton café. Tu as rangé ton téléphone. Tu as fermé la portière. Le geste arrive toujours après quelque chose. Cherche ce quelque chose.',
@@ -439,7 +437,7 @@ export const EMOTIONS = [
         amplitude: 0.7,
       },
       {
-        duree: 22,
+        duree: 24,
         titre: 'Maintenant, dis cette phrase.',
         corps:
           "La prochaine fois que ça arrive, je fais ceci. Dis-la en entier, avec tes vrais mots. C'est cette phrase-là qui marche, pas les bonnes résolutions.",
@@ -468,10 +466,10 @@ export const EMOTIONS = [
     apres: "Tu n'as rien eu à te retenir de faire. C'était tout le but.",
 
     coupeFeu: {
-      duree: 20,
-      titre: "Tu n'as même pas à choisir quoi faire.",
+      duree: 10,
+      titre: "Tu n'as même pas à choisir.",
       corps:
-        "Pose ton téléphone sur tes genoux, l'écran vers toi, et ne le tiens plus. Regarde la braise. Il n'y a rien d'autre à faire pendant une minute et demie.",
+        'Pose ton téléphone sur tes genoux et ne le tiens plus. Regarde la braise.',
       teinte: colors.cendre,
       souffle: 9000,
       amplitude: 0.25,
@@ -479,16 +477,15 @@ export const EMOTIONS = [
 
     etapes: [
       {
-        duree: 20,
+        duree: 10,
         titre: "Tu n'as pas craqué. Tu es vide.",
-        corps:
-          "Ce n'est pas pareil. Se retenir demande de l'énergie, et il ne t'en reste plus à cette heure-ci.",
+        corps: "Ce n'est pas pareil. Se retenir demande de l'énergie.",
         teinte: colors.cendre,
         souffle: 9000,
         amplitude: 0.3,
       },
       {
-        duree: 30,
+        duree: 36,
         titre: 'Ne fais rien de plus que respirer.',
         corps:
           "Pas d'exercice, pas de comptage, pas de rythme à suivre. Laisse l'air entrer et sortir comme il veut.",
@@ -497,7 +494,7 @@ export const EMOTIONS = [
         amplitude: 0.4,
       },
       {
-        duree: 24,
+        duree: 26,
         titre: 'Assieds-toi, ou appuie-toi quelque part.',
         corps:
           "Ton corps se fatigue moins quand quelque chose le porte. C'est tout ce qu'on te demande.",
@@ -506,7 +503,7 @@ export const EMOTIONS = [
         amplitude: 0.45,
       },
       {
-        duree: 16,
+        duree: 18,
         titre: "Ton envie, c'était une demande d'énergie.",
         corps: "Tu n'en trouveras pas ici. Et elle passera quand même.",
         teinte: colors.sauge,

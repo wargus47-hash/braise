@@ -30,6 +30,37 @@ mauvais pour l'ennui.** Un état d'activation basse n'a pas besoin d'être
 calmé, il a besoin d'être engagé. Un protocole unique de respiration lente
 aurait aggravé un cas sur sept.
 
+## Le premier pas doit être court
+
+Troisième reproche du test, et le plus simple à corriger : **l'attente avant
+le début des exercices était trop longue.** Chaque protocole s'ouvrait sur
+douze à vingt secondes d'explication. Quand on est en train de craquer, c'est
+interminable, et c'est précisément le moment où on referme l'app.
+
+Aucun pas d'ouverture ne dépasse maintenant dix secondes, et la plupart en
+font six ou huit. Une phrase pour dire ce qui se passe, une pour dire ce
+qu'on va faire, et l'exercice commence.
+
+| Protocole | Avant | Après |
+| --- | --- | --- |
+| Stress | 16 s | 8 s |
+| Ennui | 14 s | 6 s |
+| Colère | 14 s | 8 s |
+| Vide | 16 s | 8 s |
+| Les autres | 12 s | 6 s |
+| Habitude | 12 s | 6 s |
+| Fatigue | 20 s | 10 s |
+
+Le texte a été raccourci en conséquence, pas seulement la minuterie. Le
+protocole du stress ouvrait sur « On ne va pas discuter avec lui. On va juste
+ralentir ta respiration. » ; il dit maintenant « On le fait redescendre tout
+de suite. »
+
+**Tout le temps gagné est rendu aux exercices**, ce qui les améliore au
+passage. Le stress compte maintenant quatre respirations guidées au lieu de
+trois, la colère trois au lieu de deux, et la fatigue trente-six secondes de
+respiration libre au lieu de trente.
+
 ## L'arc commun
 
 Chaque protocole suit quatre mouvements, dans cet ordre :
@@ -362,9 +393,7 @@ disent la même chose.
 
 **Une contrainte à respecter en modifiant les protocoles** : la durée d'un
 cycle doit diviser celle du pas, sinon la dernière répétition est coupée au
-milieu. Une vérification automatique le signale en développement. C'est ce
-qui a fait passer un pas de la colère de 26 à 24 secondes, avec les deux
-secondes reportées sur le pas suivant.
+milieu. Une vérification automatique le signale en développement.
 
 **Les pas volontairement non guidés restent non guidés.** Le deuxième pas du
 protocole de la fatigue dit « ne fais rien de plus que respirer, pas
