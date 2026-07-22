@@ -20,6 +20,7 @@ import RechuteScreen from './src/screens/RechuteScreen';
 import UneSeuleScreen from './src/screens/UneSeuleScreen';
 import MotivationScreen from './src/screens/MotivationScreen';
 import PatternsScreen from './src/screens/PatternsScreen';
+import DonneesScreen from './src/screens/DonneesScreen';
 
 import {
   annulerDerniereRechute,
@@ -44,7 +45,7 @@ import { colors } from './src/theme';
  * un vrai.
  */
 export default function App() {
-  const [policesPretes] = useFonts({
+  const [policesPretes, erreurPolices] = useFonts({
     Fraunces_300Light,
     Fraunces_400Regular,
     Inter_400Regular,
@@ -238,7 +239,10 @@ export default function App() {
     });
   }, []);
 
-  if (!policesPretes || !charge) {
+  // Si les polices ne se chargent pas, on affiche quand même. Attendre
+  // indéfiniment donnerait un écran noir, et une app de crise qui ne s'ouvre
+  // pas est pire qu'une app à la mauvaise typographie.
+  if ((!policesPretes && !erreurPolices) || !charge) {
     return <View style={styles.attente} />;
   }
 
@@ -323,6 +327,21 @@ export default function App() {
           />
         );
 
+      case 'donnees':
+        return (
+          <DonneesScreen
+            onFermer={() => setEtape('accueil')}
+            onDonneesRemplacees={async () => {
+              // On relit tout plutôt que de bricoler l'état en mémoire :
+              // le fichier vient de tout remplacer.
+              const stocke = await chargerEtat();
+              setEtat(stocke);
+              setEnCours({ avant: null, emotion: null, envieId: null, passage: 0 });
+              setEtape(stocke.profil ? 'accueil' : 'depart');
+            }}
+          />
+        );
+
       case 'patterns':
         return (
           <PatternsScreen envies={etat.envies} onFermer={() => setEtape('accueil')} />
@@ -369,6 +388,7 @@ export default function App() {
             onEcarterRevision={ecarterLaRevision}
             onVoirPatterns={() => setEtape('patterns')}
             onProtocolePreventif={lancerLePreventif}
+            onVoirDonnees={() => setEtape('donnees')}
           />
         );
     }

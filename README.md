@@ -15,6 +15,12 @@ npm run web        # dans le navigateur
 npm start          # QR code pour Expo Go, sur téléphone
 ```
 
+Pour vérifier l'export tel qu'il sera en ligne, service worker compris :
+
+```bash
+npx expo export --platform web && node scripts/preparer-web.mjs && node scripts/servir-export.mjs
+```
+
 Le serveur écoute sur `http://localhost:8081`. Pour l'ouvrir depuis ton
 téléphone sur le même Wi-Fi, remplace `localhost` par l'adresse IP locale de
 l'ordinateur, que la commande affiche au démarrage.
@@ -91,6 +97,35 @@ Les noms techniques ci-dessous ne s'affichent jamais : l'interface parle du
 Une rechute déclarée remet le compteur *et* ces trois courbes à zéro, parce
 que c'est ce qui se passe réellement. L'historique des envies traversées, lui,
 n'est jamais effacé.
+
+## Hors ligne et écran d'accueil
+
+[`scripts/preparer-web.mjs`](scripts/preparer-web.mjs) complète l'export
+d'Expo après coup :
+
+- **un service worker** qui précharge la page, le bundle et les cinq polices.
+  Réseau d'abord pour la page, pour qu'une mise à jour arrive tout de suite ;
+  cache d'abord pour le reste, dont le nom porte déjà une empreinte.
+  Sans préchargement explicite, le bundle part avant que le service worker
+  prenne la main et n'entre jamais en cache tout seul.
+- **un manifeste** qui permet l'ajout à l'écran d'accueil. L'app s'ouvre alors
+  en plein écran, et son stockage devient nettement plus durable sur iOS.
+- **les en-têtes anti-cache** sur la page.
+
+Si les polices manquent malgré tout, l'app s'affiche quand même avec la
+typographie du système. Une app de crise qui ne s'ouvre pas est pire qu'une
+app mal composée.
+
+## Sortir ses données
+
+Le tableau de bord propose d'enregistrer une copie de tout ce que l'app
+garde, dans un fichier lisible. Rien ne part automatiquement : la personne
+décide, et peut ouvrir le fichier pour voir ce qu'il contient avant de
+l'envoyer.
+
+La reprise d'un fichier remplace tout, donc elle affiche d'abord ce qu'il
+contient et demande confirmation. Un fichier illisible, venu d'ailleurs ou
+vide est refusé sans rien toucher.
 
 ## Stockage
 

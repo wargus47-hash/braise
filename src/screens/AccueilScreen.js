@@ -16,6 +16,7 @@ import { bilanDesEnvies, phraseDuBilan } from '../bilan';
 import { enviesAvantTailleMax, etatDeLaBraise, phraseDuProchainAge } from '../braise';
 import { aUneMotivation, ageDeLaMotivation, revisionProposable } from '../motivation';
 import { MINIMUM_ANALYSE, analyserEnvies, meteoDuJour, phraseMeteo } from '../patterns';
+import { TRANSFERT_DISPONIBLE } from '../transfert';
 import { alpha, colors, spacing, type } from '../theme';
 
 // Renseigné au moment de la construction du site. Vide en développement.
@@ -39,6 +40,7 @@ export default function AccueilScreen({
   onEcarterRevision,
   onVoirPatterns,
   onProtocolePreventif,
+  onVoirDonnees,
 }) {
   const [instant, setInstant] = useState(Date.now());
 
@@ -259,6 +261,12 @@ export default function AccueilScreen({
       {/* Repère de version : pendant qu'on itère, le téléphone garde parfois
           une ancienne page en mémoire, et on finit par tester une version qui
           n'existe plus. Cette ligne dit laquelle est affichée. */}
+      {TRANSFERT_DISPONIBLE ? (
+        <Lien onPress={onVoirDonnees} style={styles.donnees}>
+          Enregistrer une copie de mes données
+        </Lien>
+      ) : null}
+
       {VERSION ? <Text style={styles.version}>Version du {VERSION}</Text> : null}
     </Ecran>
   );
@@ -441,6 +449,9 @@ const styles = StyleSheet.create({
   rechute: {
     marginTop: spacing.xl,
     marginBottom: spacing.md,
+  },
+  donnees: {
+    marginBottom: spacing.sm,
   },
   version: {
     ...type.corps,
