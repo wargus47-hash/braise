@@ -99,7 +99,7 @@ export async function definirDateArret(dateArret) {
  * la décharge. Si l'app est fermée en plein protocole, le moment reste
  * enregistré.
  */
-export async function enregistrerEnvie({ emotion, avant }) {
+export async function enregistrerEnvie({ emotion, avant, preventif = false }) {
   const envies = await lireJSON(CLE_ENVIES, []);
   const envie = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -108,6 +108,9 @@ export async function enregistrerEnvie({ emotion, avant }) {
     avant,
     apres: null,
     dechargeTerminee: false,
+    // Une séance faite avant que l'envie arrive. Elle ne compte ni dans les
+    // envies traversées ni dans les statistiques, faute d'intensité de départ.
+    preventif,
   };
   const suivantes = [envie, ...envies];
   await ecrireJSON(CLE_ENVIES, suivantes);

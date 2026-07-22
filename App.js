@@ -19,6 +19,7 @@ import ApresScreen from './src/screens/ApresScreen';
 import RechuteScreen from './src/screens/RechuteScreen';
 import UneSeuleScreen from './src/screens/UneSeuleScreen';
 import MotivationScreen from './src/screens/MotivationScreen';
+import PatternsScreen from './src/screens/PatternsScreen';
 
 import {
   annulerDerniereRechute,
@@ -189,6 +190,29 @@ export default function App() {
     [enCours.envieId, enCours.emotion]
   );
 
+  /**
+   * Une séance faite avant que l'envie arrive, proposée par la météo. Elle
+   * n'a pas d'intensité de départ, donc elle est marquée `preventif` : elle
+   * ne compte ni dans les envies traversées ni dans la baisse moyenne, qui
+   * n'auraient aucun sens ici.
+   */
+  const lancerLePreventif = useCallback(async (emotion) => {
+    const { envie, envies } = await enregistrerEnvie({
+      emotion: emotion.id,
+      avant: null,
+      preventif: true,
+    });
+    setEtat((precedent) => ({ ...precedent, envies }));
+    setEnCours((precedent) => ({
+      avant: null,
+      emotion,
+      envieId: envie.id,
+      preventif: true,
+      passage: precedent.passage + 1,
+    }));
+    setEtape('decharge');
+  }, []);
+
   const confirmerRechute = useCallback(async () => {
     const { profil, rechutes } = await declarerRechute();
     setEtat((precedent) => ({ ...precedent, profil, rechutes }));
@@ -285,6 +309,7 @@ export default function App() {
             key={enCours.passage}
             emotion={enCours.emotion}
             avant={enCours.avant}
+            preventif={enCours.preventif ?? false}
             onFermer={async (apres) => {
               await refermerEnvie(apres, true);
               setEtape('accueil');
@@ -296,6 +321,11 @@ export default function App() {
               setEtape('rechute');
             }}
           />
+        );
+
+      case 'patterns':
+        return (
+          <PatternsScreen envies={etat.envies} onFermer={() => setEtape('accueil')} />
         );
 
       case 'une-seule':
@@ -337,6 +367,8 @@ export default function App() {
             onRevoirMotivation={() => ouvrirLaMotivation(true)}
             onEcrireMotivation={() => ouvrirLaMotivation(false)}
             onEcarterRevision={ecarterLaRevision}
+            onVoirPatterns={() => setEtape('patterns')}
+            onProtocolePreventif={lancerLePreventif}
           />
         );
     }

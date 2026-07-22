@@ -15,6 +15,7 @@ import { MENTION_CHRONOLOGIE, PHASES, phaseDuSevrage } from '../sevrage';
 import { bilanDesEnvies, phraseDuBilan } from '../bilan';
 import { enviesAvantTailleMax, etatDeLaBraise, phraseDuProchainAge } from '../braise';
 import { aUneMotivation, ageDeLaMotivation, revisionProposable } from '../motivation';
+import { MINIMUM_ANALYSE, analyserEnvies, meteoDuJour, phraseMeteo } from '../patterns';
 import { alpha, colors, spacing, type } from '../theme';
 
 // Renseigné au moment de la construction du site. Vide en développement.
@@ -36,6 +37,8 @@ export default function AccueilScreen({
   onRevoirMotivation,
   onEcrireMotivation,
   onEcarterRevision,
+  onVoirPatterns,
+  onProtocolePreventif,
 }) {
   const [instant, setInstant] = useState(Date.now());
 
@@ -59,9 +62,15 @@ export default function AccueilScreen({
   const ageRaison = ageDeLaMotivation(motivation, instant);
   const aRevoir = revisionProposable(motivation, instant);
 
-  const braise = etatDeLaBraise(profil.dateArret, traversees, instant);
+  const analyse = analyserEnvies(envies, instant);
+  const meteo = meteoDuJour(envies, instant);
+
+  // La braise grandit avec les protocoles menés au bout, préventifs compris :
+  // le travail est le même, seule l'occasion diffère.
+  const protocolesFaits = traversees + (bilan.preventives ?? 0);
+  const braise = etatDeLaBraise(profil.dateArret, protocolesFaits, instant);
   const prochainAge = phraseDuProchainAge(braise);
-  const enviesRestantes = enviesAvantTailleMax(traversees);
+  const enviesRestantes = enviesAvantTailleMax(protocolesFaits);
 
   return (
     <Ecran defilable>
@@ -85,6 +94,29 @@ export default function AccueilScreen({
           façon de voir, plus que l'envie, qui finit par céder. */}
       <Text style={styles.etiquette}>Ton corps travaille depuis</Text>
       <Text style={styles.compteur}>{formaterDuree(profil.dateArret, instant)}</Text>
+
+      {/* La météo du manque. Uniquement quand le jour en cours pèse vraiment
+          plus lourd que les autres chez cette personne, et jamais sur une
+          répartition plate. */}
+      {meteo ? (
+        <View style={styles.meteo}>
+          <Text style={styles.meteoEtiquette}>Aujourd'hui</Text>
+          <Text style={styles.meteoTexte}>{phraseMeteo(meteo)}</Text>
+          <Text style={styles.meteoEffectif}>
+            {meteo.effectif} de tes {meteo.total} envies sont tombées un{' '}
+            {meteo.jour.nom}.
+          </Text>
+          {meteo.cause ? (
+            <BoutonDiscret
+              onPress={() => onProtocolePreventif(meteo.cause)}
+              teinte={colors.ambre}
+              style={styles.meteoAction}
+            >
+              Faire le protocole avant que ça monte
+            </BoutonDiscret>
+          ) : null}
+        </View>
+      ) : null}
 
       <BoutonPlein onPress={onCapturer} style={styles.action}>
         J'ai une envie
@@ -183,6 +215,28 @@ export default function AccueilScreen({
       ))}
 
       <Text style={styles.mention}>{MENTION_ESTIMATION}</Text>
+
+      <View style={styles.separateur} />
+
+      <Text style={styles.section}>Ce qu'on voit</Text>
+      {analyse.assezDeDonnees ? (
+        <>
+          <Text style={styles.corpsSection}>
+            {analyse.constats.length > 0
+              ? analyse.constats[0].titre
+              : "Tes envies sont réparties trop également pour en tirer une habitude."}
+          </Text>
+          <BoutonDiscret onPress={onVoirPatterns} teinte={colors.sauge}>
+            Voir la carte de tes envies
+          </BoutonDiscret>
+        </>
+      ) : (
+        <Text style={styles.corpsSection}>
+          Encore {analyse.manquantes} envie{analyse.manquantes > 1 ? 's' : ''} avant
+          que l'app puisse voir des habitudes. En dessous de {MINIMUM_ANALYSE}, elle
+          dirait n'importe quoi.
+        </Text>
+      )}
 
       {/* Une rechute déclarée par erreur effaçait un compteur de plusieurs
           mois, sans retour possible. On laisse une heure pour se reprendre. */}
@@ -290,6 +344,40 @@ const styles = StyleSheet.create({
   },
   uneSeule: {
     marginTop: spacing.md,
+  },
+  meteo: {
+    borderWidth: 1,
+    borderColor: alpha(colors.ambre, 0.35),
+    borderRadius: 14,
+    backgroundColor: colors.charbonClair,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+  },
+  meteoEtiquette: {
+    ...type.etiquette,
+    color: colors.ambre,
+    marginBottom: spacing.xs,
+  },
+  meteoTexte: {
+    ...type.murmure,
+    fontSize: 15,
+    lineHeight: 23,
+    color: alpha(colors.ivoire, 0.9),
+  },
+  meteoEffectif: {
+    ...type.corps,
+    fontSize: 12,
+    color: alpha(colors.cendre, 0.75),
+    marginTop: spacing.xs,
+  },
+  meteoAction: {
+    marginTop: spacing.sm,
+  },
+  corpsSection: {
+    ...type.corps,
+    fontSize: 14,
+    lineHeight: 21,
+    marginBottom: spacing.sm,
   },
   raison: {
     borderLeftWidth: 2,

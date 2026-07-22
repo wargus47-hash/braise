@@ -17,18 +17,34 @@ const MINIMUM = 3;
 const FENETRE = 10;
 
 export function bilanDesEnvies(envies) {
+  // Les séances préventives n'ont pas d'intensité de départ : elles ne
+  // peuvent ni nourrir une moyenne ni compter comme une envie traversée,
+  // puisqu'il n'y avait pas d'envie.
   const utilisables = (envies ?? []).filter(
     (envie) =>
       envie.dechargeTerminee &&
+      !envie.preventif &&
       Number.isFinite(envie.avant) &&
       Number.isFinite(envie.apres)
   );
 
-  const traversees = (envies ?? []).filter((envie) => envie.dechargeTerminee).length;
+  const traversees = (envies ?? []).filter(
+    (envie) => envie.dechargeTerminee && !envie.preventif
+  ).length;
+
+  const preventives = (envies ?? []).filter(
+    (envie) => envie.dechargeTerminee && envie.preventif
+  ).length;
   const retenues = utilisables.slice(0, FENETRE);
 
   if (retenues.length < MINIMUM) {
-    return { traversees, mesurees: retenues.length, assezDeDonnees: false, baisse: null };
+    return {
+      traversees,
+      preventives,
+      mesurees: retenues.length,
+      assezDeDonnees: false,
+      baisse: null,
+    };
   }
 
   const somme = retenues.reduce((total, envie) => total + (envie.avant - envie.apres), 0);
@@ -36,6 +52,7 @@ export function bilanDesEnvies(envies) {
 
   return {
     traversees,
+    preventives,
     mesurees: retenues.length,
     assezDeDonnees: true,
     baisse,

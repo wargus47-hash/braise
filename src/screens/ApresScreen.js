@@ -21,12 +21,35 @@ import { colors, spacing, type } from '../theme';
 export default function ApresScreen({
   emotion,
   avant,
+  preventif = false,
   onFermer,
   onReprendre,
   onChangerEmotion,
   onDeclarerRechute,
 }) {
   const [apres, setApres] = useState(null);
+
+  // Une séance préventive n'a pas d'intensité de départ : demander où en est
+  // l'envie n'aurait pas de sens, puisqu'il n'y en avait pas.
+  if (preventif) {
+    return (
+      <Ecran defilable>
+        <View style={styles.entete}>
+          <Orb color={colors.sauge} size={104} breath={7500} amplitude={0.6} />
+        </View>
+
+        <Text style={styles.titre}>C'est fait.</Text>
+        <Text style={styles.sous}>
+          Tu viens de faire le protocole sans en avoir besoin. C'est le seul
+          moment où on peut s'entraîner au calme.
+        </Text>
+
+        <BoutonPlein onPress={() => onFermer(null)} teinte={colors.sauge} style={styles.action}>
+          Revenir
+        </BoutonPlein>
+      </Ecran>
+    );
+  }
 
   if (apres === null) {
     return (

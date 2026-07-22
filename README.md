@@ -132,10 +132,22 @@ Passé trente jours, l'app propose une seule fois de refaire le tour, et
 n'écrase jamais l'ancienne version. Raisonnement complet dans
 [docs/motivation.md](docs/motivation.md).
 
+## Les patterns, phase 2
+
+À partir de huit envies enregistrées, l'app croise le moment, le jour et la
+cause, et sort au plus quatre constats. Elle affiche toujours sur combien
+d'observations elle parle, et **elle se tait quand il n'y a rien de solide à
+dire** : une tendance tirée de deux fois n'est pas une tendance.
+
+La météo du manque se fonde uniquement sur l'historique, l'app n'ayant accès
+ni au sommeil, ni au cycle, ni à la charge de stress. Quand le jour en cours
+pèse nettement plus lourd que les autres, elle le signale et propose de faire
+le protocole avant que l'envie monte. Raisonnement complet dans
+[docs/patterns.md](docs/patterns.md).
+
 ## Pas encore construit
 
-Tout le reste de la vision : cartographie des patterns (Phase 2), SOS
-pair-à-pair (Phase 3), contrat d'engagement (Phase 4), détection vocale
+SOS pair-à-pair (Phase 3), contrat d'engagement (Phase 4), détection vocale
 (Phase 5).
 
 Le dossier de vision produit reste hors dépôt (voir `.gitignore`) : il contient
