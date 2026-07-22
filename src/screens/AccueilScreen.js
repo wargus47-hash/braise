@@ -14,6 +14,7 @@ import {
 import { MENTION_CHRONOLOGIE, PHASES, phaseDuSevrage } from '../sevrage';
 import { bilanDesEnvies, phraseDuBilan } from '../bilan';
 import { enviesAvantTailleMax, etatDeLaBraise, phraseDuProchainAge } from '../braise';
+import { aUneMotivation, ageDeLaMotivation, revisionProposable } from '../motivation';
 import { alpha, colors, spacing, type } from '../theme';
 
 // Renseigné au moment de la construction du site. Vide en développement.
@@ -27,10 +28,14 @@ export default function AccueilScreen({
   profil,
   envies,
   rechutes,
+  motivation,
   onCapturer,
   onUneSeule,
   onDeclarerRechute,
   onAnnulerRechute,
+  onRevoirMotivation,
+  onEcrireMotivation,
+  onEcarterRevision,
 }) {
   const [instant, setInstant] = useState(Date.now());
 
@@ -50,6 +55,10 @@ export default function AccueilScreen({
   // La braise change de couleur avec le temps sans fumer, et grandit avec
   // les envies traversées. Une rechute la fait redevenir chaude, mais ne lui
   // reprend jamais sa taille.
+  const raison = aUneMotivation(motivation) ? motivation.phrase.trim() : null;
+  const ageRaison = ageDeLaMotivation(motivation, instant);
+  const aRevoir = revisionProposable(motivation, instant);
+
   const braise = etatDeLaBraise(profil.dateArret, traversees, instant);
   const prochainAge = phraseDuProchainAge(braise);
   const enviesRestantes = enviesAvantTailleMax(traversees);
@@ -106,6 +115,50 @@ export default function AccueilScreen({
             </Text>
           ) : null}
           <Text style={styles.bilanTexte}>{phrase}</Text>
+        </View>
+      ) : null}
+
+      <View style={styles.separateur} />
+
+      {/* Le contraste : ses propres mots posés à côté des données du corps.
+          Une phrase à soi pèse plus qu'une citation d'app. */}
+      <Text style={styles.section}>Pourquoi tu fais ça</Text>
+
+      {raison ? (
+        <View style={styles.raison}>
+          <Text style={styles.raisonTexte}>{raison}</Text>
+          <Text style={styles.raisonAge}>
+            {ageRaison === 0
+              ? "Écrit aujourd'hui."
+              : ageRaison === 1
+                ? 'Écrit hier.'
+                : `Écrit il y a ${ageRaison} jours.`}
+          </Text>
+        </View>
+      ) : (
+        <View style={styles.raisonVide}>
+          <Text style={styles.raisonVideTexte}>
+            Tu n'as pas encore écrit pourquoi tu arrêtes. C'est ce qui tient
+            quand la volonté ne suffit plus.
+          </Text>
+          <BoutonDiscret onPress={onEcrireMotivation} teinte={colors.ambre}>
+            L'écrire maintenant
+          </BoutonDiscret>
+        </View>
+      )}
+
+      {aRevoir ? (
+        <View style={styles.revision}>
+          <Text style={styles.revisionTexte}>
+            Ça fait un mois. Ce qui te poussait au début n'est pas forcément ce
+            qui te porte aujourd'hui.
+          </Text>
+          <BoutonDiscret onPress={onRevoirMotivation} teinte={colors.ambre}>
+            Revoir ma raison
+          </BoutonDiscret>
+          <Lien onPress={onEcarterRevision} style={styles.revisionRefus}>
+            Non, elle est toujours juste
+          </Lien>
         </View>
       ) : null}
 
@@ -237,6 +290,51 @@ const styles = StyleSheet.create({
   },
   uneSeule: {
     marginTop: spacing.md,
+  },
+  raison: {
+    borderLeftWidth: 2,
+    borderLeftColor: alpha(colors.ambre, 0.5),
+    paddingLeft: spacing.md,
+  },
+  raisonTexte: {
+    ...type.consigne,
+    fontSize: 21,
+    lineHeight: 31,
+  },
+  raisonAge: {
+    ...type.corps,
+    fontSize: 12,
+    color: alpha(colors.cendre, 0.7),
+    marginTop: spacing.xs,
+  },
+  raisonVide: {
+    borderWidth: 1,
+    borderColor: colors.charbonBord,
+    borderRadius: 14,
+    padding: spacing.md,
+  },
+  raisonVideTexte: {
+    ...type.corps,
+    fontSize: 14,
+    lineHeight: 21,
+    marginBottom: spacing.sm,
+  },
+  revision: {
+    borderWidth: 1,
+    borderColor: alpha(colors.ambre, 0.3),
+    borderRadius: 14,
+    backgroundColor: colors.charbonClair,
+    padding: spacing.md,
+    marginTop: spacing.md,
+  },
+  revisionTexte: {
+    ...type.corps,
+    fontSize: 14,
+    lineHeight: 21,
+    marginBottom: spacing.sm,
+  },
+  revisionRefus: {
+    marginTop: spacing.sm,
   },
   annulation: {
     borderWidth: 1,

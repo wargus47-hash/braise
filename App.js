@@ -18,6 +18,7 @@ import DechargeScreen from './src/screens/DechargeScreen';
 import ApresScreen from './src/screens/ApresScreen';
 import RechuteScreen from './src/screens/RechuteScreen';
 import UneSeuleScreen from './src/screens/UneSeuleScreen';
+import MotivationScreen from './src/screens/MotivationScreen';
 
 import {
   annulerDerniereRechute,
@@ -26,8 +27,11 @@ import {
   declarerRechute,
   definirDateArret,
   enregistrerEnvie,
+  enregistrerMotivation,
   enregistrerReglages,
+  marquerRevisionProposee,
 } from './src/storage';
+import { MOTIVATION_VIDE } from './src/motivation';
 import { colors } from './src/theme';
 
 /**
@@ -52,6 +56,7 @@ export default function App() {
     envies: [],
     rechutes: [],
     reglages: { son: false },
+    motivation: MOTIVATION_VIDE,
   });
   const [charge, setCharge] = useState(false);
   const [etape, setEtape] = useState('depart');
@@ -83,8 +88,41 @@ export default function App() {
   const demarrer = useCallback(async (date) => {
     const profil = await definirDateArret(date);
     setEtat((precedent) => ({ ...precedent, profil }));
+    // L'entretien de motivation vient juste après la date, et il est
+    // entièrement facultatif.
+    setEtape('motivation');
+  }, []);
+
+  const [revisionEnCours, setRevisionEnCours] = useState(false);
+
+  const enregistrerLaMotivation = useCallback(async (motivation) => {
+    await enregistrerMotivation(motivation);
+    setEtat((precedent) => ({ ...precedent, motivation }));
+    setRevisionEnCours(false);
     setEtape('accueil');
   }, []);
+
+  const reporterLaMotivation = useCallback(async () => {
+    // Refuser la révision compte comme une réponse : on ne la repropose pas.
+    setEtat((precedent) => {
+      if (!revisionEnCours) return precedent;
+      const motivation = { ...precedent.motivation, revisionProposee: true };
+      marquerRevisionProposee(precedent.motivation);
+      return { ...precedent, motivation };
+    });
+    setRevisionEnCours(false);
+    setEtape('accueil');
+  }, [revisionEnCours]);
+
+  const ouvrirLaMotivation = useCallback((revision = false) => {
+    setRevisionEnCours(revision);
+    setEtape('motivation');
+  }, []);
+
+  const ecarterLaRevision = useCallback(async () => {
+    const suivante = await marquerRevisionProposee(etat.motivation);
+    setEtat((precedent) => ({ ...precedent, motivation: suivante }));
+  }, [etat.motivation]);
 
   const choisirEmotion = useCallback(
     async (emotion) => {
@@ -193,9 +231,20 @@ export default function App() {
     }
 
     switch (etape) {
+      case 'motivation':
+        return (
+          <MotivationScreen
+            motivation={etat.motivation}
+            revision={revisionEnCours}
+            onTerminer={enregistrerLaMotivation}
+            onPasser={reporterLaMotivation}
+          />
+        );
+
       case 'capture':
         return (
           <CaptureScreen
+            motivation={etat.motivation}
             onChoisir={(niveau) => {
               setEnCours({
                 avant: niveau,
@@ -281,9 +330,13 @@ export default function App() {
               setEnCours({ avant: null, emotion: null, envieId: null, passage: 0 });
               setEtape('capture');
             }}
+            motivation={etat.motivation}
             onUneSeule={() => setEtape('une-seule')}
             onDeclarerRechute={() => setEtape('rechute')}
             onAnnulerRechute={revenirSurLaRechute}
+            onRevoirMotivation={() => ouvrirLaMotivation(true)}
+            onEcrireMotivation={() => ouvrirLaMotivation(false)}
+            onEcarterRevision={ecarterLaRevision}
           />
         );
     }

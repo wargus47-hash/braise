@@ -3,14 +3,20 @@ import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import Intensite from '../components/Intensite';
 import { Lien } from '../components/Bouton';
-import { colors, spacing, type } from '../theme';
+import { alpha, colors, spacing, type } from '../theme';
 
 /**
  * Le moment de la capture. L'envie est là, elle est chaude : la braise est
  * rouge et respire vite. On ne demande qu'une chose, et le choix fait
  * avancer tout seul. Pas de bouton « suivant » à chercher.
  */
-export default function CaptureScreen({ onChoisir, onAbandonner }) {
+export default function CaptureScreen({ motivation, onChoisir, onAbandonner }) {
+  // La raison revient ici, juste avant la décharge, et jamais pendant.
+  // Pendant les 90 secondes on gère l'émotion, pas la raison : rappeler à
+  // quelqu'un pourquoi il tient au milieu d'un exercice le sort de son corps
+  // et le remet dans sa tête, ce qui est exactement l'inverse du but.
+  const phrase = motivation?.phrase?.trim();
+
   return (
     <Ecran defilable>
       <View style={styles.entete}>
@@ -21,6 +27,13 @@ export default function CaptureScreen({ onChoisir, onAbandonner }) {
       <Text style={styles.sous}>
         Pour l'instant, tu n'as rien d'autre à faire que la regarder.
       </Text>
+
+      {phrase ? (
+        <View style={styles.raison}>
+          <Text style={styles.raisonEtiquette}>Tu fais ça pour</Text>
+          <Text style={styles.raisonTexte}>{phrase}</Text>
+        </View>
+      ) : null}
 
       <Text style={styles.question}>Elle est forte comment ?</Text>
 
@@ -50,6 +63,22 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.xs,
     marginBottom: spacing.xl,
+  },
+  raison: {
+    borderLeftWidth: 2,
+    borderLeftColor: alpha(colors.ambre, 0.5),
+    paddingLeft: spacing.sm + 2,
+    marginBottom: spacing.lg,
+  },
+  raisonEtiquette: {
+    ...type.etiquette,
+    marginBottom: 4,
+  },
+  raisonTexte: {
+    ...type.murmure,
+    fontSize: 16,
+    lineHeight: 24,
+    color: alpha(colors.ivoire, 0.85),
   },
   question: {
     ...type.etiquette,

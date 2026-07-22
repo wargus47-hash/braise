@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { MOTIVATION_VIDE } from './motivation';
 
 /**
  * Stockage local. Tout reste sur l'appareil pour cette phase, aucune donnée
@@ -10,6 +11,7 @@ const CLE_PROFIL = 'braise:v1:profil';
 const CLE_ENVIES = 'braise:v1:envies';
 const CLE_RECHUTES = 'braise:v1:rechutes';
 const CLE_REGLAGES = 'braise:v1:reglages';
+const CLE_MOTIVATION = 'braise:v1:motivation';
 
 /** Combien de temps on peut revenir sur une rechute déclarée. */
 export const DELAI_ANNULATION_MS = 60 * 60 * 1000;
@@ -19,6 +21,7 @@ const ETAT_VIDE = {
   envies: [],
   rechutes: [],
   reglages: { son: false }, // le son est coupé par défaut, voir src/signal.js
+  motivation: MOTIVATION_VIDE,
 };
 
 async function lireJSON(cle, defaut) {
@@ -42,19 +45,43 @@ async function ecrireJSON(cle, valeur) {
 
 /** Tout l'état persistant, en une lecture. */
 export async function chargerEtat() {
-  const [profil, envies, rechutes, reglages] = await Promise.all([
+  const [profil, envies, rechutes, reglages, motivation] = await Promise.all([
     lireJSON(CLE_PROFIL, ETAT_VIDE.profil),
     lireJSON(CLE_ENVIES, ETAT_VIDE.envies),
     lireJSON(CLE_RECHUTES, ETAT_VIDE.rechutes),
     lireJSON(CLE_REGLAGES, ETAT_VIDE.reglages),
+    lireJSON(CLE_MOTIVATION, ETAT_VIDE.motivation),
   ]);
-  return { profil, envies, rechutes, reglages: { ...ETAT_VIDE.reglages, ...reglages } };
+  return {
+    profil,
+    envies,
+    rechutes,
+    reglages: { ...ETAT_VIDE.reglages, ...reglages },
+    motivation: { ...MOTIVATION_VIDE, ...motivation },
+  };
 }
 
 /** Les préférences, pour l'instant uniquement le son pendant les exercices. */
 export async function enregistrerReglages(reglages) {
   await ecrireJSON(CLE_REGLAGES, reglages);
   return reglages;
+}
+
+/**
+ * La motivation. Elle n'est jamais écrasée : composerMotivation archive la
+ * précédente, parce que ce qui poussait quelqu'un au jour 1 reste une trace
+ * utile même quand ce n'est plus ce qui le porte.
+ */
+export async function enregistrerMotivation(motivation) {
+  await ecrireJSON(CLE_MOTIVATION, motivation);
+  return motivation;
+}
+
+/** On ne propose la révision qu'une fois. Ce drapeau s'en souvient. */
+export async function marquerRevisionProposee(motivation) {
+  const suivante = { ...motivation, revisionProposee: true };
+  await ecrireJSON(CLE_MOTIVATION, suivante);
+  return suivante;
 }
 
 /** Premier lancement : on pose la date et l'heure d'arrêt. */
@@ -163,6 +190,12 @@ export function rechuteAnnulable(rechutes, maintenant = Date.now()) {
 
 /** Repartir de zéro, pour les tests et pour l'utilisateur qui le demande. */
 export async function toutEffacer() {
-  await AsyncStorage.multiRemove([CLE_PROFIL, CLE_ENVIES, CLE_RECHUTES, CLE_REGLAGES]);
+  await AsyncStorage.multiRemove([
+    CLE_PROFIL,
+    CLE_ENVIES,
+    CLE_RECHUTES,
+    CLE_REGLAGES,
+    CLE_MOTIVATION,
+  ]);
   return ETAT_VIDE;
 }

@@ -36,7 +36,8 @@ src/screens/              un fichier par écran
 
 ```
 départ (une seule fois)
-   └── accueil / tableau de bord
+   └── entretien de motivation (facultatif, 4 questions)
+         └── accueil / tableau de bord
          ├── « J'ai une envie » → intensité → émotion → 90 s → intensité → accueil
          │                                                  └── si ça tient haut : second tour
          ├── « Je me dis que je pourrais en fumer une » → l'écran « juste une »
@@ -120,11 +121,22 @@ Le son est **coupé par défaut** et s'active depuis l'écran d'exercice. Un
 bruit surprise pendant une pause entre collègues serait le contraire du
 service rendu.
 
+## La motivation, phase 0
+
+Un entretien de quatre questions au démarrage, entièrement facultatif, qui
+descend de la raison générale vers une phrase précise. Cette phrase revient
+sur le tableau de bord et **juste avant** une décharge, jamais pendant :
+pendant les 90 secondes on gère l'émotion, pas la raison.
+
+Passé trente jours, l'app propose une seule fois de refaire le tour, et
+n'écrase jamais l'ancienne version. Raisonnement complet dans
+[docs/motivation.md](docs/motivation.md).
+
 ## Pas encore construit
 
-Tout le reste de la vision : motivation d'ancrage (Phase 0), cartographie des
-patterns (Phase 2), SOS pair-à-pair (Phase 3), contrat d'engagement (Phase 4),
-détection vocale (Phase 5).
+Tout le reste de la vision : cartographie des patterns (Phase 2), SOS
+pair-à-pair (Phase 3), contrat d'engagement (Phase 4), détection vocale
+(Phase 5).
 
 Le dossier de vision produit reste hors dépôt (voir `.gitignore`) : il contient
 le modèle économique et les tarifs envisagés.
