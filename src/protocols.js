@@ -1,7 +1,7 @@
 import { colors } from './theme';
 
 /**
- * Les sept déclencheurs et leur protocole de 90 secondes.
+ * Les huit déclencheurs et leur protocole de 90 secondes.
  *
  * RÈGLE D'ÉCRITURE, à respecter pour toute modification de ce fichier.
  * Ces textes s'affichent pendant que la personne est en train de craquer.
@@ -447,6 +447,62 @@ export const EMOTIONS = [
         teinte: colors.sauge,
         souffle: 7500,
         amplitude: 0.4,
+      },
+    ],
+  },
+
+  {
+    id: 'plaisir',
+    nom: 'Plaisir',
+    accroche: 'Là, tout de suite, je me sens bien',
+    teinte: colors.sauge,
+    // Le seul protocole où l'envie n'arrive pas dans une difficulté. La
+    // cigarette ne crée pas ce plaisir : elle s'y est accrochée. Un petit
+    // manque commence dans le bon moment, la cigarette le soulage, et ce
+    // soulagement se confond avec le plaisir. Le levier n'est donc pas de
+    // faire redescendre quoi que ce soit (ce serait casser le moment) mais
+    // de séparer le plaisir de la cigarette et de voir qu'il tient sans elle.
+    // Ni guide respiratoire ni coupe-feu : il n'y a rien à faire chuter, et
+    // imposer un rythme reviendrait à interrompre un moment de calme.
+    mecanisme:
+      "Association apprise entre un moment agréable et la cigarette. Ce n'est pas un manque à combler ni une émotion à décharger. On ne casse rien, on sépare le plaisir de la cigarette et on constate que le moment tient tout seul.",
+    apres: "Le bon moment a tenu tout seul. La cigarette n'y était pour rien.",
+
+    etapes: [
+      {
+        duree: 22,
+        titre: 'Regarde ce qui est bon, là.',
+        corps:
+          "Cette envie n'est pas un manque, tu te sens bien. Alors ne bouge pas. Trouve ce qui rend ce moment agréable : la chaleur, le calme, le goût de ton café.",
+        teinte: colors.ambre,
+        souffle: 7000,
+        amplitude: 0.6,
+      },
+      {
+        duree: 24,
+        titre: 'Reste dedans, sans rien allumer.',
+        corps:
+          "Prends ton temps, le moment est à toi. La cigarette n'y ajoute rien. Elle s'est juste mise au milieu.",
+        teinte: colors.sauge,
+        souffle: 7500,
+        amplitude: 0.55,
+      },
+      {
+        duree: 24,
+        titre: 'Ce moment était bon avant elle.',
+        corps:
+          "La cigarette n'a pas rendu ça agréable, c'était déjà là. Elle a juste appris à venir se poser à ce moment-là.",
+        teinte: colors.sauge,
+        souffle: 8000,
+        amplitude: 0.5,
+      },
+      {
+        duree: 20,
+        titre: 'Il est toujours là.',
+        corps: "Toujours aussi bon. Et tu ne l'as pas coupé pour aller fumer.",
+        teinte: colors.sauge,
+        souffle: 8000,
+        amplitude: 0.5,
       },
     ],
   },

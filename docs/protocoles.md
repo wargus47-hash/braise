@@ -1,4 +1,4 @@
-# Les sept protocoles : raisonnement, leviers, limites
+# Les huit protocoles : raisonnement, leviers, limites
 
 Ce document existe pour que les choix faits dans [`src/protocols.js`](../src/protocols.js)
 soient auditables. Chaque protocole y est justifié par le mécanisme qu'il vise,
@@ -194,7 +194,7 @@ consigne de détente.
 retour. Le point de contact le plus simple qui existe.
 
 **Le piège évité** : secouer quelqu'un qui est dans le vide ne le remplit pas.
-C'est le protocole le plus lent des sept, volontairement.
+C'est le protocole le plus lent des huit, volontairement.
 
 ## Les autres (envie sociale)
 
@@ -369,6 +369,46 @@ autres », « Automatique » est devenu « Habitude », « Épuisement » est de
 
 Ce que ce travail ne change pas : le contenu des protocoles, leurs durées,
 leurs mécanismes. Seulement la façon de les dire.
+
+## Plaisir : le protocole qui ne décharge rien
+
+C'est le premier ajout venu d'un vrai retour de fumeur. Une personne a dit ne
+se reconnaître dans aucune catégorie : elle a envie de fumer **quand tout va
+bien**, dans un moment de calme et de plaisir. Le café en terrasse, le verre
+entre amis, la clope après le repas.
+
+Elle avait raison, et l'angle mort était flagrant : **les sept premières
+catégories sont toutes négatives ou neutres.** L'app traitait la
+cigarette-douleur et avait oublié la cigarette-plaisir, qui est pourtant un
+des grands types de tabagisme.
+
+**Mécanisme** : une association apprise entre un moment agréable et la
+cigarette. Ce n'est ni un manque à combler ni une émotion à décharger. Un
+petit manque commence dans le bon moment, la cigarette le soulage, et ce
+soulagement se confond avec le plaisir. La personne croit alors que la
+cigarette ajoute au moment, alors qu'elle s'y est seulement greffée.
+
+**Le piège de conception, et la raison d'être de cette entrée** : ce
+protocole ne doit **rien faire redescendre**. Tous les autres font chuter une
+tension, une colère, une agitation. Ici, la personne se sent bien. Lui
+imposer une respiration pour se calmer, ou de l'eau froide, ce serait lui
+casser son moment, donc la punir de se sentir bien. C'est l'inverse du but.
+
+Conséquence : **ni guide respiratoire, ni coupe-feu.** Il n'y a pas
+d'activation haute à ramener, et forcer un rythme interromprait le calme. Le
+code accepte déjà un protocole sans coupe-feu ; c'est le seul dans ce cas.
+
+**Le levier** est celui du protocole social, appliqué au plaisir pur :
+séparer le plaisir de la cigarette, et constater que le moment tient sans
+elle. Quatre temps qui prolongent le bon moment au lieu de le couper, jusqu'à
+la clôture : *« Il est toujours là. Toujours aussi bon. Et tu ne l'as pas
+coupé pour aller fumer. »*
+
+**Le ton est le point le plus délicat de tout le fichier.** Aucune trace de
+morale, aucun « tu crois que c'est bien mais c'est un piège ». Le moment est
+réellement bon, et on le dit. La bascule tient dans une phrase factuelle : la
+cigarette n'a pas rendu ce moment agréable, il l'était déjà, elle a juste
+appris à venir s'y poser.
 
 ## La braise guide, elle ne décore pas
 

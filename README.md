@@ -30,7 +30,7 @@ l'ordinateur, que la commande affiche au démarrage.
 ```
 App.js                    le parcours, écran par écran
 src/theme.js              palette, typographie, espacements
-src/protocols.js          les 7 déclencheurs et leurs 90 secondes
+src/protocols.js          les 8 déclencheurs et leurs 90 secondes
 src/sevrage.js            où on en est dans la difficulté du sevrage
 src/bodyMetrics.js        les estimations corporelles
 src/storage.js            la persistance locale (AsyncStorage)
@@ -56,7 +56,7 @@ corps répare**. La première a été ajoutée parce que la seconde, seule, éta
 sourde : quelqu'un au deuxième jour lisait « monoxyde de carbone normalisé »
 en traversant le pire moment du sevrage.
 
-## Les sept protocoles
+## Les huit protocoles
 
 Chacun dure exactement 90 secondes, mais aucun n'a le même texte, le même
 découpage ni le même rythme. On ne décharge pas de la colère comme on
@@ -71,6 +71,7 @@ décharge du vide.
 | Les autres | Réflexe de contexte | Réponse concurrente et phrase d'identité |
 | Habitude | Habitude hors conscience | Repérage de l'indice et plan si-alors |
 | Fatigue | Capacité à décider épuisée | Retirer de la demande, pas en ajouter |
+| Plaisir | Cigarette associée à un bon moment | Séparer le plaisir de la cigarette, ne rien casser |
 
 Au-delà de l'intensité 4 sur 5, le premier pas laisse la place à un
 **coupe-feu** : à ce niveau d'activation, demander de nommer ou de chercher ne
