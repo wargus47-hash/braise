@@ -342,6 +342,13 @@ export default function App() {
               await refermerEnvie(apres, true);
               setEtape('rechute');
             }}
+            onDeminer={async (id, apres) => {
+              // On referme d'abord l'envie, comme « Revenir », sinon elle ne
+              // compterait pas comme traversée. Puis on ouvre la croyance.
+              await refermerEnvie(apres, true);
+              setCroyanceAOuvrir(id);
+              setEtape('croyances');
+            }}
           />
         );
 

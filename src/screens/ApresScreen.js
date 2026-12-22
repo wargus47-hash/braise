@@ -5,7 +5,8 @@ import Orb from '../components/Orb';
 import Intensite, { motPourNiveau } from '../components/Intensite';
 import { BoutonDiscret, BoutonPlein, Lien } from '../components/Bouton';
 import { SEUIL_INTENSE } from '../protocols';
-import { colors, spacing, type } from '../theme';
+import { croyancePourEmotion } from '../croyances';
+import { alpha, colors, spacing, type } from '../theme';
 
 /**
  * Après les 90 secondes.
@@ -26,8 +27,15 @@ export default function ApresScreen({
   onReprendre,
   onChangerEmotion,
   onDeclarerRechute,
+  onDeminer,
 }) {
   const [apres, setApres] = useState(null);
+
+  // La croyance que ce protocole vient de démentir, pour la faire revenir
+  // juste après. Le moment est idéal : la personne vient de vivre que
+  // l'envie passe sans cigarette, donc « la cigarette me détend » tombe
+  // avec une preuve sous les yeux. Toutes les causes n'ont pas de croyance.
+  const croyanceLiee = emotion ? croyancePourEmotion(emotion.id) : null;
 
   // Une séance préventive n'a pas d'intensité de départ : demander où en est
   // l'envie n'aurait pas de sens, puisqu'il n'y en avait pas.
@@ -125,13 +133,36 @@ export default function ApresScreen({
           </Lien>
         </>
       ) : (
-        <BoutonPlein
-          onPress={() => onFermer(apres)}
-          teinte={colors.sauge}
-          style={styles.action}
-        >
-          Revenir
-        </BoutonPlein>
+        <>
+          {croyanceLiee && onDeminer ? (
+            <View
+              style={[
+                styles.croyanceLiee,
+                { borderColor: alpha(croyanceLiee.teinte, 0.4) },
+              ]}
+            >
+              <Text style={styles.croyanceLieeEtiquette}>Au passage</Text>
+              <Text style={[styles.croyanceLieeRetiens, { color: croyanceLiee.teinte }]}>
+                {croyanceLiee.retiens}
+              </Text>
+              <Lien
+                onPress={() => onDeminer(croyanceLiee.id, apres)}
+                teinte={colors.cendre}
+                style={styles.croyanceLieeLien}
+              >
+                Regarder pourquoi
+              </Lien>
+            </View>
+          ) : null}
+
+          <BoutonPlein
+            onPress={() => onFermer(apres)}
+            teinte={colors.sauge}
+            style={styles.action}
+          >
+            Revenir
+          </BoutonPlein>
+        </>
       )}
 
       <Lien onPress={() => onDeclarerRechute(apres)} style={styles.rechute}>
@@ -229,6 +260,25 @@ const styles = StyleSheet.create({
   constat: {
     ...type.murmure,
     marginBottom: spacing.xl,
+  },
+  croyanceLiee: {
+    borderWidth: 1,
+    borderRadius: 14,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+  },
+  croyanceLieeEtiquette: {
+    ...type.etiquette,
+    marginBottom: spacing.xs,
+  },
+  croyanceLieeRetiens: {
+    ...type.murmure,
+    fontSize: 16,
+    lineHeight: 24,
+  },
+  croyanceLieeLien: {
+    marginTop: spacing.sm,
+    alignSelf: 'flex-start',
   },
   action: {
     marginBottom: spacing.md,
