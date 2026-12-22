@@ -32,6 +32,8 @@ export default function Orb({
 }) {
   const souffle = useRef(new Animated.Value(0)).current;
   const fondu = useRef(new Animated.Value(1)).current;
+  const derive = useRef(new Animated.Value(0)).current;
+  const aUnTexte = Boolean(children);
 
   // Deux couleurs cohabitent le temps de la transition : celle qu'on quitte
   // et celle vers laquelle on va.
@@ -98,6 +100,25 @@ export default function Orb({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clePilote, souffle]);
 
+  // Le point le plus chaud erre lentement, comme sur un vrai charbon. On ne
+  // l'anime pas pendant un exercice : la braise porte alors un texte, et le
+  // point est masqué. La boucle revient à son début sans à-coup, parce que
+  // l'interpolation vaut la même chose à 0 et à 1.
+  useEffect(() => {
+    if (aUnTexte) return undefined;
+    derive.setValue(0);
+    const boucle = Animated.loop(
+      Animated.timing(derive, {
+        toValue: 1,
+        duration: 16000,
+        easing: Easing.linear,
+        useNativeDriver: NATIVE,
+      })
+    );
+    boucle.start();
+    return () => boucle.stop();
+  }, [aUnTexte, derive]);
+
   const teinte = fondu.interpolate({
     inputRange: [0, 1],
     outputRange: [teintes.de, teintes.vers],
@@ -123,6 +144,17 @@ export default function Orb({
   const opaciteAureole = souffle.interpolate({
     inputRange: [0, 1],
     outputRange: [0.08, 0.2],
+  });
+
+  // L'errance du point chaud, une boucle douce autour de sa position.
+  const amplitudeDerive = size * 0.045;
+  const deriveX = derive.interpolate({
+    inputRange: [0, 0.25, 0.5, 0.75, 1],
+    outputRange: [0, amplitudeDerive, 0, -amplitudeDerive, 0],
+  });
+  const deriveY = derive.interpolate({
+    inputRange: [0, 0.25, 0.5, 0.75, 1],
+    outputRange: [-amplitudeDerive, 0, amplitudeDerive, 0, -amplitudeDerive],
   });
 
   const cercle = (diametre) => ({
@@ -182,7 +214,7 @@ export default function Orb({
               backgroundColor: alpha(colors.ivoire, 0.22),
               top: size * 0.42,
               left: size * 0.5,
-              transform: [{ scale: echelle }],
+              transform: [{ scale: echelle }, { translateX: deriveX }, { translateY: deriveY }],
             },
           ]}
         />

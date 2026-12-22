@@ -20,7 +20,11 @@ export function BoutonPlein({ children, onPress, teinte = colors.braise, style }
       }}
       style={({ pressed }) => [
         styles.plein,
-        { backgroundColor: teinte, opacity: pressed ? 0.82 : 1 },
+        {
+          backgroundColor: teinte,
+          opacity: pressed ? 0.9 : 1,
+          transform: [{ scale: pressed ? 0.97 : 1 }],
+        },
         style,
       ]}
     >
@@ -42,7 +46,10 @@ export function BoutonDiscret({ children, onPress, teinte = colors.cendre, style
       }}
       style={({ pressed }) => [
         styles.discret,
-        { borderColor: alpha(teinte, pressed ? 0.6 : 0.28) },
+        {
+          borderColor: alpha(teinte, pressed ? 0.6 : 0.28),
+          transform: [{ scale: pressed ? 0.98 : 1 }],
+        },
         style,
       ]}
     >
