@@ -181,6 +181,24 @@ pèse nettement plus lourd que les autres, elle le signale et propose de faire
 le protocole avant que l'envie monte. Raisonnement complet dans
 [docs/patterns.md](docs/patterns.md).
 
+## Le grand monstre : déminer les croyances
+
+Les protocoles traitent le petit monstre, le manque physique. Mais ce qui
+fait vraiment rechuter, ce sont les croyances : « la cigarette me détend »,
+« elle m'aide à me concentrer », « j'y arriverai jamais ». Tant qu'elles
+tiennent, l'envie revient.
+
+L'app démine maintenant ces croyances, une par une, avec une **vérité par
+jour** sur l'accueil. C'est la pièce qui transforme Braise d'un outil de
+crise en compagnon : elle travaille même quand aucune envie n'est là.
+
+La matière vient d'une recherche sur le tabac et l'addiction, et de la
+méthode Allen Carr, dont on prend la psychologie mais **pas** le rejet des
+substituts : l'app ne dira jamais d'abandonner patchs ou gommes, qui
+augmentent les chances d'arrêt de moitié. Recherche et raisonnement dans
+[docs/recherche-tabac.md](docs/recherche-tabac.md) et
+[docs/croyances.md](docs/croyances.md).
+
 ## Pas encore construit
 
 SOS pair-à-pair (Phase 3), contrat d'engagement (Phase 4), détection vocale

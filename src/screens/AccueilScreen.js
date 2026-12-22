@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Ecran from '../components/Ecran';
 import Orb from '../components/Orb';
 import Jauge from '../components/Jauge';
@@ -16,6 +16,7 @@ import { bilanDesEnvies, phraseDuBilan } from '../bilan';
 import { enviesAvantTailleMax, etatDeLaBraise, phraseDuProchainAge } from '../braise';
 import { aUneMotivation, ageDeLaMotivation, revisionProposable } from '../motivation';
 import { MINIMUM_ANALYSE, analyserEnvies, meteoDuJour, phraseMeteo } from '../patterns';
+import { CROYANCES, nombreLues } from '../croyances';
 import { TRANSFERT_DISPONIBLE } from '../transfert';
 import { alpha, colors, spacing, type } from '../theme';
 
@@ -41,6 +42,8 @@ export default function AccueilScreen({
   onVoirPatterns,
   onProtocolePreventif,
   onVoirDonnees,
+  croyances,
+  onVoirCroyances,
 }) {
   const [instant, setInstant] = useState(Date.now());
 
@@ -73,6 +76,14 @@ export default function AccueilScreen({
   const braise = etatDeLaBraise(profil.dateArret, protocolesFaits, instant);
   const prochainAge = phraseDuProchainAge(braise);
   const enviesRestantes = enviesAvantTailleMax(protocolesFaits);
+
+  // Le grand monstre : une croyance par jour, qui tourne. L'index est posé
+  // au chargement de l'app ; ici on se contente de l'afficher.
+  const veriteDuJour =
+    croyances && croyances.index >= 0
+      ? CROYANCES[croyances.index % CROYANCES.length]
+      : CROYANCES[0];
+  const croyancesLues = nombreLues(croyances);
 
   return (
     <Ecran defilable>
@@ -127,14 +138,12 @@ export default function AccueilScreen({
       {traversees > 0 ? (
         <Text style={styles.traversees}>
           {traversees} envie{traversees > 1 ? 's' : ''} traversée
-          {traversees > 1 ? 's' : ''} jusqu'au bout.{' '}
-          {enviesRestantes > 0
-            ? `Chacune fait grandir ta braise, encore ${enviesRestantes}.`
-            : 'Ta braise a fini de grandir.'}
+          {traversees > 1 ? 's' : ''} jusqu'au bout. Chaque fois, le petit monstre
+          s'affame un peu plus, et ta braise grandit.
         </Text>
       ) : (
         <Text style={styles.traversees}>
-          Tu n'as pas encore traversé d'envie. La première fera grandir ta braise.
+          Tu n'as pas encore traversé d'envie. La première affamera le petit monstre.
         </Text>
       )}
 
@@ -151,6 +160,39 @@ export default function AccueilScreen({
           <Text style={styles.bilanTexte}>{phrase}</Text>
         </View>
       ) : null}
+
+      <View style={styles.separateur} />
+
+      {/* Le grand monstre : une croyance par jour, à regarder en face. C'est
+          la pièce qui transforme Braise d'un outil de crise en compagnon :
+          elle travaille même quand aucune envie n'est là. */}
+      <Text style={styles.section}>La vérité du jour</Text>
+      <Pressable
+        onPress={() => onVoirCroyances?.(veriteDuJour.id)}
+        style={({ pressed }) => [
+          styles.verite,
+          {
+            borderColor: alpha(veriteDuJour.teinte, 0.4),
+            backgroundColor: pressed ? colors.charbonBord : colors.charbonClair,
+          },
+        ]}
+      >
+        <Text style={styles.veriteEtiquette}>Ce que la cigarette te fait croire</Text>
+        <Text style={styles.veriteCroyance}>« {veriteDuJour.croyance} »</Text>
+        <Text style={[styles.veriteRetiens, { color: veriteDuJour.teinte }]}>
+          {veriteDuJour.retiens}
+        </Text>
+        <Text style={styles.veriteInvite}>Déminer cette croyance</Text>
+      </Pressable>
+      <Lien
+        onPress={() => onVoirCroyances?.(null)}
+        teinte={colors.cendre}
+        style={styles.veriteLien}
+      >
+        {croyancesLues >= CROYANCES.length
+          ? 'Revoir les croyances'
+          : `Voir les ${CROYANCES.length} croyances`}
+      </Lien>
 
       <View style={styles.separateur} />
 
@@ -352,6 +394,36 @@ const styles = StyleSheet.create({
   },
   uneSeule: {
     marginTop: spacing.md,
+  },
+  verite: {
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: spacing.md,
+  },
+  veriteEtiquette: {
+    ...type.etiquette,
+    marginBottom: spacing.xs,
+  },
+  veriteCroyance: {
+    fontFamily: type.consigne.fontFamily,
+    fontSize: 22,
+    lineHeight: 30,
+    color: colors.ivoire,
+    marginBottom: spacing.xs,
+  },
+  veriteRetiens: {
+    ...type.murmure,
+    fontSize: 15,
+    lineHeight: 23,
+  },
+  veriteInvite: {
+    ...type.corps,
+    fontSize: 13,
+    color: alpha(colors.cendre, 0.85),
+    marginTop: spacing.sm,
+  },
+  veriteLien: {
+    marginTop: spacing.sm,
   },
   meteo: {
     borderWidth: 1,

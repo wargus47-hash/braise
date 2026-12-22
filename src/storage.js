@@ -12,6 +12,10 @@ const CLE_ENVIES = 'braise:v1:envies';
 const CLE_RECHUTES = 'braise:v1:rechutes';
 const CLE_REGLAGES = 'braise:v1:reglages';
 const CLE_MOTIVATION = 'braise:v1:motivation';
+const CLE_CROYANCES = 'braise:v1:croyances';
+
+/** L'état de la vérité du jour : quel jour, quel index, lesquelles sont lues. */
+const CROYANCES_VIDE = { jour: null, index: -1, lues: [] };
 
 /** Combien de temps on peut revenir sur une rechute déclarée. */
 export const DELAI_ANNULATION_MS = 60 * 60 * 1000;
@@ -22,6 +26,7 @@ const ETAT_VIDE = {
   rechutes: [],
   reglages: { son: false }, // le son est coupé par défaut, voir src/signal.js
   motivation: MOTIVATION_VIDE,
+  croyances: CROYANCES_VIDE,
 };
 
 async function lireJSON(cle, defaut) {
@@ -45,12 +50,13 @@ async function ecrireJSON(cle, valeur) {
 
 /** Tout l'état persistant, en une lecture. */
 export async function chargerEtat() {
-  const [profil, envies, rechutes, reglages, motivation] = await Promise.all([
+  const [profil, envies, rechutes, reglages, motivation, croyances] = await Promise.all([
     lireJSON(CLE_PROFIL, ETAT_VIDE.profil),
     lireJSON(CLE_ENVIES, ETAT_VIDE.envies),
     lireJSON(CLE_RECHUTES, ETAT_VIDE.rechutes),
     lireJSON(CLE_REGLAGES, ETAT_VIDE.reglages),
     lireJSON(CLE_MOTIVATION, ETAT_VIDE.motivation),
+    lireJSON(CLE_CROYANCES, ETAT_VIDE.croyances),
   ]);
   return {
     profil,
@@ -58,7 +64,14 @@ export async function chargerEtat() {
     rechutes,
     reglages: { ...ETAT_VIDE.reglages, ...reglages },
     motivation: { ...MOTIVATION_VIDE, ...motivation },
+    croyances: { ...CROYANCES_VIDE, ...croyances },
   };
+}
+
+/** L'état de la vérité du jour (rotation et croyances lues). */
+export async function enregistrerCroyances(croyances) {
+  await ecrireJSON(CLE_CROYANCES, croyances);
+  return croyances;
 }
 
 /** Les préférences, pour l'instant uniquement le son pendant les exercices. */
@@ -199,6 +212,7 @@ export async function toutEffacer() {
     CLE_RECHUTES,
     CLE_REGLAGES,
     CLE_MOTIVATION,
+    CLE_CROYANCES,
   ]);
   return ETAT_VIDE;
 }

@@ -21,6 +21,7 @@ import UneSeuleScreen from './src/screens/UneSeuleScreen';
 import MotivationScreen from './src/screens/MotivationScreen';
 import PatternsScreen from './src/screens/PatternsScreen';
 import DonneesScreen from './src/screens/DonneesScreen';
+import CroyancesScreen from './src/screens/CroyancesScreen';
 
 import {
   annulerDerniereRechute,
@@ -28,12 +29,14 @@ import {
   cloturerEnvie,
   declarerRechute,
   definirDateArret,
+  enregistrerCroyances,
   enregistrerEnvie,
   enregistrerMotivation,
   enregistrerReglages,
   marquerRevisionProposee,
 } from './src/storage';
 import { MOTIVATION_VIDE } from './src/motivation';
+import { croyanceDuJour, marquerLue } from './src/croyances';
 import { colors } from './src/theme';
 
 /**
@@ -59,6 +62,7 @@ export default function App() {
     rechutes: [],
     reglages: { son: false },
     motivation: MOTIVATION_VIDE,
+    croyances: { jour: null, index: -1, lues: [] },
   });
   const [charge, setCharge] = useState(false);
   const [etape, setEtape] = useState('depart');
@@ -78,7 +82,11 @@ export default function App() {
     let vivant = true;
     chargerEtat().then((stocke) => {
       if (!vivant) return;
-      setEtat(stocke);
+      // La vérité du jour tourne une fois par jour. On l'avance au chargement
+      // et on persiste seulement si le jour a changé.
+      const selection = croyanceDuJour(stocke.croyances);
+      if (selection.change) enregistrerCroyances(selection.etat);
+      setEtat({ ...stocke, croyances: selection.etat });
       setEtape(stocke.profil ? 'accueil' : 'depart');
       setCharge(true);
     });
@@ -96,6 +104,7 @@ export default function App() {
   }, []);
 
   const [revisionEnCours, setRevisionEnCours] = useState(false);
+  const [croyanceAOuvrir, setCroyanceAOuvrir] = useState(null);
 
   const enregistrerLaMotivation = useCallback(async (motivation) => {
     await enregistrerMotivation(motivation);
@@ -239,6 +248,15 @@ export default function App() {
     });
   }, []);
 
+  const lireCroyance = useCallback((id) => {
+    setEtat((precedent) => {
+      const croyances = marquerLue(precedent.croyances, id);
+      if (croyances === precedent.croyances) return precedent;
+      enregistrerCroyances(croyances);
+      return { ...precedent, croyances };
+    });
+  }, []);
+
   // Si les polices ne se chargent pas, on affiche quand même. Attendre
   // indéfiniment donnerait un écran noir, et une app de crise qui ne s'ouvre
   // pas est pire qu'une app à la mauvaise typographie.
@@ -347,6 +365,16 @@ export default function App() {
           <PatternsScreen envies={etat.envies} onFermer={() => setEtape('accueil')} />
         );
 
+      case 'croyances':
+        return (
+          <CroyancesScreen
+            croyances={etat.croyances}
+            aOuvrir={croyanceAOuvrir}
+            onLue={lireCroyance}
+            onFermer={() => setEtape('accueil')}
+          />
+        );
+
       case 'une-seule':
         return (
           <UneSeuleScreen
@@ -389,6 +417,11 @@ export default function App() {
             onVoirPatterns={() => setEtape('patterns')}
             onProtocolePreventif={lancerLePreventif}
             onVoirDonnees={() => setEtape('donnees')}
+            croyances={etat.croyances}
+            onVoirCroyances={(id) => {
+              setCroyanceAOuvrir(id ?? null);
+              setEtape('croyances');
+            }}
           />
         );
     }

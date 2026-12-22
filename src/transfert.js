@@ -23,6 +23,7 @@ const CLES = [
   'braise:v1:rechutes',
   'braise:v1:reglages',
   'braise:v1:motivation',
+  'braise:v1:croyances',
 ];
 
 export const TRANSFERT_DISPONIBLE = Platform.OS === 'web';
