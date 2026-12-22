@@ -22,6 +22,7 @@ import MotivationScreen from './src/screens/MotivationScreen';
 import PatternsScreen from './src/screens/PatternsScreen';
 import DonneesScreen from './src/screens/DonneesScreen';
 import CroyancesScreen from './src/screens/CroyancesScreen';
+import SituationScreen from './src/screens/SituationScreen';
 
 import {
   annulerDerniereRechute,
@@ -382,6 +383,9 @@ export default function App() {
           />
         );
 
+      case 'situation':
+        return <SituationScreen onPret={() => setEtape('accueil')} />;
+
       case 'une-seule':
         return (
           <UneSeuleScreen
@@ -429,6 +433,7 @@ export default function App() {
               setCroyanceAOuvrir(id ?? null);
               setEtape('croyances');
             }}
+            onVoirSituation={() => setEtape('situation')}
           />
         );
     }

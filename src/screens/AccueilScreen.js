@@ -56,6 +56,7 @@ export default function AccueilScreen({
   onVoirDonnees,
   croyances,
   onVoirCroyances,
+  onVoirSituation,
 }) {
   const [instant, setInstant] = useState(Date.now());
 
@@ -261,6 +262,11 @@ export default function AccueilScreen({
           La pensée « juste une » n'attend pas trois mois pour arriver. */}
       <Lien onPress={onUneSeule} teinte={colors.ambre} style={styles.uneSeule}>
         Je me dis que je pourrais en fumer une
+      </Lien>
+
+      {/* Se préparer à froid à la cause de rechute numéro un. */}
+      <Lien onPress={onVoirSituation} teinte={colors.sauge} style={styles.uneSeule}>
+        Je vais être avec des fumeurs
       </Lien>
 
       <View style={styles.separateur} />
