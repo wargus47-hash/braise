@@ -11,11 +11,11 @@ import { alpha, colors, spacing, type } from '../theme';
  */
 
 const CHOIX = [
-  { id: 'maintenant', mot: 'Là, maintenant', detail: 'Je viens de fumer', heures: 0 },
-  { id: 'ce-matin', mot: 'Ce matin', detail: 'Il y a quelques heures', heures: 8 },
-  { id: 'hier', mot: 'Hier', detail: 'Ça fait un jour', heures: 24 },
-  { id: 'semaine', mot: 'Il y a une semaine', detail: 'Ça fait sept jours', heures: 24 * 7 },
-  { id: 'mois', mot: 'Il y a un mois', detail: 'Ça fait environ trente jours', heures: 24 * 30 },
+  { id: 'maintenant', mot: 'Maintenant', detail: 'Ma liberté commence là', heures: 0 },
+  { id: 'ce-matin', mot: 'Ce matin', detail: 'Déjà quelques heures de libre', heures: 8 },
+  { id: 'hier', mot: 'Hier', detail: 'Un jour de liberté', heures: 24 },
+  { id: 'semaine', mot: 'Il y a une semaine', detail: 'Une semaine de liberté', heures: 24 * 7 },
+  { id: 'mois', mot: 'Il y a un mois', detail: 'Un mois de liberté', heures: 24 * 30 },
 ];
 
 export default function DepartScreen({ onValider }) {
@@ -40,9 +40,10 @@ export default function DepartScreen({ onValider }) {
         sortir. Ici, on la laisse passer.
       </Text>
 
-      <Text style={styles.question}>Ta dernière cigarette, c'était quand ?</Text>
+      <Text style={styles.question}>Depuis quand es-tu libre ?</Text>
       <Text style={styles.aide}>
-        Même à peu près, ça suffit. Ça sert à savoir où en est ton corps.
+        Le moment où tu as arrêté. Même à peu près, ça suffit : ça sert à
+        savoir où en est ton corps.
       </Text>
 
       <View style={styles.liste}>
@@ -74,11 +75,11 @@ export default function DepartScreen({ onValider }) {
       </View>
 
       <BoutonPlein onPress={valider} style={[styles.action, !choix && styles.actionEteinte]}>
-        Commencer
+        {choix === 'maintenant' ? 'Je suis libre' : 'Commencer'}
       </BoutonPlein>
 
       <Lien onPress={() => onValider(new Date())} style={styles.passer}>
-        Je ne sais plus. Partir de maintenant.
+        Je ne sais plus. Ma liberté commence maintenant.
       </Lien>
     </Ecran>
   );

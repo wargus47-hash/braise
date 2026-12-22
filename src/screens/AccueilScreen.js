@@ -23,6 +23,18 @@ import { alpha, colors, spacing, type } from '../theme';
 // Renseigné au moment de la construction du site. Vide en développement.
 const VERSION = process.env.EXPO_PUBLIC_BUILD ?? '';
 
+const MOIS = [
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+];
+
+// Le jour de liberté, en toutes lettres. On n'utilise pas Intl, qui est
+// incomplet sur certains moteurs mobiles.
+function jourDeLiberte(dateArret) {
+  const d = new Date(dateArret);
+  return `${d.getDate()} ${MOIS[d.getMonth()]}`;
+}
+
 /**
  * L'accueil, qui sert aussi de tableau de bord.
  * Un seul geste possible en grand : dire qu'une envie est là.
@@ -107,6 +119,7 @@ export default function AccueilScreen({
           façon de voir, plus que l'envie, qui finit par céder. */}
       <Text style={styles.etiquette}>Ton corps travaille depuis</Text>
       <Text style={styles.compteur}>{formaterDuree(profil.dateArret, instant)}</Text>
+      <Text style={styles.jourLiberte}>Jour de liberté : {jourDeLiberte(profil.dateArret)}</Text>
 
       {/* La météo du manque. Uniquement quand le jour en cours pèse vraiment
           plus lourd que les autres chez cette personne, et jamais sur une
@@ -343,6 +356,13 @@ const styles = StyleSheet.create({
     fontSize: 40,
     lineHeight: 52,
     color: colors.ivoire,
+    textAlign: 'center',
+    marginBottom: spacing.xs,
+  },
+  jourLiberte: {
+    ...type.corps,
+    fontSize: 13,
+    color: alpha(colors.or, 0.85),
     textAlign: 'center',
     marginBottom: spacing.lg,
   },
