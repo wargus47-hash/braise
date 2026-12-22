@@ -15,13 +15,19 @@ import { colors } from './theme';
  * d'une transformation : ce qui reste quand le feu n'a plus de flamme,
  * encore chaud, mais qui ne consume plus rien.
  *
- * DEUX ENTRÉES, DEUX EFFETS DISTINCTS.
+ * DEUX ENTRÉES, DEUX EFFETS DISTINCTS, ET UNE SEULE HISTOIRE.
  *
- *   le temps sans fumer change sa couleur et son rythme. Elle part rouge
- *   et agitée, elle finit dorée et lente. Ça suit la vraie courbe du corps.
+ *   le temps sans fumer éteint la flamme. Elle part rouge et agitée, elle
+ *   finit dorée et lente. C'est le petit monstre, le manque physique, dont
+ *   le feu s'éteint. Les couleurs suivent la vraie courbe du corps : le
+ *   manque culmine vers le deuxième jour, puis il meurt en quelques semaines.
  *
- *   les envies traversées la font grandir. C'est la partie qui récompense
- *   un geste plutôt que le simple passage du temps.
+ *   les envies traversées font grandir la braise. C'est ce que tu construis,
+ *   ce qui reste quand la flamme s'en va.
+ *
+ * La métaphore est celle du nom même de l'app : la braise, c'est ce qui
+ * reste quand le feu n'a plus de flamme. Le feu de l'addiction s'éteint, et
+ * ce qui demeure, chaud et calme, c'est toi, libre.
  *
  * LA RÈGLE QUI COMPTE : ELLE NE MEURT JAMAIS.
  * Après une cigarette, elle redevient chaude, parce que c'est vrai. Mais
@@ -35,8 +41,8 @@ export const AGES = [
   {
     id: 'vive',
     depuis: 0,
-    nom: 'Braise vive',
-    description: "Elle brûle fort et vite. C'est normal, c'est le début.",
+    nom: 'Flamme vive',
+    description: 'La flamme est haute. Le petit monstre réclame fort, et au début, c\'est normal.',
     teinte: colors.braise,
     souffle: 3400,
     amplitude: 1,
@@ -44,8 +50,9 @@ export const AGES = [
   {
     id: 'haute',
     depuis: 1,
-    nom: 'Braise haute',
-    description: 'Elle est encore chaude, mais elle ne saute plus dans tous les sens.',
+    nom: 'Le pic',
+    description:
+      "Le petit monstre est au plus fort, autour du deuxième jour. C'est le pire moment, et c'est maintenant. Après, il faiblit.",
     teinte: colors.braise,
     souffle: 4600,
     amplitude: 0.95,
@@ -53,8 +60,8 @@ export const AGES = [
   {
     id: 'tient',
     depuis: 4,
-    nom: 'Braise qui tient',
-    description: 'Elle commence à trouver son rythme.',
+    nom: 'La flamme baisse',
+    description: 'La flamme redescend. Le petit monstre a déjà moins de voix qu\'il y a trois jours.',
     teinte: colors.ambre,
     souffle: 5800,
     amplitude: 0.85,
@@ -62,8 +69,8 @@ export const AGES = [
   {
     id: 'calme',
     depuis: 8,
-    nom: 'Braise calme',
-    description: 'Elle respire lentement. Elle chauffe sans se dépenser.',
+    nom: 'Le feu s\'apaise',
+    description: "Le petit monstre s'éteint doucement. Le manque du corps s'efface pour de bon.",
     teinte: colors.ambre,
     souffle: 7000,
     amplitude: 0.75,
@@ -71,8 +78,9 @@ export const AGES = [
   {
     id: 'douce',
     depuis: 21,
-    nom: 'Braise douce',
-    description: "Elle a viré. Ce n'est plus la même chaleur qu'au début.",
+    nom: 'Presque plus de flamme',
+    description:
+      "Le petit monstre est à peu près mort. Ce qui revient encore, ce ne sont plus des manques, ce sont des habitudes.",
     teinte: colors.sauge,
     souffle: 8000,
     amplitude: 0.65,
@@ -81,7 +89,8 @@ export const AGES = [
     id: 'fond',
     depuis: 90,
     nom: 'Braise de fond',
-    description: 'Elle est là, chaude et lente. Elle ne consume plus rien.',
+    description:
+      'La flamme est partie. Reste une braise chaude et lente, qui ne consume plus rien. Tu es libre du manque.',
     teinte: colors.or,
     souffle: 9200,
     amplitude: 0.55,
